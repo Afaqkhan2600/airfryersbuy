@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <main className="wrap page-content"><div className="eyebrow">404 · Page not found</div><h1 className="page-title">This page could not be found.</h1><p className="section-intro">The address may have changed. Try our buying guides or return to the homepage.</p><Link className="btn" href="/">Back to homepage</Link><Link className="btn btn-light" href="/guides">Browse buying guides</Link></main>}

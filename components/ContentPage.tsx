@@ -1,0 +1,3 @@
+import {JsonLd} from "@/components/JsonLd";
+import {breadcrumbs} from "@/lib/structured-data";
+export function ContentPage({title,intro,html,path}:{title:string;intro:string;html:string;path:string}){return <><section className="page-hero"><div className="wrap"><div className="eyebrow">AirFryersBuy · Information & advice</div><h1 className="page-title">{title}</h1><p className="section-intro">{intro}</p></div></section><main className="wrap page-content"><JsonLd data={breadcrumbs([{name:"Home",path:"/"},{name:title,path}])}/><article className="prose" dangerouslySetInnerHTML={{__html:html}}/></main></>}

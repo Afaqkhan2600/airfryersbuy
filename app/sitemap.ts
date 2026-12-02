@@ -1,0 +1,4 @@
+import type {MetadataRoute} from "next";
+import {SITE_URL} from "@/lib/site";
+const paths=["", "about", "best-air-fryers", "reviews", "compare", "guides", "cooking", "contact", "editorial-policy", "affiliate-disclosure", "privacy-policy", "cookie-policy", "terms", "guides/air-fryer-capacity", "guides/single-vs-dual-basket", "guides/air-fryer-features", "guides/air-fryer-wattage", "guides/how-to-clean-air-fryer", "guides/air-fryer-vs-oven", "guides/first-air-fryer-buying-checklist", "guides/us-vs-uk-air-fryer-models"];
+export default function sitemap():MetadataRoute.Sitemap{return paths.map(path=>({url:new URL(path?"/"+path:"/",SITE_URL).toString(),lastModified:new Date("2026-12-02T00:00:00.000Z"),changeFrequency:path===""?"weekly":"monthly",priority:path===""?1:path.startsWith("guides/")?0.75:0.8}));}
