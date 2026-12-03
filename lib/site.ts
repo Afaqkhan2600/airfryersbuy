@@ -3,3 +3,4 @@
 // object in server code, which broke sitemap/robots/canonical URLs.
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://airfryersbuy.com';
 export const SITE_NAME = 'AirFryersBuy.com';
+export const AUTHOR_NAME = 'AirFryersBuy Editorial Team';
