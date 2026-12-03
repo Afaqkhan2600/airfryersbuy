@@ -1,33 +1,85 @@
-# AirFryersBuy — Complete SEO and content upgrade
+# README FIRST — AirFryersBuy.com
 
-## Run locally
-1. Back up your current project.
-2. Extract this ZIP into your existing `airfryersbuy` folder and replace files when prompted.
-3. In PowerShell run `npm install` if needed, then `npm run dev`.
-4. Visit `http://localhost:3000`.
-5. Run `npm run build` before deployment.
+**Start here. This project has NO `src/` folder.**
 
-## Included
-- Unique titles, descriptions and canonical URLs for all current pages.
-- Open Graph and Twitter metadata defaults.
-- Dynamic `/sitemap.xml` and `/robots.txt`.
-- Organization, WebSite, Article and BreadcrumbList JSON-LD.
-- Manifest, SVG favicon and 404 page.
-- Expanded About, Contact, Editorial Policy, Affiliate Disclosure, Privacy, Cookie and Terms pages.
-- Best Air Fryers hub, reviews, comparisons, cooking advice and eight detailed buying guides.
-- Responsive design improvements and clearer buying paths.
-- US and UK market-specific buying checks.
+## The layout (matches your folder)
 
-## Must complete before launch
-- Confirm the domain points to production hosting and HTTPS works.
-- Replace `hello@airfryersbuy.com` if you do not control that inbox.
-- Review legal/privacy/cookie text against your actual hosting, analytics, consent and affiliate tools. These are starter drafts, not legal advice.
-- Add Amazon Associates IDs only after approval; use the correct US and UK programme links and current disclosures.
-- Add original or properly licensed product/kitchen imagery with descriptive alt text.
-- Add product pages only after verifying exact model numbers, specs, market versions and retailer links.
-- Verify the site in Google Search Console and Bing Webmaster Tools; submit `https://airfryersbuy.com/sitemap.xml`.
-- Configure analytics and cookie consent only after privacy review.
-- Test mobile layouts, links and production build.
+```
+airfryersbuy/
+  app/          ← Next.js App Router pages (home, reviews, guides, sitemap, robots)
+  components/   ← Header, ProductCard, ComparisonTable, Faq, ui
+  data/         ← data/airfryers.ts — ALL products (UK 7 + USA 6), prices, links
+  lib/          ← region.tsx (UK/USA switcher), seo.ts, site.ts
+  public/       ← favicon.svg
+  next.config.ts
+  postcss.config.mjs
+  eslint.config.mjs
+  tsconfig.json
+  package.json
+  README.md
+  README-FIRST.md  ← this file
+```
 
-## Editorial trust
-Do not describe a product as hands-on tested unless it has actually been tested and the method is documented. Do not invent prices, stock, ratings, awards, reviews or performance results. Label research-based analysis accurately.
+`app`, `components`, `data` and `lib` are all siblings at the **project root**.
+There is no `src/` folder — do not create one. If you copy files in from an
+older version that had `src/app`, `src/components`, etc., move them up one
+level to the root (`src/app` → `app`, `src/components` → `components`,
+`src/data` → `data`, `src/lib` → `lib`) and delete the empty `src/` folder.
+
+## Imports
+
+Imports use the `@/` alias, mapped to the project root in `tsconfig.json`:
+
+```json
+"paths": { "@/*": ["./*"] }
+```
+
+So `@/data/airfryers`, `@/components/Header` and `@/lib/seo` all resolve to
+`data/airfryers.ts`, `components/Header.tsx` and `lib/seo.ts`. You do not
+need to change any import when moving files — just keep them at the root.
+
+## Why there is no tailwind.config.ts
+
+This site uses **Tailwind CSS v4**, which keeps its theme in CSS, not in a
+config file. All custom colours, fonts and shadows live in the `@theme`
+block at the top of `app/globals.css` (`@import "tailwindcss";`). Do not
+re-add `tailwind.config.ts` — v4 ignores it.
+
+`postcss.config.mjs` uses the v4 plugin `@tailwindcss/postcss` (not
+`tailwindcss` directly). If you see the error *“It looks like you're trying
+to use `tailwindcss` directly as a PostCSS plugin”*, it means an old
+Tailwind v3 install is still in `node_modules` — delete `node_modules` and
+`package-lock.json` is **not** needed, just run `rm -rf node_modules`
+then `npm install` to get v4, or delete the whole folder and re-extract
+the clean zip.
+
+## Why `next.config.ts` (not `.mjs`)
+
+`next.config.ts` only works on **Next.js 15+** — Next 14 rejects it. This
+project is on Next.js 15.5 / React 19 for exactly that reason. Do not
+downgrade Next without switching the config back to `next.config.mjs`.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build — must pass with 28 static pages
+npm start        # serve the production build
+npm run lint     # eslint (flat config, next/core-web-vitals)
+```
+
+Requires Node.js 18.18+.
+
+## Design
+
+**Monolith Ranked** — bold Swiss type, huge uppercase headings, giant
+outlined rank numbers 01–07, orange (`#FF4D00`) score bars and
+“Check Price on Amazon” buttons, black/white clean grid, lots of white
+space. Simple and readable, built to help buyers pick one and buy.
+
+## Before launch
+
+Replace the Amazon search links marked `AFFILIATE_LINK_TO_REPLACE` in
+`data/airfryers.ts` with your real Amazon Associates links. Do not invent
+`amazon.co.uk/dp/...` product IDs. Full steps are in `README.md`.

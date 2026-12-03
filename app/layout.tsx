@@ -1,11 +1,34 @@
-import type {Metadata,Viewport} from "next";
-import Link from "next/link";
-import "./globals.css";
-import {JsonLd} from "@/components/JsonLd";
-import {org,website} from "@/lib/structured-data";
-import {SITE_URL,DEFAULT_DESCRIPTION} from "@/lib/site";
-export const metadata:Metadata={metadataBase:new URL(SITE_URL),title:{default:"AirFryersBuy | Choose the Right Air Fryer",template:"%s | AirFryersBuy"},description:DEFAULT_DESCRIPTION,applicationName:"AirFryersBuy",alternates:{canonical:"/"},openGraph:{type:"website",siteName:"AirFryersBuy",title:"AirFryersBuy | Choose the Right Air Fryer",description:DEFAULT_DESCRIPTION,url:SITE_URL,locale:"en_US"},twitter:{card:"summary_large_image",title:"AirFryersBuy",description:DEFAULT_DESCRIPTION},robots:{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1}}};
-export const viewport:Viewport={width:"device-width",initialScale:1,themeColor:"#f7f5ef"};
-function Header(){return <header className="site-header"><div className="wrap header-inner"><Link className="brand" href="/">AirFryers<span>Buy</span></Link><nav className="nav" aria-label="Main navigation"><Link href="/best-air-fryers">Best Air Fryers</Link><Link href="/reviews">Reviews</Link><Link href="/compare">Comparisons</Link><Link href="/guides">Buying Guides</Link><Link href="/about">About</Link></nav><Link className="header-cta" href="/best-air-fryers">Find your air fryer →</Link></div></header>}
-function Footer(){return <footer className="footer"><div className="wrap"><div className="footer-grid"><div><Link className="brand footer-brand" href="/">AirFryers<span>Buy</span></Link><p>Clear, practical information for choosing, using and understanding air fryers in the US and UK.</p><p className="disclosure">Some links may be affiliate links. We may earn a commission at no extra cost to you. See our <Link href="/affiliate-disclosure">full disclosure</Link>.</p></div><div><h4>Explore</h4><Link href="/best-air-fryers">Best Air Fryers</Link><Link href="/reviews">Reviews</Link><Link href="/compare">Comparisons</Link><Link href="/guides">Buying Guides</Link><Link href="/cooking">Cooking Advice</Link></div><div><h4>About & policies</h4><Link href="/about">About Us</Link><Link href="/contact">Contact Us</Link><Link href="/editorial-policy">Editorial Policy</Link><Link href="/affiliate-disclosure">Affiliate Disclosure</Link><Link href="/privacy-policy">Privacy Policy</Link><Link href="/cookie-policy">Cookie Policy</Link><Link href="/terms">Terms of Use</Link></div></div><div className="footer-bottom">© 2026 AirFryersBuy.com · Independent information.</div></div></footer>}
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><JsonLd data={org}/><JsonLd data={website}/><Header/>{children}<Footer/></body></html>}
+import type { Metadata } from 'next';
+import './globals.css';
+import { RegionProvider } from '@/lib/region';
+import { Header, Footer } from '@/components/Header';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://airfryersbuy.com'),
+  title: {
+    default: 'AirFryersBuy.com — Best Air Fryers to Buy in the UK & USA (2026)',
+    template: '%s | AirFryersBuy.com',
+  },
+  description:
+    'Ranked, tested and honest reviews of the best air fryers to buy in the UK and USA. Clear scores, prices and Amazon links — pick the right one in minutes.',
+  alternates: { canonical: 'https://airfryersbuy.com/' },
+  openGraph: {
+    siteName: 'AirFryersBuy.com',
+    type: 'website',
+    locale: 'en_GB',
+  },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-GB">
+      <body>
+        <RegionProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </RegionProvider>
+      </body>
+    </html>
+  );
+}

@@ -1,4 +1,40 @@
-import {ContentPage} from "@/components/ContentPage";
-import {pageMetadata} from "@/lib/seo";
-export const metadata=pageMetadata("Affiliate Disclosure","Understand how affiliate links work on AirFryersBuy, how commissions may be earned and how commercial links are identified.","/affiliate-disclosure");
-export default function Page(){return <ContentPage title={"Affiliate Disclosure"} intro={"Understand how affiliate links work on AirFryersBuy, how commissions may be earned and how commercial links are identified."} path={"/affiliate-disclosure"} html={"<h2>How affiliate links work</h2><p>Some links on AirFryersBuy may be affiliate links. If you click one and make a qualifying purchase, we may receive a commission from the retailer or affiliate programme. This generally does not add an extra charge to you, although retailer prices and terms apply.</p><h2>Amazon Associates disclosure</h2><p>If and when this website participates in Amazon Associates, the required statement will be displayed clearly: <strong>\u201cAs an Amazon Associate I earn from qualifying purchases.\u201d</strong> Use this statement only once the site is enrolled and follow all additional current programme requirements.</p><h2>How we identify links</h2><p>We aim to make commercial links clear near the recommendation or link itself, not only on this policy page. Links may be labelled \u201cAffiliate link\u201d or accompanied by a short disclosure.</p><h2>Editorial independence</h2><p>Affiliate relationships do not guarantee coverage, a positive assessment or a particular ranking. Conclusions should be based on available evidence and reader needs. A commission is not a substitute for testing or reliable research.</p><h2>Prices and availability</h2><p>Prices, promotions, stock, delivery, warranty and returns can change. Check the retailer's current product page before ordering. We do not control retailer websites or fulfilment.</p><h2>US and UK programmes</h2><p>Affiliate programmes are market-specific. An Amazon.com link may not be suitable for a UK visitor, and an Amazon.co.uk link may not serve a US shopper. Add approved programme links and correct tracking IDs for each market and comply with each programme's current operating agreement.</p><h2>Questions</h2><p>For questions, contact hello@airfryersbuy.com.</p>"}/>;}
+import type { Metadata } from 'next';
+import { siteMetadata } from '@/lib/seo';
+import { Breadcrumbs } from '@/components/ui';
+
+export const metadata: Metadata = siteMetadata({
+  title: 'Affiliate Disclosure — AirFryersBuy.com',
+  description: 'Affiliate disclosure for AirFryersBuy.com — we earn from qualifying purchases through Amazon links, at no extra cost to you.',
+  path: '/affiliate-disclosure',
+});
+
+export default function AffiliatePage() {
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10">
+      <Breadcrumbs items={[{ label: 'Affiliate Disclosure' }]} />
+      <h1 className="display mt-6 text-4xl sm:text-6xl">Affiliate<br />Disclosure</h1>
+      <div className="mt-8 space-y-6 leading-relaxed text-neutral-600">
+        <p className="text-lg">
+          <strong className="text-ink">AirFryersBuy.com is a participant in the Amazon Associates
+          Program</strong> (UK and US), an affiliate advertising program designed to provide a means
+          for sites to earn advertising fees by advertising and linking to Amazon.co.uk and Amazon.com.
+        </p>
+        <p>
+          As an Amazon Associate, we earn from qualifying purchases made through links on this site —
+          at no extra cost to you. Clicking a “Check Price on Amazon” button and buying does not
+          change the price you pay.
+        </p>
+        <p>
+          <strong className="text-ink">Our rankings are not for sale.</strong> Affiliate commission
+          never affects our scores, our #1 pick, or which products we include. A product that pays a
+          higher commission does not rank higher. See <a href="/how-we-test" className="font-bold underline underline-offset-4 hover:text-accent">How We Test</a> for
+          how scores are calculated.
+        </p>
+        <p>
+          Prices on this site were checked in Dec 2026 and change frequently. Always check the
+          current price on Amazon before buying.
+        </p>
+      </div>
+    </div>
+  );
+}

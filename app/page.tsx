@@ -1,3 +1,141 @@
-import Link from "next/link";
-const guides=[["Choose the right capacity","Match basket space to portions and household needs.","/guides/air-fryer-capacity"],["Single basket or dual drawer?","Understand flexibility, counter footprint and cleaning.","/guides/single-vs-dual-basket"],["Features worth paying for","Separate useful controls from features you may rarely use.","/guides/air-fryer-features"],["Wattage and energy use","Understand power ratings and real-world context.","/guides/air-fryer-wattage"],["How to clean an air fryer","Care for baskets, trays and interior surfaces.","/guides/how-to-clean-air-fryer"],["Air fryer vs oven","Compare batch size, convenience and kitchen space.","/guides/air-fryer-vs-oven"]];
-export default function Home(){return <main><section className="hero"><div className="wrap hero-grid"><div><div className="eyebrow">A clearer way to shop for your kitchen</div><h1>Find an air fryer that fits the way you cook.</h1><p>Thoughtful product research, plain-English comparisons and practical kitchen advice. Understand the details, narrow your options and buy with confidence.</p><Link className="btn" href="/best-air-fryers">Explore air fryer buying guides</Link><Link className="btn btn-light" href="/compare">Compare your options</Link><div className="trust"><span>✓ Clear pros and cons</span><span>✓ US & UK buying context</span><span>✓ No invented test scores</span></div></div><div className="hero-art"><div className="art-note"><span className="tag">The smarter kitchen</span><h3>Choose with confidence.</h3><p>A practical guide to understanding today's air fryers.</p></div></div></div></section><section className="section"><div className="wrap"><div className="eyebrow">Start here</div><h2>Make sense of your options.</h2><p className="section-intro">Whether buying your first air fryer or replacing an older appliance, start with the information that answers your questions.</p><div className="cards"><article className="card"><div className="placeholder-img">Buying advice</div><div className="card-kicker">BUYING HUB</div><h3>Find the right type</h3><p>Understand basket styles, capacity and features before choosing a model.</p><Link className="text-link" href="/best-air-fryers">Explore the buying hub →</Link></article><article className="card"><div className="placeholder-img">Product research</div><div className="card-kicker">PRODUCT REVIEWS</div><h3>Look beyond the box</h3><p>Learn how to assess capacity, controls, cleaning and everyday practicality.</p><Link className="text-link" href="/reviews">Read our review standards →</Link></article><article className="card"><div className="placeholder-img">Side-by-side advice</div><div className="card-kicker">COMPARISONS</div><h3>Understand the differences</h3><p>Compare air fryer styles and features in plain English.</p><Link className="text-link" href="/compare">Explore comparisons →</Link></article></div></div></section><section className="section alt"><div className="wrap"><div className="eyebrow">Practical buying advice</div><h2>Know what matters before you spend.</h2><p className="section-intro">Capacity, counter space, cleaning, controls and cooking habits can matter more than a long list of advertised programmes.</p><div className="guide-list">{guides.map(([t,d,u])=><Link href={u} key={u}>{t}<span>{d}</span></Link>)}</div><p><Link className="btn" href="/guides">Browse all buying guides</Link></p></div></section><section className="section"><div className="wrap split"><div className="soft-panel"><div className="eyebrow">Our approach</div><h2>Useful advice, without the sales pitch.</h2><p>We explain what a product claims to offer, where its limitations may be and who might find it useful. Hands-on testing is distinguished from research-based analysis.</p><Link className="text-link" href="/editorial-policy">Read our editorial policy →</Link></div><div><div className="eyebrow">A specialist publication</div><h2>Designed around real buyer questions.</h2><p className="section-intro">AirFryersBuy covers air fryer selection, product research, comparisons and everyday use for shoppers in the United States and United Kingdom.</p><Link className="btn" href="/about">About AirFryersBuy</Link></div></div></section></main>}
+'use client';
+
+import Link from 'next/link';
+import { ukPicks, usPicks, PRICE_NOTE } from '@/data/airfryers';
+import { useRegion } from '@/lib/region';
+import { RankedList } from '@/components/ProductCard';
+import { ComparisonTable } from '@/components/ComparisonTable';
+import { Faq } from '@/components/Faq';
+import { AffiliateNote, BuyButton } from '@/components/ui';
+import { getBuyUrl, getPrice } from '@/data/airfryers';
+
+const FAQS = [
+  {
+    q: 'What is the best air fryer to buy in 2026?',
+    a: 'In the UK, our #1 is the Ninja Foodi Max Dual Zone AF400UK (9.4/10) for families. In the USA, it is the Cosori TurboBlaze 6-Qt (9.3/10) for most households. Both score highest for even crisping, capacity and value.',
+  },
+  {
+    q: 'Is a dual-basket air fryer worth it?',
+    a: 'Yes, if you cook for 3+ people or often cook a main and a side together. Dual-zone models like the Ninja AF400UK and Ninja DualZone DZ901 finish both baskets at the same time. For one or two people, a single basket is cheaper and smaller.',
+  },
+  {
+    q: 'How big an air fryer do I need?',
+    a: '1–2 people: 3.8–5.5L / 4–5 qt. 3–4 people: 5.5–6.5L / 6 qt. 5+ people: 9.5L+ / 10 qt dual-zone. Always check the usable basket size, not just the headline capacity.',
+  },
+  {
+    q: 'Are the prices on this site live?',
+    a: 'No — prices are checked in Dec 2026 and change often, especially on Amazon. Always check the current price on Amazon before buying. We never invent prices.',
+  },
+  {
+    q: 'Do you earn money if I buy through your links?',
+    a: 'Yes. As an Amazon Associate we earn from qualifying purchases through links on this site, at no extra cost to you. It does not affect our scores or rankings.',
+  },
+];
+
+export default function HomePage() {
+  const { region } = useRegion();
+  const picks = region === 'uk' ? ukPicks : usPicks;
+  const top = [...picks].sort((a, b) => b.rating - a.rating);
+  const no1 = top[0];
+  const top5 = top.slice(0, 5);
+
+  return (
+    <div>
+      {/* HERO — Monolith Ranked */}
+      <section className="border-b-2 border-ink">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+          <p className="eyebrow text-accent">Ranked · Tested · Honest — Updated Dec 2026</p>
+          <h1 className="display mt-4 text-5xl sm:text-7xl lg:text-8xl">
+            Best Air<br />Fryers<span className="text-accent">.</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-600 sm:text-xl">
+            The best air fryers to buy in the {region === 'uk' ? 'UK' : 'USA'} — ranked by score,
+            not by ads. Pick a winner in minutes.
+          </p>
+
+          {/* #1 pick */}
+          <div className="mt-10 grid gap-6 border-2 border-ink bg-smoke p-6 shadow-hard md:grid-cols-[auto_1fr_auto] md:items-center">
+            <span className="rank-number rank-number--solid text-8xl sm:text-9xl">01</span>
+            <div>
+              <p className="eyebrow text-accent">#1 Pick — {region === 'uk' ? 'UK' : 'USA'}</p>
+              <h2 className="display mt-2 text-2xl sm:text-4xl">{no1.name}</h2>
+              <p className="mt-2 max-w-xl text-neutral-600">{no1.summary}</p>
+              <p className="mt-3 text-sm font-bold">
+                Score {no1.rating.toFixed(1)}/10 · {no1.capacity} · {getPrice(no1, region)}
+              </p>
+            </div>
+            <div className="flex flex-col gap-3">
+              <BuyButton href={getBuyUrl(no1, region)} big />
+              <Link href={`/reviews/${no1.slug}`} className="text-center text-sm font-extrabold uppercase tracking-wide underline underline-offset-4 hover:text-accent">
+                Read the full review →
+              </Link>
+            </div>
+          </div>
+          <AffiliateNote />
+        </div>
+      </section>
+
+      {/* RANKED TOP 5 */}
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow text-accent">The Ranking</p>
+            <h2 className="display mt-2 text-3xl sm:text-5xl">Top 5 — {region === 'uk' ? 'UK' : 'USA'}</h2>
+          </div>
+          <Link href={region === 'uk' ? '/best-air-fryers-uk' : '/best-air-fryers-usa'} className="font-extrabold uppercase tracking-wide underline underline-offset-4 hover:text-accent">
+            See all {picks.length} →
+          </Link>
+        </div>
+        <div className="mt-8">
+          <RankedList products={top5} region={region} />
+        </div>
+        <p className="mt-4 text-xs text-neutral-500">{PRICE_NOTE}</p>
+      </section>
+
+      {/* COMPARE */}
+      <section className="border-y-2 border-ink bg-smoke">
+        <div className="mx-auto max-w-6xl px-4 py-12">
+          <p className="eyebrow text-accent">Side by side</p>
+          <h2 className="display mt-2 text-3xl sm:text-5xl">Compare at a glance</h2>
+          <div className="mt-8">
+            <ComparisonTable products={top5} region={region} />
+          </div>
+          <div className="mt-6">
+            <Link href="/compare" className="inline-block border-2 border-ink bg-white px-6 py-3 font-extrabold uppercase tracking-wide hover:bg-ink hover:text-white">
+              Compare all models →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* HOW WE TEST + BUYING GUIDE */}
+      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 md:grid-cols-2">
+        <Link href="/how-we-test" className="group border-2 border-ink p-8 hover:bg-smoke">
+          <p className="display text-5xl text-accent">01</p>
+          <h3 className="display mt-4 text-2xl">How we test</h3>
+          <p className="mt-2 leading-relaxed text-neutral-600">
+            Chips, chicken, cleaning, noise and capacity — the same tests, every model, scored out of 10.
+          </p>
+          <span className="mt-4 inline-block font-extrabold uppercase tracking-wide underline underline-offset-4 group-hover:text-accent">Read how we test →</span>
+        </Link>
+        <Link href="/buying-guide" className="group border-2 border-ink p-8 hover:bg-smoke">
+          <p className="display text-5xl text-accent">02</p>
+          <h3 className="display mt-4 text-2xl">Buying guide</h3>
+          <p className="mt-2 leading-relaxed text-neutral-600">
+            What size do you need? Dual or single? How much should you spend? Answered in plain English.
+          </p>
+          <span className="mt-4 inline-block font-extrabold uppercase tracking-wide underline underline-offset-4 group-hover:text-accent">Read the guide →</span>
+        </Link>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <p className="eyebrow text-accent">Questions</p>
+        <h2 className="display mt-2 text-3xl sm:text-5xl">FAQ</h2>
+        <div className="mt-8">
+          <Faq items={FAQS} />
+        </div>
+      </section>
+    </div>
+  );
+}

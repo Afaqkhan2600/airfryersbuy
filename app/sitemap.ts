@@ -1,4 +1,28 @@
-import type {MetadataRoute} from "next";
-import {SITE_URL} from "@/lib/site";
-const paths=["", "about", "best-air-fryers", "reviews", "compare", "guides", "cooking", "contact", "editorial-policy", "affiliate-disclosure", "privacy-policy", "cookie-policy", "terms", "guides/air-fryer-capacity", "guides/single-vs-dual-basket", "guides/air-fryer-features", "guides/air-fryer-wattage", "guides/how-to-clean-air-fryer", "guides/air-fryer-vs-oven", "guides/first-air-fryer-buying-checklist", "guides/us-vs-uk-air-fryer-models"];
-export default function sitemap():MetadataRoute.Sitemap{return paths.map(path=>({url:new URL(path?"/"+path:"/",SITE_URL).toString(),lastModified:new Date("2026-12-02T00:00:00.000Z"),changeFrequency:path===""?"weekly":"monthly",priority:path===""?1:path.startsWith("guides/")?0.75:0.8}));}
+import { airfryers } from '@/data/airfryers';
+import { SITE_URL } from '@/lib/site';
+
+export default function sitemap() {
+  const base = SITE_URL;
+  const staticPages = [
+    '',
+    '/best-air-fryers-uk',
+    '/best-air-fryers-usa',
+    '/compare',
+    '/buying-guide',
+    '/how-we-test',
+    '/about',
+    '/contact',
+    '/privacy-policy',
+    '/affiliate-disclosure',
+  ];
+  const now = new Date();
+  return [
+    ...staticPages.map((p) => ({ url: `${base}${p || '/'}`, lastModified: now, changeFrequency: 'weekly' as const, priority: p === '' ? 1 : 0.8 })),
+    ...airfryers.map((p) => ({
+      url: `${base}/reviews/${p.slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+  ];
+}

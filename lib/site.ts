@@ -1,5 +1,5 @@
-export const SITE_URL="https://airfryersbuy.com";
-export const SITE_NAME="AirFryersBuy";
-export const DEFAULT_DESCRIPTION="Straightforward air fryer buying advice, practical comparisons and kitchen guides for shoppers in the US and UK.";
-export const AUTHOR_NAME="Afaq Khan";
-export const EDITORIAL_EMAIL="hello@airfryersbuy.com"; // Replace if this is not an inbox you control.
+// Site-wide constants. This file must stay a plain (non-client) module:
+// anything imported from a 'use client' file becomes a client reference
+// object in server code, which broke sitemap/robots/canonical URLs.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://airfryersbuy.com';
+export const SITE_NAME = 'AirFryersBuy.com';

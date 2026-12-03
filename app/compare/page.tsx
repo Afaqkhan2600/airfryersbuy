@@ -1,4 +1,27 @@
-import {ContentPage} from "@/components/ContentPage";
-import {pageMetadata} from "@/lib/seo";
-export const metadata=pageMetadata("Air Fryer Comparisons: Understand the Differences","Compare air fryer designs, capacities and features with practical explanations before choosing a model.","/compare");
-export default function Page(){return <ContentPage title={"Air Fryer Comparisons: Understand the Differences"} intro={"Compare air fryer designs, capacities and features with practical explanations before choosing a model."} path={"/compare"} html={"<h2>Compare the appliance, not just the headline number</h2><p>Two air fryers with similar advertised capacity can have different basket shapes, base areas, drawer arrangements and external dimensions. Think about the food you cook and whether it needs room around it.</p><h2>Single basket vs dual drawer</h2><p>A single basket can be simpler and more compact. A dual-drawer model may offer flexibility for separate foods and settings, but takes more space and can require more cleaning. Read our <a href=\"/guides/single-vs-dual-basket\">single vs dual basket guide</a>.</p><h2>Compact vs family size</h2><p>A compact appliance may be easier to store and suitable for smaller portions. Larger models can reduce repeated batches, but only if the usable cooking area fits your meals and the appliance fits your kitchen.</p><h2>Air fryer vs conventional oven</h2><p>An air fryer can be convenient for smaller portions, while a full-size oven has a larger cavity for trays and bigger meals. Neither is automatically more efficient in every situation.</p><h2>Our comparison checklist</h2><ul><li>Exact model codes and country-specific versions.</li><li>Usable cooking area and external dimensions.</li><li>Cooking zones, controls and temperature range.</li><li>Cleaning effort and included accessories.</li><li>Warranty, support and replacement parts.</li><li>Verified current retailer price and return conditions.</li></ul><h2>Keep comparisons fair</h2><p>We compare like with like and disclose when information comes from specifications rather than hands-on testing. We will not invent a performance winner when products have not been tested under comparable conditions.</p>"}/>;}
+'use client';
+
+import { ukPicks, usPicks, PRICE_NOTE } from '@/data/airfryers';
+import { useRegion } from '@/lib/region';
+import { ComparisonTable } from '@/components/ComparisonTable';
+import { Breadcrumbs, AffiliateNote } from '@/components/ui';
+
+export default function ComparePage() {
+  const { region } = useRegion();
+  const picks = region === 'uk' ? ukPicks : usPicks;
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <Breadcrumbs items={[{ label: 'Compare' }]} />
+      <p className="eyebrow mt-6 text-accent">Side by side · {region === 'uk' ? 'UK' : 'USA'}</p>
+      <h1 className="display mt-3 text-4xl sm:text-6xl">Compare Air Fryers</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600">
+        Every ranked model, side by side. Use the UK / USA switcher in the header to change
+        region — prices, rankings and Amazon links update throughout the site.
+      </p>
+      <div className="mt-8">
+        <ComparisonTable products={picks} region={region} />
+      </div>
+      <p className="mt-4 text-xs text-neutral-500">{PRICE_NOTE}</p>
+      <AffiliateNote />
+    </div>
+  );
+}

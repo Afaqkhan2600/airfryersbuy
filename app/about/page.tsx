@@ -1,4 +1,39 @@
-import {ContentPage} from "@/components/ContentPage";
-import {pageMetadata} from "@/lib/seo";
-export const metadata=pageMetadata("About AirFryersBuy","Learn why AirFryersBuy exists, who edits the publication and how we approach independent air fryer information.","/about");
-export default function Page(){return <ContentPage title={"About AirFryersBuy"} intro={"Learn why AirFryersBuy exists, who edits the publication and how we approach independent air fryer information."} path={"/about"} html={"<h2>Why we created AirFryersBuy</h2><p>Buying an air fryer should not require decoding a dozen nearly identical product pages. The category includes compact baskets, larger family appliances, dual-drawer models and oven-style machines. Product names and specifications can vary between markets, and a long list of advertised functions does not always explain how an appliance fits everyday life.</p><p>AirFryersBuy exists to make those choices easier to understand. We publish practical buying advice, product research, comparisons and cooking-related information for readers in the United States and United Kingdom.</p><h2>Our editor</h2><div class=\"author\"><div class=\"author-photo\">Author photo<br/>to be added</div><div><strong>Afaq Khan</strong><p>Founder and Editor, AirFryersBuy</p><p>Technology publishing and product-information background.</p></div></div><p>Afaq Khan has experience publishing technology-focused content and explaining product specifications to everyday readers. That editorial experience informs our approach to researching kitchen appliances: understand the claims, check the details, explain the trade-offs and make information useful to buyers.</p><p>Technology publishing experience should not be confused with professional culinary qualifications or a claim of years of laboratory air-fryer testing. We identify hands-on testing clearly and distinguish it from research based on published specifications.</p><h2>What we cover</h2><ul><li>Air fryer types, capacity, layout and features.</li><li>Product specifications, model variants and ownership considerations.</li><li>Comparisons that explain practical differences.</li><li>Cooking guidance and appliance care.</li><li>US and UK shopping considerations.</li></ul><h2>What we stand for</h2><p>We aim to be clear about what is known, what is uncertain, and where readers should verify details. We do not invent test results, reader reviews, awards or prices. We correct meaningful errors and welcome feedback.</p><h2>Get in touch</h2><p>Visit our <a href=\"/contact\">Contact Us</a> page.</p>"}/>;}
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { siteMetadata } from '@/lib/seo';
+import { Breadcrumbs } from '@/components/ui';
+
+export const metadata: Metadata = siteMetadata({
+  title: 'About AirFryersBuy.com',
+  description: 'About AirFryersBuy.com — ranked, tested and honest reviews of the best air fryers to buy in the UK and USA.',
+  path: '/about',
+});
+
+export default function AboutPage() {
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10">
+      <Breadcrumbs items={[{ label: 'About' }]} />
+      <h1 className="display mt-6 text-4xl sm:text-6xl">About<br />AirFryersBuy</h1>
+      <p className="mt-6 text-lg leading-relaxed text-neutral-600">
+        AirFryersBuy.com exists to answer one question, fast: <strong className="text-ink">which air
+        fryer should I buy?</strong>
+      </p>
+      <p className="mt-4 leading-relaxed text-neutral-600">
+        We rank the best air fryers to buy in the UK and the USA, score them out of 10 using the
+        same tests, and show you the price and where to buy — without making you read 3,000 words
+        first. If a fryer is #1, it is #1 because it scored highest, not because it paid to be there.
+      </p>
+      <p className="mt-4 leading-relaxed text-neutral-600">
+        We are an Amazon affiliate site. When you buy through a link on this site, Amazon may pay
+        us a small commission at no extra cost to you. That commission never changes our scores or
+        rankings — see our <Link href="/affiliate-disclosure" className="font-bold underline underline-offset-4 hover:text-accent">affiliate disclosure</Link>.
+      </p>
+      <h2 className="display mt-10 text-3xl">Our promise</h2>
+      <ul className="mt-4 space-y-3">
+        {['Ranked by score, not by ads.', 'Prices labelled with the date they were checked.', 'Pros and cons on every review — including the cons.', 'UK and USA picks kept separate, because the models and prices are different.'].map((p) => (
+          <li key={p} className="border-2 border-ink px-4 py-3 font-bold">— {p}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}

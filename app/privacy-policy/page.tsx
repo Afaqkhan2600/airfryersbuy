@@ -1,4 +1,37 @@
-import {ContentPage} from "@/components/ContentPage";
-import {pageMetadata} from "@/lib/seo";
-export const metadata=pageMetadata("Privacy Policy","Read how AirFryersBuy may collect, use, protect and retain information when you visit the website.","/privacy-policy");
-export default function Page(){return <ContentPage title={"Privacy Policy"} intro={"Read how AirFryersBuy may collect, use, protect and retain information when you visit the website."} path={"/privacy-policy"} html={"<h2>About this policy</h2><p>This is a starter privacy notice and must be reviewed for the actual hosting, analytics, advertising, email and affiliate services used. It is not legal advice. Do not publish statements about services that are not used.</p><h2>Information that may be collected</h2><p>Depending on configuration, information may include technical logs such as IP address, browser type, device information, pages requested and timestamps; information you choose to send by email; and cookie or analytics identifiers where enabled and permitted.</p><h2>How information may be used</h2><ul><li>Operate, secure and troubleshoot the website.</li><li>Respond to messages and correction requests.</li><li>Understand aggregate site performance if analytics are enabled.</li><li>Comply with applicable legal obligations.</li></ul><h2>Cookies and similar technologies</h2><p>Cookies may be used by hosting, analytics, embedded content or affiliate partners. The final policy must list actual cookies and providers, explain purposes and provide an appropriate consent mechanism where required. See our <a href=\"/cookie-policy\">Cookie Policy</a>.</p><h2>Third-party services</h2><p>Links to retailers and other websites take you to services with their own privacy practices. We do not control those websites. Review their policies before sharing information or purchasing.</p><h2>Retention and security</h2><p>Information should be retained only as long as reasonably necessary, subject to legal requirements. Appropriate security measures should be used, but no internet system can be guaranteed completely secure.</p><h2>Your rights</h2><p>Depending on where you live, you may have rights to access, correct, delete, restrict or object to certain processing, or withdraw consent. UK rights and US state privacy rights vary. The site owner must provide a working process for applicable requests.</p><h2>Children</h2><p>This website is intended for a general audience and is not designed to knowingly collect personal information from children.</p><h2>Contact and updates</h2><p>For privacy enquiries, contact hello@airfryersbuy.com. Update this policy when actual data practices change.</p>"}/>;}
+import type { Metadata } from 'next';
+import { siteMetadata } from '@/lib/seo';
+import { Breadcrumbs } from '@/components/ui';
+
+export const metadata: Metadata = siteMetadata({
+  title: 'Privacy Policy — AirFryersBuy.com',
+  description: 'Privacy policy for AirFryersBuy.com — what data we collect, cookies, analytics and your rights.',
+  path: '/privacy-policy',
+});
+
+export default function PrivacyPage() {
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-10">
+      <Breadcrumbs items={[{ label: 'Privacy Policy' }]} />
+      <h1 className="display mt-6 text-4xl sm:text-6xl">Privacy Policy</h1>
+      <p className="mt-4 text-sm text-neutral-500">Last updated: December 2026</p>
+      <div className="mt-8 space-y-6 leading-relaxed text-neutral-600">
+        <section>
+          <h2 className="display text-xl text-ink">01 — What we collect</h2>
+          <p className="mt-2">We collect very little. If you email us, we keep your email address to reply. If analytics are enabled, we collect anonymous usage data (pages visited, approximate location) — no names, no payment details, ever.</p>
+        </section>
+        <section>
+          <h2 className="display text-xl text-ink">02 — Cookies &amp; affiliate links</h2>
+          <p className="mt-2">Links to Amazon may set cookies so Amazon can tell that a purchase came from this site and pay us a commission. Amazon’s own privacy policy applies once you leave this site. We do not sell your data to anyone.</p>
+        </section>
+        <section>
+          <h2 className="display text-xl text-ink">03 — Your rights</h2>
+          <p className="mt-2">You can ask us to delete any email you have sent us at any time by emailing hello@airfryersbuy.com. If you are in the UK or EU, you have rights under UK GDPR / GDPR, including access, correction and erasure.</p>
+        </section>
+        <section>
+          <h2 className="display text-xl text-ink">04 — Changes</h2>
+          <p className="mt-2">We may update this policy as the site changes. The date at the top shows the latest version.</p>
+        </section>
+      </div>
+    </div>
+  );
+}
