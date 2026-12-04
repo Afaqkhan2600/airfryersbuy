@@ -6,8 +6,14 @@ export function siteMetadata(opts: {
   description: string;
   path?: string;
   keywords?: string[];
+  ogImage?: string;
 }): Metadata {
   const url = `${SITE_URL}${opts.path ?? '/'}`;
+  // Default OG image is the Best Air Fryer UK 2027 featured image. Pages that
+  // pass their own ogImage use that instead; pages that pass none keep working
+  // unchanged except for gaining this default image in their metadata.
+  const ogImage =
+    opts.ogImage ?? 'https://airfryersbuy.com/images/Best-AirFryers-To-Buy-In-The-UK-2027.webp';
   return {
     title: opts.title,
     description: opts.description,
@@ -20,11 +26,20 @@ export function siteMetadata(opts: {
       siteName: 'AirFryersBuy.com',
       type: 'website',
       locale: 'en_GB',
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: 'Best Air Fryer UK 2027 — top 7 ranked air fryers',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: opts.title,
       description: opts.description,
+      images: [ogImage],
     },
     robots: { index: true, follow: true },
   };
@@ -79,13 +94,15 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
   };
 }
 
-
 export function pageMetadata(
   title: string,
   description: string,
-  path: string
+  path: string,
+  ogImage?: string
 ): Metadata {
   const url = new URL(path, SITE_URL).toString();
+  const image =
+    ogImage ?? 'https://airfryersbuy.com/images/Best-AirFryers-To-Buy-In-The-UK-2027.webp';
 
   return {
     title,
@@ -98,11 +115,20 @@ export function pageMetadata(
       siteName: 'AirFryersBuy.com',
       type: 'website',
       locale: 'en_GB',
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [image],
     },
     robots: {
       index: true,

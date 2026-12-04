@@ -11,19 +11,28 @@ interface RegionContextValue {
 }
 
 const RegionContext = createContext<RegionContextValue>({
-  region: 'uk',
+  region: 'us',
   setRegion: () => {},
-  currency: '£',
-  label: 'UK',
+  currency: '$',
+  label: 'USA',
 });
 
 export function RegionProvider({ children }: { children: ReactNode }) {
-  const [region, setRegionState] = useState<Region>('uk');
+  const [region, setRegionState] = useState<Region>('us');
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem('afb-region');
-      if (saved === 'uk' || saved === 'us') setRegionState(saved);
+      if (saved === 'uk' || saved === 'us') {
+        setRegionState(saved);
+        return;
+      }
+      // No saved choice yet: auto-detect from the visitor's timezone / language.
+      // US timezones or en-US -> USA, everything else -> UK.
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const lang = window.navigator.language || '';
+      if (tz.startsWith('America/') || lang === 'en-US') setRegionState('us');
+      else setRegionState('uk');
     } catch {
       /* ignore */
     }
