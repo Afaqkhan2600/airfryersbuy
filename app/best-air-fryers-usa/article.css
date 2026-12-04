@@ -1,0 +1,341 @@
+/* Best Air Fryer USA 2026 — article.css
+   Separate stylesheet for app/best-air-fryers-usa/page.tsx only.
+   Imported with: import './article.css';
+   Monolith Ranked: bold Swiss type, black/white, orange #FF4D00 only
+   for scores and Buy buttons. Plain CSS — no Tailwind @apply, so it
+   works in Tailwind v4 and v3 alike. */
+
+.article {
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --smoke: #f4f4f2;
+  --line: #e5e5e0;
+  --accent: #ff4d00;
+  --accent-dark: #d63e00;
+  --green: #0f7a3d;
+  --green-bg: #eaf7ef;
+  --red: #b42318;
+  --red-bg: #fdf0ee;
+  --amber-bg: #fff7e6;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+.article p { margin: 0 0 1.1rem; }
+.article a { color: var(--ink); }
+.article h2.article-h2 {
+  font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-size: 1.9rem;
+  margin: 3rem 0 1rem;
+  padding-top: 2rem;
+  border-top: 3px solid var(--ink);
+}
+.article h3.article-h3 {
+  font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  font-size: 1.35rem;
+  margin: 2rem 0 0.75rem;
+}
+.article h4.article-h4 {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.article ul, .article ol { margin: 0 0 1.1rem 1.25rem; }
+.article li { margin-bottom: 0.35rem; }
+.article strong { font-weight: 800; }
+
+/* Verdict box — first thing a buyer reads */
+.article .verdict-box {
+  border: 3px solid var(--ink);
+  background: var(--smoke);
+  padding: 1.5rem;
+  margin: 1.5rem 0 2rem;
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+.article .verdict-box p:last-child { margin-bottom: 0; }
+
+/* Tables */
+.article table.article-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.article table.article-table th,
+.article table.article-table td {
+  border: 1px solid var(--line);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.article table.article-table th {
+  background: var(--ink);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+}
+.article table.article-table tr:nth-child(even) td { background: var(--smoke); }
+
+/* Split winners — no single winner, say it plainly */
+.article .split-box {
+  border: 2px solid var(--ink);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+  background: #fff;
+}
+
+/* Product review cards */
+.article .review-card {
+  border: 2px solid var(--ink);
+  background: #fff;
+  padding: 1.5rem;
+  margin: 2.5rem 0;
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+.article .review-head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.article .rank-big {
+  font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 4.5rem;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+  flex-shrink: 0;
+}
+.article .score-bar-wrap { margin: 1rem 0; max-width: 28rem; }
+.article .score-bar-label {
+  display: flex; justify-content: space-between;
+  font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+.article .score-bar-track { height: 12px; background: var(--line); }
+.article .score-bar-fill { height: 100%; background: var(--accent); }
+
+/* Image placeholders — user adds photos later, keep alt/title for SEO */
+.article .article-image-placeholder {
+  border: 2px dashed #999;
+  background: var(--smoke);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+.article .article-image-placeholder img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Pros / cons — designed boxes */
+.article .pros-cons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+@media (min-width: 640px) {
+  .article .pros-cons { grid-template-columns: 1fr 1fr; }
+}
+.article .pros-box, .article .cons-box { padding: 1rem 1.25rem; }
+.article .pros-box { background: var(--green-bg); border: 2px solid var(--green); }
+.article .cons-box { background: var(--red-bg); border: 2px solid var(--red); }
+.article .pros-box h4, .article .cons-box h4 { margin-top: 0; }
+.article .pros-box h4 { color: var(--green); }
+.article .cons-box h4 { color: var(--red); }
+.article .pros-box ul, .article .cons-box ul { margin-left: 1.1rem; margin-bottom: 0; }
+
+/* Buy box */
+.article .buy-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+  margin-top: 1.25rem;
+}
+.article .buy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #fff !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  padding: 0.9rem 1.75rem;
+  font-size: 1rem;
+  transition: background 0.15s;
+}
+.article .buy-button:hover, .article .buy-button:focus { background: var(--accent-dark); }
+.article .buy-price { font-family: "Arial Black", Arial, sans-serif; font-size: 1.6rem; }
+
+/* Top 3 Picks — premium featured cards, after Quick Picks */
+.article .top3-sub {
+  font-size: 1.05rem;
+  color: #555;
+  margin: -0.5rem 0 1.5rem;
+}
+.article .top3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0 2.5rem;
+  align-items: stretch;
+}
+.article .top3-card {
+  border: 2px solid var(--ink);
+  background: #fff;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 6px 6px 0 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.article .top3-card.winner {
+  border: 3px solid var(--accent);
+  box-shadow: 6px 6px 0 0 var(--accent);
+}
+.article .top3-ribbon {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.article .top3-rank {
+  font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 3rem;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+.article .top3-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  margin: 0.75rem 0 1rem;
+}
+.article div.top3-image.article-image-placeholder {
+  min-height: 0;
+  box-shadow: none;
+}
+.article .top3-badge {
+  color: var(--accent);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  margin: 0 0 0.25rem;
+}
+.article .top3-title {
+  font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+.article .top3-score { margin: 0 0 0.5rem; max-width: 28rem; }
+.article .top3-price {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+.article .top3-why { color: #444; font-size: 0.98rem; }
+.article .top3-buy { margin-top: auto; padding-top: 0.75rem; }
+.article .top3-buy a { width: 100%; }
+.article .top3-review-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .article .top3-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 8px 10px 0 0 var(--ink);
+  }
+  .article .top3-card.winner:hover { box-shadow: 8px 10px 0 0 var(--accent); }
+}
+@media (max-width: 860px) {
+  .article .top3-grid { grid-template-columns: 1fr; }
+  .article .top3-card { padding: 1rem; }
+  .article .top3-rank { font-size: 2.5rem; }
+}
+
+/* Callout boxes */
+.article .callout {
+  border: 2px solid var(--ink);
+  background: var(--amber-bg);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+.article .honesty-box {
+  border: 2px solid var(--ink);
+  background: var(--smoke);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+.article .mistakes-box {
+  border: 2px solid var(--red);
+  background: var(--red-bg);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+/* FAQ */
+.article .faq-item { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.article .faq-item h3 { margin: 0 0 0.5rem; font-size: 1.1rem; text-transform: none; letter-spacing: 0; }
+
+/* Table of contents */
+.article .toc {
+  border: 2px solid var(--ink);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  background: #fff;
+}
+.article .toc ol { margin-bottom: 0; }
+
+@media (max-width: 640px) {
+  .article { font-size: 1rem; }
+  .article h2.article-h2 { font-size: 1.5rem; }
+  .article .rank-big { font-size: 3.25rem; }
+  .article .review-card { padding: 1rem; }
+  .article table.article-table { font-size: 0.85rem; }
+}

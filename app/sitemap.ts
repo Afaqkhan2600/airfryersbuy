@@ -1,6 +1,13 @@
 import { airfryers } from '@/data/airfryers';
 import { SITE_URL } from '@/lib/site';
 
+const UTILITY_PAGES = new Set([
+  '/about',
+  '/contact',
+  '/privacy-policy',
+  '/affiliate-disclosure',
+]);
+
 export default function sitemap() {
   const base = SITE_URL;
   const staticPages = [
@@ -17,7 +24,12 @@ export default function sitemap() {
   ];
   const now = new Date();
   return [
-    ...staticPages.map((p) => ({ url: `${base}${p || '/'}`, lastModified: now, changeFrequency: 'weekly' as const, priority: p === '' ? 1 : 0.8 })),
+    ...staticPages.map((p) => {
+      if (p === '') return { url: `${base}/`, lastModified: now, changeFrequency: 'weekly' as const, priority: 1 };
+      if (UTILITY_PAGES.has(p))
+        return { url: `${base}${p}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.5 };
+      return { url: `${base}${p}`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 };
+    }),
     ...airfryers.map((p) => ({
       url: `${base}/reviews/${p.slug}`,
       lastModified: now,

@@ -80,6 +80,17 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
         <VerdictBox verdict={product.verdict} productName={product.name} />
       </div>
 
+      {product.reviewBody && product.reviewBody.length > 0 && (
+        <>
+          <h2 className="display mt-12 text-3xl">In-depth review</h2>
+          <div className="mt-5 space-y-4">
+            {product.reviewBody.map((para, i) => (
+              <p key={i} className="leading-relaxed text-neutral-600">{para}</p>
+            ))}
+          </div>
+        </>
+      )}
+
       <h2 className="display mt-12 text-3xl">Pros &amp; Cons</h2>
       <div className="mt-5">
         <ProsCons pros={product.pros} cons={product.cons} />

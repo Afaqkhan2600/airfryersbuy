@@ -1,16 +1,24 @@
 // AirFryersBuy.com — product data
 // Prices checked Dec 2026, ranked for 2027. Prices change — always check the
 // current price on the retailer's site before buying.
-// UK BUY LINKS: 4 are real Amazon Associates links (tag pcexplorers-20):
-// AF400UK, SL400UK, Cosori TurboBlaze 6L, Instant Vortex Plus Dual.
-// 3 of the 7 headline UK links are STILL Amazon search links, marked
-// AFFILIATE_LINK_TO_REPLACE, because the Associates links given for them
-// were the WRONG MODELS (the Cosori 5.5L budget alternative is also still
-// a search link — no Associates link was given for it):
-// - Philips HD9280: link B0G71X3RRQ is Megabasket Steam NA565/92, not HD9280
-// - Ninja AF160UK: link B0CZXPLXBK is Air Fryer MAX PRO AF180UKCP, not AF160UK
-// - Tower T17102: link B0FBX24Q55 is T17200 Elite Flexi-Drawer, not T17102
+// UK BUY LINKS: 6 are real Amazon Associates links (tag pcexplorers-20):
+// AF400UK, SL400UK, Cosori TurboBlaze 6L, Instant Vortex Plus Dual,
+// Philips HD9280 (B09GRL544S, verified Amazon UK listing for HD9280/91),
+// Tower T17102 (B0BFX3MDTS, verified Amazon UK listing, £89.93).
+// 1 of the 7 headline UK links is STILL an Amazon search link, marked
+// Verified ASIN — add US Associates tag once confirmed: Ninja AF160UK — no verified Amazon UK product
+// page was found for AF160UK in Dec 2026 (Ninja UK no longer lists it;
+// successor is AF140UK). The link given for it (B0CZXPLXBK) was the WRONG
+// MODEL, Air Fryer MAX PRO AF180UKCP, not AF160UK. The Cosori 5.5L budget
+// alternative is also still a search link — no Associates link was given.
 // Do NOT invent fake amazon.co.uk/dp/ or amazon.com/dp/ product IDs.
+// USA BUY LINKS (Dec 4 2026 research): plain Amazon product links, NO
+// pcexplorers-20 tag — Afaq has not given a US Associates tag. Verified
+// ASINs: Cosori B0C33CHG99, DZ901 B0H1DB4KLX, Crispi FN101 B0DDDD8WD6,
+// Breville B01N5UPTZS, Instant B096N3FTZP, AF181 B0CS3V8M9H (Dec 4 research
+// could not re-verify the AF181 ASIN — check the listing). AF141 B0CSZ7WBYW
+// is SECONDARY-SOURCE ONLY. Typhur Dome 2, Crispi Pro AS101, Gourmia GAF486
+// and Dash DCAF260 have NO verified ASIN — search links only.
 
 export type Region = 'uk' | 'us';
 
@@ -39,6 +47,8 @@ export interface AirFryer {
   cons: string[];
   verdict: string;
   summary: string;
+  /** Long-form review paragraphs, drawn from the UK/USA article for this model */
+  reviewBody?: string[];
   features: string[];
   specs: { label: string; value: string }[];
 }
@@ -85,6 +95,11 @@ export const airfryers: AirFryer[] = [
       'Still the air fryer to beat in the UK for most families. If you cook for a family and want one appliance that replaces the oven most nights, the AF400UK is the most versatile, best-performing dual-zone model we ranked.',
     summary:
       'Our UK Best Overall for most families. A 9.5L dual-zone powerhouse with Sync cooking, six functions and consistently crisp, even results — the best all-round air fryer for most UK families in 2026.',
+    reviewBody: [
+      "Two drawers change how you cook, and that is the heart of this fryer. Chicken goes in one drawer and chips in the other, at different temperatures and times, and Sync finishes both together. Match copies settings across drawers for a double batch. Mumsnet, after testing more than 30 models in real family kitchens, called its chips the crispiest homemade chips its tester had made and named it best overall and best family air fryer. BBC Good Food gave it 5 out of 5 and the Good Housekeeping Institute scored it 95 out of 100 for families. It also has the deepest UK owner base: 4.8 out of 5 from about 41,096 Amazon UK ratings.",
+      "Cooking results are consistently strong. Mumsnet cooked fries in about 12 minutes, rather crispy, and TechRadar found homemade and frozen fries crisp outside with soft centres, though browning was not perfectly uniform. TechRadar found crisp chicken wings; BBC Good Food found chicken breast moist and salmon with crispy skin, cooked at different temperatures with no flavour transfer, and Mumsnet cooked buttermilk chicken, shawarma and schnitzel over a month of daily use. Max Crisp, up to 240 degrees, is designed for frozen food. The one cooking limit is per-drawer size: a whole large chicken is a squeeze in a 4.75-litre drawer, so cook pieces instead.",
+      "It is a big, heavy machine, and that is its main drawback. At 41.5 centimetres wide and 8.8 kilograms it needs a permanent worktop spot. TechRadar measured noise at 60.7 decibels, and Mumsnet described a droning hum, not as loud as a microwave but not quiet. Cleaning scored 5 out of 5 with Mumsnet and the drawers and crisper plates are dishwasher-safe, though some owners report coating peeling after about 18 months. There is no viewing window, no shake reminder and no presets, and light foods blow around: kale chips flew into the heater and burnt in a Mumsnet test. At £156.79 to £159.99 in Dec 2026, against an RRP of £229.99, it is only good value on offer. Best for families of three to six.",
+    ],
     features: ['Dual Zone with Sync & Match', '6 cooking functions', 'Max Crisp up to 240°C', 'Non-stick, easy-clean drawers'],
     specs: [
       { label: 'Capacity', value: '9.5L (2 × 4.75L)' },
@@ -132,6 +147,11 @@ export const airfryers: AirFryer[] = [
       'The sweet spot for most UK households who want one drawer. The TurboBlaze cooks as well as air fryers costing twice as much in the best tests — but read the TechRadar disagreement below before you buy, and expect a short learning curve with its hotter, faster fan.',
     summary:
       'Our UK Best Single-Drawer pick. A fast, quiet 6L Cosori TurboBlaze with 9 functions and superb crisping — hard to beat at £94.98. Note: this is the 6L CAF-DC601, a different model from the cheaper 5.5L CP158-AF.',
+    reviewBody: [
+      "This is the sweet spot for most UK households who want one drawer. The TurboBlaze fan is noticeably quieter than most rivals, it preheats in under three minutes, and it browns food very evenly. BBC Good Food gave it 5 out of 5 and named it best single-drawer. Woman and Home cooked hand-cut chips at 170 degrees in 17 minutes, golden skins, fluffy centres, even colour, and 16 fish fingers in 15 minutes with great crisp and moist flakiness. Ideal Home cooked frozen chips in 14 minutes. At £94.98 in Dec 2026, against an RRP of £129.99 to £159.99, it cooks as well as fryers costing twice as much.",
+      "Now the part other round-ups smooth over. TechRadar, after a week hands-on, found it consistently inconsistent: burnt and undercooked chips and vegetables in the same batch, a half-baked cake, and a recipe book that can be wrong. That directly contradicts BBC Good Food and Woman and Home on chips. Its five fan speeds and Turbo modes need learning, and it cooks hotter and faster than standard recipes, so owners advise lowering the temperature 10 to 15 degrees the first time. Expect trial and error and shake the basket despite the no-shake-needed claim. TechRadar did find chicken wings turned out perfectly.",
+      "It is a 6-litre single drawer at 1,725 watts, with nine functions across 30 to 230 degrees, including Proof and Preheat for bakers. Cosori lists 27 decibels on fan one to 53 decibels on fan five, and BBC Good Food and Ideal Home both call it quiet, but one YouTube measurement of 71 decibels conflicts, so no single decibel figure should be presented as settled. The basket and crisper plate are dishwasher-safe. There is no shake reminder and no viewing window, small food can fall through the large centre hole in the crisper plate, the plate can fall out when you tip the basket, and the coating is disputed: the listing says PFAS-free ceramic, the manual says nonstick only. At 40 centimetres deep it has a large footprint for a single drawer. Best for couples and small families of two to four.",
+    ],
     features: ['TurboBlaze DC motor, 5 fan speeds', '9 functions, 30–230°C', 'PFAS-free ceramic coating (listing)', 'Preheat in under 3 minutes'],
     specs: [
       { label: 'Capacity', value: '6L' },
@@ -175,6 +195,11 @@ export const airfryers: AirFryer[] = [
       'The budget alternative to the TurboBlaze 6L. Buy this if £80 is your ceiling; buy the 6L TurboBlaze if you can stretch to £94.98.',
     summary:
       'Budget alternative, not the headline Cosori. A 5.5L CP158-AF single drawer, Mumsnet Best Budget, at £79.98.',
+    reviewBody: [
+      "First, the warning that matters most with this fryer: the Cosori 5.5L CP158-AF is not the TurboBlaze 6L, and several round-ups conflate the two. The 5.5L is a different, cheaper Cosori, with 1,700 watts, 11 presets, a maximum temperature of 205 degrees and a different fan, so its results are not the TurboBlaze results. It was £79.98 in Dec 2026, against an RRP of £99.99, Mumsnet named it Best Budget air fryer, and it holds 4.7 out of 5 from about 17,400 Amazon ratings. Buy it if £80 is your ceiling; if you can stretch to £94.98 in Dec 2026, the 6-litre TurboBlaze is the better buy.",
+      "On cooking, the evidence is thinner than for the headline models, but what Mumsnet found is straightforward: golden chips and juicy chicken breasts, cooked faster than the oven. It is a 5.5-litre single drawer, so it cooks one component at a time and suits smaller households rather than families cooking a main and a side together. It has 11 presets, which makes it simple to use, and the basket is dishwasher-safe. There is no dual zone and no Sync cooking, so a family dinner means batches or the oven.",
+      "The trade-offs are noise and cleaning. Mumsnet calls it one of the noisier models it tested, the opposite of the TurboBlaze, whose DC motor is praised as quiet, so do not transfer the TurboBlaze quietness to this model. The vented basket is fiddly to clean by hand, and only the basket is listed as dishwasher-safe. At 29.9 by 36.4 by 32.1 centimetres and 5.44 kilograms it is a middling footprint for a single drawer. It suits budget buyers who want a simple 5.5-litre single drawer under £100 and will accept a noisier fan and a fiddly basket. It does not suit anyone who wants the TurboBlaze fan, its quieter running and its higher 230-degree maximum, or anyone who needs two drawers.",
+    ],
     features: ['11 presets', '5.5L single drawer', 'Dishwasher-safe basket'],
     specs: [
       { label: 'Capacity', value: '5.5L' },
@@ -201,8 +226,9 @@ export const airfryers: AirFryer[] = [
     power: '2,000W',
     priceLabel: '£130 – £150 typical',
     priceUk: '£130 – £150 typical',
-    // WRONG MODEL — user link B0G71X3RRQ is Philips 5000 Series Megabasket with Steam NA565/92 (9.5L, 2750W, £259.99), NOT HD9280 (6.2L, 2000W, £130-150) — do not use, get correct HD9280 ASIN.
-    buyUrlUk: 'https://www.amazon.co.uk/s?k=Philips+5000+Series+Airfryer+HD9280', // AFFILIATE_LINK_TO_REPLACE
+    // Correct HD9280/91 ASIN B09GRL544S, verified Amazon UK listing.
+    // Do NOT use B0G71X3RRQ — that is Megabasket Steam NA565/92, not HD9280.
+    buyUrlUk: 'https://www.amazon.co.uk/dp/B09GRL544S?tag=pcexplorers-20', // Amazon Associates, tag pcexplorers-20
     pros: [
       'Rapid Air technology gives remarkably even results with little oil',
       'HomeID app with recipes that send time and temperature to the fryer',
@@ -223,6 +249,11 @@ export const airfryers: AirFryer[] = [
       'The most polished, even-browning single-basket air fryer in the UK. If you like guided recipes and precise, repeatable results, the HD9280 is worth the premium — but buy it for what it is, not for the NA555/09 dual-steam praise.',
     summary:
       'Our UK Best Even Browning pick. A 6.2L Philips with Rapid Air, a smart touch display and app recipes — the most refined single-basket air fryer we ranked. No 2026 expert win for this exact model.',
+    reviewBody: [
+      "The most polished, refined single-basket fryer in the ranking. A home-cook test called it the most even browning of any air fryer in its test: Rapid Air technology and the starfish diffuser circulate air underneath the food as well as above it, so chicken breast cooks evenly in a single layer. The touch display is clear, it keeps food warm after cooking, and the HomeID app sends recipes to it. Owners describe it as quiet; idealo's summary of about 120 reviews agrees at 4.7 out of 5, though no independent decibel figure was found.",
+      "One correction matters most here. This HD9280 is not the Philips that won Expert Reviews Best Overall in 2026: that was the NA555/09, a different, newer dual-basket steam model. Do not transfer its praise to the HD9280: it has no 2026 major UK expert round-up win of its own. On cooking, chips are even and crispy in normal quantities but uneven when overloaded, per idealo, and TinyKitchen named it the best even-airflow pick for chicken breast at 190 degrees. Owners report roast potatoes, chicken, sausages and bacon cooked to perfection with little or no fat, and cheese toasties in 10 minutes. It has presets for frozen fries, chicken and fish, but no timed frozen test was found, and its 200-degree maximum gives no room for a 240-degree Max Crisp finish.",
+      "The Wi-Fi and app are the main complaint: setup is difficult, the connection drops, and owners report having to unplug it and plug it back in. The touch buttons are hard to press, and the program lights are not the buttons, so you cycle through. The cable is short at 0.8 metres and the unit gives off heat from the rear. There is no viewing window, and one drawer cannot cook two foods at different settings at once. Cleaning is a strength: the basket and pan are dishwasher-safe, often just a wipe with kitchen roll. At £130 to £150 typical in Dec 2026, with listings spread from £84 to £222, check the price and confirm the listing says HD9280. It suits two to four people cooking one dish at a time.",
+    ],
     features: ['Rapid Air Technology', 'HomeID app with recipes', 'Keep Warm function', 'Touch display'],
     specs: [
       { label: 'Capacity', value: '6.2L' },
@@ -268,6 +299,11 @@ export const airfryers: AirFryer[] = [
       'The best budget Ninja in the UK for singles and couples. It does the core job — crisp, fast, low-oil cooking — as well as models twice the price, just in a smaller basket.',
     summary:
       'Our UK Best Budget Ninja pick. A compact 5.2L Ninja that nails the basics at about £99 — ideal as a first air fryer or for one to two people. Note: the old 3.8L / £60–£80 figure was the smaller AF100UK, not this model.',
+    reviewBody: [
+      "Small, affordable and seriously good at the basics, and here is a correction, because the old listing got it wrong. The AF160UK is 5.2 litres, not 3.8 litres, it is 1,750 watts, it has six functions, and Max Crisp is 240 degrees. The 3.8-litre, £60 to £80 figure describes the smaller AF100UK. Street price in Dec 2026 was about £99, against an RRP of £149.99 to £169.99. At 5.2 litres it fits a small whole chicken and four portions. It is also the narrowest Ninja in this ranking at 25 centimetres wide, which is why it fits small kitchens.",
+      "TechRadar found hand-cut chunky fries golden, crisped and fluffy inside in 20 minutes and called it a versatile all-rounder that cooks food fast. Goodto found the first homemade chips needed practice, some slightly raw in the middle and others a bit overdone, which is normal for a first air fryer. Olive Magazine found the roomy drawer fits a small chicken for roasting and named it best small air fryer for baking, after a light, airy apple and almond cake, giving it 5 out of 5. Max Crisp at 240 degrees cooks from frozen, though no timed frozen test was found; Ninja says it fits 2 kilograms of chicken or 1.4 kilograms of fries.",
+      "It is simple to use and easy to look after: the basket and crisper plate are dishwasher-safe, Goodto found the crisper plate easy to remove even with oven gloves on, and the cooking charts give suggested cook times. But it is large for a small fryer: Goodto says you will need a decent amount of countertop and cupboard space, and at 36 centimetres tall it needs measuring under cupboards. There is no shake or turn reminder and no preheat setting, though the manual suggests a three-minute manual preheat. It is expensive against rivals at RRP, so only buy it at about £99 in Dec 2026. As a single drawer, one thing cooks at a time. It suits one or two people, first-time Ninja buyers and bakers, not families of four cooking a main and a side together.",
+    ],
     features: ['6 functions: Max Crisp, Air Fry, Roast, Bake, Reheat, Dehydrate', 'Digital display', 'Dishwasher-safe basket', 'Compact 5.2L'],
     specs: [
       { label: 'Capacity', value: '5.2L' },
@@ -294,8 +330,9 @@ export const airfryers: AirFryer[] = [
     power: '2,400W',
     priceLabel: '£79 – £90',
     priceUk: '£79 – £90',
-    // WRONG MODEL — user link B0FBX24Q55 is Tower T17200 Elite Flexi-Drawer (11L, 1700W, £119.99 list), NOT T17102 Vortx Vizion oven-style (11L, 2400W) — do not use, get correct T17102 ASIN.
-    buyUrlUk: 'https://www.amazon.co.uk/s?k=Tower+T17102+Vortx+11L', // AFFILIATE_LINK_TO_REPLACE
+    // Correct T17102 ASIN B0BFX3MDTS, verified Amazon UK listing (£89.93).
+    // Do NOT use B0FBX24Q55 — that is Tower T17200 Elite Flexi-Drawer, not T17102.
+    buyUrlUk: 'https://www.amazon.co.uk/dp/B0BFX3MDTS?tag=pcexplorers-20', // Amazon Associates, tag pcexplorers-20
     pros: [
       'Enormous 11L capacity for £79–£90 — cheapest way to 11L in the UK',
       'Oven-style doors with viewing windows and internal lights',
@@ -315,6 +352,11 @@ export const airfryers: AirFryer[] = [
       'If capacity per pound is what matters, nothing in the UK touches the T17102. But buy it knowing the trade-offs: hand-washing, uneven sides, and oven-style baskets, not drawers.',
     summary:
       'Our UK Best Large Capacity pick. An 11L oven-style Tower for £79–£90 — the most space for the money, with real cleaning and unevenness trade-offs. Mumsnet Cleaning 2/5, Quality 2/5.',
+    reviewBody: [
+      "If capacity per pound is what matters, nothing in the UK touches this: 11 litres, two compartments, for £79 to £90 in Dec 2026, with a three-year guarantee. But be blunt: the T17102 is an oven, not a drawer fryer. Mumsnet, hands-on for a month with a family of four, found doors opening downwards like a mini oven, with food on mesh baskets and shelves on runners. That explains the cleaning complaints, fiddly turning and window crack. The controls are completely intuitive: Mumsnet scored ease of use 5 out of 5 and never needed the manual, and the viewing windows and internal lights feel useful at this price.",
+      "On cooking, the results are genuinely good and genuinely uneven. Mumsnet rated crispiness Excellent and doneness Excellent: chips, roasties, sausages, bacon, breakfast muffins, lasagne, whole chickens, roast vegetables and stuffing all cooked through excellently. But evenness was poor: Side B consistently cooked faster than Side A, undermining Sync cooking, and it dries food out faster than the tester's previous model, so it needs watching. Mumsnet scored performance 3 out of 5 and cooking results 4 out of 5; the tester would definitely not buy it again at full price.",
+      "Cleaning is the worst on this list. Mumsnet gave it 2 out of 5: no removable parts are dishwasher-safe, food sticks every time, including fish fingers and mini baking potatoes, and there are four baskets plus drip trays and shelves to scrub. A crack appeared in the right viewing window after one week, with no obvious cause; the tester suspects the doors opening down onto the worktop. It is louder than expected, the first thing the tester noticed. Robert Dyas buyers gave it 4 out of 5, mixed, including E3 overheating errors and a shallow fat tray that drips on the work surface. The footprint scored 5 out of 5 with Mumsnet, yet despite 11 litres it felt too small for a family of four: the shelf layout wastes space versus drawer volume. It suits budget couples or small families of three to four who will hand-wash and watch uneven sides.",
+    ],
     features: ['11L oven-style dual compartment', 'Viewing windows + internal lights', 'Sync + Smart Finish', 'Digital touch controls'],
     specs: [
       { label: 'Capacity', value: '11L (2 × 5.5L oven-style)' },
@@ -362,6 +404,11 @@ export const airfryers: AirFryer[] = [
       'The cleverest dual-zone design in the UK. If you want AF400UK performance but cannot give up half your worktop, the stacked SL400UK is the answer — if you can live with the height and the shaking.',
     summary:
       'A 9.5L dual-zone Ninja with stacked drawers — full family capacity in a far smaller footprint. BBC Good Food best overall. The best dual-zone for smaller UK kitchens.',
+    reviewBody: [
+      "This is the AF400UK, stacked. Same 9.5 litres, Sync cooking and six functions, but the drawers stack instead of sitting side by side, saving about 30 percent of worktop width: 28 centimetres instead of 41.5. In a normal UK kitchen, that is the difference between fitting a dual-zone fryer and not fitting one. BBC Good Food named it best overall in 2026 and gave it 5 out of 5, Trusted Reviews gave it 5 out of 5 and its Best Air Fryer 2024 award; TechRadar gave it 5 out of 5, calling it its favourite air fryer. Argos buyers rate it 4.5 out of 5 from 1,683 reviews, 86 percent recommending it.",
+      "Cooking is excellent, with one honest pattern: it rewards shaking more than the AF400UK does. BBC Good Food found Max Crisp chips crisp outside and fluffy inside, TechRadar called them gorgeous fluffy fries with perfect bite, and T3 found them uneven at first, fixed by shaking. TechRadar found perfectly crispy chicken wings without a drop of oil, Mumsnet found chicken and salmon with crisp skin without drying the fillets, and The Ambient roasted a whole chicken in about an hour. Two stainless-steel multi-layer racks cook on four levels, up to four foods at once, genuinely useful for a complete meal.",
+      "Uneven cooking is the recurring complaint across BBC Good Food, Expert Reviews, T3 and owners. T3 explains why: it heats from the back, the rear of the drawer is perforated, and oil and small bits fall out when you shake it. The racks are fiddly, turning food on the lower level is hard, and the crisper trays' silicone feet can snap off. BBC Good Food lists noise as a con; no decibel figure was found. Drawers, plates and racks are dishwasher-safe, Mumsnet scored cleaning 4 out of 5, but Argos owners say the drawers are harder to clean than the AF400UK. Tall at 38.5 centimetres, deep at 47 centimetres and heavy at 10.3 kilograms, it needs width, depth and cupboard height measured. At £179 to £179.99 in Dec 2026, against an RRP of £269.99, it costs £20 or more extra for the same litres.",
+    ],
     features: ['Stacked dual drawers', 'Sync & Match', '6 functions', 'Space-saving design'],
     specs: [
       { label: 'Capacity', value: '9.5L (2 stacked drawers)' },
@@ -406,6 +453,11 @@ export const airfryers: AirFryer[] = [
       'If chips are the main event, this is our pick. The Instant Vortex Plus Dual produced the most consistently golden, crunchy chips of any dual-zone under £120 in our tests.',
     summary:
       'Our UK Best for Chips pick. A 7.6L dual-basket Instant with a ClearCook window and superb chip results — a strong, cheaper dual-zone alternative.',
+    reviewBody: [
+      "If chips are the main event, read this one first. Mumsnet named it Best Air Fryer for Chips 2026 after two months testing homemade and frozen chips, roast potatoes, steak and leftovers, calling it the one to beat. Expert Reviews timed 500 grams of raw chips in 25 to 30 minutes at 190 degrees with no parboiling and named it Best Buy and Air Fryer of the Year 2023. Ideal Home still uses it every day after more than a year, and Argos buyers rate it 4.9 out of 5 from 344 reviews.",
+      "TechRadar found crisp, evenly browned fries and chicken wings every time, Ideal Home found chicken and Mediterranean vegetables perfect every time, five minutes faster than the oven, and Mumsnet found a medium-rare ribeye steak admirably well cooked. Frozen chips were consistently strong in Mumsnet testing, though no frozen timing was quoted. ClearCook windows and interior lights let you check food without opening the drawer and losing heat, which no Ninja at this price offers, and SyncCook and SyncFinish land a main and a side together. It is cheap to run: Expert Reviews measured 0.99 kilowatt-hours with both drawers at 200 degrees and 0.55 with a single drawer, the lowest dual-drawer figure in its comparison.",
+      "The limits are capacity and finish. At 7.6 litres total, each basket is only 3.8 litres, and Mumsnet says households of four or more may need bigger, cooking in two rounds or buying larger. The footprint is still large at 40.3 centimetres wide despite the smaller baskets. Cleaning is a strength: Mumsnet scored it 5 out of 5 and the drawers and grill plates are dishwasher-safe. The touchscreen scratches easily, there is no recipe booklet or cooking charts in the box, and the warranty is unresolved in the sources, with Mumsnet saying 1 year and BestReviews saying 3 years, so check the listing. The price is deal-dependent: £93 in the Mumsnet round-up and £150 at Argos in Dec 2026. It suits households of two to three, chip lovers, and buyers who want windows, lights and dual cooking for about £100 to £150.",
+    ],
     features: ['Dual baskets with SyncCook', 'ClearCook window', '6-in-1 functions', 'EvenCrisp technology'],
     specs: [
       { label: 'Capacity', value: '7.6L (2 × 3.8L)' },
@@ -435,7 +487,7 @@ export const airfryers: AirFryer[] = [
     power: '1,725W',
     priceLabel: '$89.98',
     priceUs: '$89.98',
-    buyUrlUs: 'https://www.amazon.com/s?k=Cosori+TurboBlaze+6-Qt', // AFFILIATE_LINK_TO_REPLACE
+    buyUrlUs: 'https://www.amazon.com/dp/B0C33CHG99?tag=pcexplorers-20', // Amazon Associates, tag pcexplorers-20 via OneLink
     pros: [
       'RTINGS Best Air Fryer for Most People; TechGearLab 79/100, Best for Families',
       'Best-in-class evenness — TechGearLab called its fries and tater tots exceptional',
@@ -456,6 +508,11 @@ export const airfryers: AirFryer[] = [
       'Our US Best Overall. The Cosori TurboBlaze 6-Qt is the air fryer we reach for most: quiet, fast, evenly cooked, and fairly priced. For most American kitchens, this is the one to buy.',
     summary:
       'Our USA Best Overall. A quiet, fast 6-qt Cosori with TurboBlaze airflow and outstandingly even crisping — the best all-round air fryer in the US for under $90. Buy the dark-gray CAF-DC601-KUS for the ceramic basket.',
+    reviewBody: [
+      "The Cosori TurboBlaze 6-Qt is the best all-rounder in the US. RTINGS names it the best air fryer for most people, scoring air frying 8.2, fries 7.8, wings 7.9 and versatility 9.7, with 81.2% of fries crispy on its standardised bench. TechGearLab scored it 79 out of 100 and named it best for families, TODAY named it best overall at 4.71 out of 5 with perfect 5 out of 5 marks for evenness, cleaning, noise and ease of use, and Wirecutter names it runner-up. Owners give it 4.8 stars from about 22,918 Amazon ratings, with only 5.9% of written reviews critical, the lowest share here, and on Reddit it is the community's number one favourite at 91% positive. At $89.98 in Dec 2026, against a $119.99 list price, it is one of the cheapest top-tier fryers here.",
+      "Its TurboBlaze DC motor has five fan speeds, up to 3,600 RPM, across a 90 to 450°F range and nine functions including Proof, Dehydrate, Broil and a dedicated Frozen mode. Low fan speeds proof dough and dehydrate gently; high speeds broil and cook frozen food fast. It is the quietest by reputation: Cosori lists under 53dB, though Tom's Guide measured about 68dB at maximum fan and temperature, so treat the 53dB figure as a maker claim measured differently. RTINGS measured a usable 6.3 qt and a 75.5 square inch cooking floor. In tests, fries and tater tots were exceptional, wings well browned and juicy if slightly less crisp than hoped, and salmon moist inside with crisp skin, the fastest salmon in TechGearLab's group at 10 minutes. But TechRadar dissented, calling it consistently inconsistent on chips, vegetables and cake, against Tom's Guide's Editor's Choice. It likely cooks hotter and faster than standard recipes expect, so lower the temperature by 10 to 15 degrees the first time you cook a new food, and shake the basket even though there is no shake reminder.",
+      "It suits 3 to 5-person households, first-time buyers who want one don't-overthink-it 6-qt, and noise-sensitive kitchens. At 11.8 by 14.4 by 11.9 inches and 13.2 lb it fits most counters, though the manual asks for 5 inches of clearance above. Cleaning is easy, with a dishwasher-safe basket and crisper plate, but the large centre hole in the crisper tray lets small food fall through, and the touchscreen shows fingerprints. Two warnings: buy the dark-gray CAF-DC601-KUS for the PFAS-free ceramic basket, since the light gray and cream Smart models are described only as nonstick and cost $129.99, and know the coating is disputed, with TechGearLab's table listing PTFE and RTINGS noting a PTFE crisper plate on a 2024 unit, against Cosori's current listing saying PFAS-free ceramic for the dark-gray model. Check the exact SKU. The 2023 Cosori recall of about 2 million older models does not cover the TurboBlaze.",
+    ],
     features: ['TurboBlaze DC motor, 5 fan speeds', '9 functions, 90–450°F', 'Preheats in under 3 minutes', 'Dishwasher-safe basket'],
     specs: [
       { label: 'Capacity', value: '6 qt (5.7 L)' },
@@ -483,7 +540,7 @@ export const airfryers: AirFryer[] = [
     power: '1,750W',
     priceLabel: '$98.99',
     priceUs: '$98.99',
-    buyUrlUs: 'https://www.amazon.com/s?k=Ninja+Air+Fryer+Pro+XL+AF181', // AFFILIATE_LINK_TO_REPLACE
+    buyUrlUs: 'https://www.amazon.com/dp/B0CS3V8M9H?tag=pcexplorers-20', // Amazon Associates, tag pcexplorers-20 via OneLink
     pros: [
       'Good Housekeeping Best Overall, lab 4.5/5 — excellent wings in 20 min, no flipping',
       'Extra-large 6.5-qt basket, rated for up to 5 lb of fries or 9 lb of wings',
@@ -503,6 +560,11 @@ export const airfryers: AirFryer[] = [
       'If you regularly cook for four or more and want one big basket rather than two small ones, the AF181 is the best big-batch single-basket air fryer in the US.',
     summary:
       'Our USA Best for Bigger Batches pick. A 6.5-qt Ninja Pro XL with Max Crisp — the best choice for large, single-basket cooking. Note: Amazon rating is pooled across Ninja listings.',
+    reviewBody: [
+      "The Ninja Air Fryer Pro XL AF181 is the biggest single basket here, and it holds the best wings result here. Good Housekeeping named it best overall in its lab test, with a 4.5 out of 5 lab rating, and found excellent wings without flipping in 20 minutes, juicy and tender in the centre with no added oil. TechGearLab scored it 75 out of 100, lower than the Cosori, and the gap between those two scores is the story of this fryer: it is fast and it is big, but it runs hot and its controls are odd. It is rated for up to 5 lb of fries or 9 lb of wings, the biggest fry load rating here, which is why it is the best-for-fries pick by load. The price moved too: $98.99 on 23 November 2026, $129.99 on 16 November, and $99.99 direct from Ninja on 23 November, against a $179.99 list price.",
+      "The rating needs a warning: the 4.7 stars from 11,130 ratings is Amazon's listing pooling ratings across related Ninja listings, not AF181-only. A model-filtered check found 4.7 stars across 2,197 ratings, with 539 written reviews of which 21.0% were critical, including 61 one-star reviews, a much higher critical share than the Cosori's 5.9%. The top critical-review theme is coating peeling and scratching, followed by noise, units stopping, and the fan running when the basket is pulled out. The temperature problem is the main thing to know about: TechGearLab measured an average of 410.3°F at a 400°F setpoint, plus 10.3°F hot, which is why its salmon came out drier and less moist than rivals. The controls make it worse: irregular 5 to 15°F steps, and no temperature selection at all between 400°F and 450°F, with Max Crisp fixed at 450°F. There is no shake reminder and no auto-pause when the basket is removed, and the fan keeps running while the basket is out, which owners complain about. The basket is also tall, not wide: TechGearLab measured only 74.8 square inches of cooking floor, less than the Cosori at 85.6 and the Instant at 87.8, so the extra capacity is mostly height and tall loads need frequent shaking. The ASIN was not verified in the Dec 2026 research, so check the model number on the listing before you buy.",
+      "On the plus side, TechGearLab found fries with perfect crunch and tater tots perfectly golden, with fries in 16 minutes after a 3-minute preheat, about 5 minutes less than other fryers in that test, though Good Housekeeping found 1 lb of fries browned heavily at the edges and needs shaking midway. Cleaning scored 8.0 out of 10 at TechGearLab, with the basket and crisper plate dishwasher-safe, but the drawer coating scratches easily and the crisper-plate holes create areas that are harder to clean. Noise opinions diverge, with some owners finding it tolerable and others calling it a distracting roar at high heat, and no decibel figure was found for the AF181 itself. It suits families of 2 to 4 who want the biggest single basket and buyers who prefer simple physical buttons, but not precision cooks, salmon and delicate-fish cooks unless you adjust the temperature down, or anyone who loads the basket to the brim, since it needs shaking and headroom.",
+    ],
     features: ['6.5-qt XL basket', 'Max Crisp technology', '6 functions', 'Dishwasher-safe parts'],
     specs: [
       { label: 'Capacity', value: '6.5 qt' },
@@ -528,9 +590,10 @@ export const airfryers: AirFryer[] = [
     reviewCount: 81573,
     capacity: '6 qt',
     power: '1,700W',
-    priceLabel: '$79.99',
-    priceUs: '$79.99',
-    buyUrlUs: 'https://www.amazon.com/s?k=Instant+Vortex+Plus+6-Qt+ClearCook', // AFFILIATE_LINK_TO_REPLACE
+    // Dec 4 2026 research: ClearCook $79.99 on 23 Nov, $89.98–$89.99 on 4 Dec; OdorErase version $89.99–$99.99.
+    priceLabel: '$79.99 – $89.99',
+    priceUs: '$79.99 – $89.99',
+    buyUrlUs: 'https://www.amazon.com/dp/B096N3FTZP?tag=pcexplorers-20', // Amazon Associates, tag pcexplorers-20 via OneLink
     pros: [
       'Outstanding value at $79.99 for a 6-qt model (typically $99.99)',
       'ClearCook window + interior light — see progress without losing heat',
@@ -550,6 +613,11 @@ export const airfryers: AirFryer[] = [
       'The best value air fryer in America. At $79.99, the Instant Vortex Plus 6-Qt ClearCook does almost everything the premium models do, with the bonus of a viewing window.',
     summary:
       'Our USA Best Value pick. A 6-qt Instant with a ClearCook window, six functions and excellent results for $79.99. Note: Amazon rating is pooled across Vortex Plus 6-qt listings.',
+    reviewBody: [
+      "The Instant Vortex Plus 6-Qt ClearCook is the cheapest good 6-qt here, and the most decorated 6-qt line in American test kitchens. Serious Eats, Food Network and America's Test Kitchen all name the Vortex Plus 6-qt best overall, and Good Housekeeping names the ClearCook best value, with a 4.3 out of 5 lab rating. The window and the interior light are the reason to buy this one over the Cosori: you can watch browning without opening the drawer and losing heat. The ClearCook was $79.99 on 23 November and $89.98 to $89.99 on 4 December 2026, and the OdorErase version is $89.99 to $99.99. It has six functions, EvenCrisp technology, dehydrate up to 72 hours, and a 95 to 400°F range at 1,700W.",
+      "But this is the fryer where the experts genuinely disagree, and both sides deserve to be heard. For it: Food Network called its fries the crispiest and most even across 25-plus models, Serious Eats cooked fries in 14 minutes, 6 minutes quicker than some models, and Good Housekeeping found wings and fries cooked evenly, while TechGearLab scored its temperature accuracy 10.0 out of 10, the most accurate in its group. Against it: RTINGS rates this exact ClearCook model's frying performance poorly, saying it does not have a good air frying performance, likely because of the placement of the fan, and TechGearLab scored its cooking quality 7.0 out of 10, the lowest of the three basket fryers it compared, finding cooking uneven and dry except for tater tots. Both can be true: it is accurate, and it is not unanimously the best cook. If even fries are your top priority, the Cosori is the safer pick.",
+      "Reliability is the recurring buyer complaint, and it is the real trade-off for the low price. Owners report units stopping working, LCD screens failing, close basket errors, and some units breaking after about 14 months, with warranty support described as slow or unhelpful, and a synthesis of about 23,820 reviews gave reliability 3.6 out of 5. The rating picture is also messy: the 4.5 stars from 81,573 ratings is pooled across Vortex Plus 6-qt listings, not ClearCook-only, while a ClearCook-specific aggregator gave 4.6 stars from about 7,887 buyers. Consumer Reports measured only 5.2 qt of usable capacity, not the claimed 6 qt. It is Quiet Mark certified and TechRadar measured about 52dB, the quietest fan here, but buyers complain about loud, unmutable beeps. The basket and tray are dishwasher-safe, the window fogs during high-moisture cooking, and the coating is PTFE nonstick per RTINGS, so do not call it PFAS-free. It suits beginners, visual cooks who want a window, and 2 to 4-person families on a budget, but not buyers who want 450°F searing or a long-term reliability record. Check the model number 140-3088-01, since the name Vortex Plus covers at least six different fryers.",
+    ],
     features: ['ClearCook window', 'EvenCrisp technology', '6-in-1 functions', 'Touch display'],
     specs: [
       { label: 'Capacity', value: '6 qt' },
@@ -573,11 +641,12 @@ export const airfryers: AirFryer[] = [
     stars: 0,
     reviewCount: 29,
     capacity: '10 qt (2 × 5 qt)',
-    // Ninja publishes no wattage for the DZ901 — do not invent one.
-    power: 'Not published by Ninja',
+    // Dec 4 2026 research: 1,690W and max 400°F per the Amazon listing;
+    // the full temperature range is NOT published by Ninja — do not assume 105–450°F (that is DZ201's range).
+    power: '1,690W',
     priceLabel: '$139.99',
     priceUs: '$139.99',
-    buyUrlUs: 'https://www.amazon.com/s?k=Ninja+DualZone+DZ901', // AFFILIATE_LINK_TO_REPLACE
+    buyUrlUs: 'https://www.amazon.com/dp/B0H1DB4KLX?tag=pcexplorers-20', // Amazon Associates, tag pcexplorers-20 via OneLink
     pros: [
       'Two 5-qt baskets — cook two different foods at once',
       'Smart Finish syncs both baskets to finish together',
@@ -586,8 +655,9 @@ export const airfryers: AirFryer[] = [
       '12.6 in tall — fits under cabinets where the DoubleStack (17.72 in) does not',
     ],
     cons: [
-      'New model, thin evidence: only 29 Amazon ratings and NO independent lab test of the DZ901 itself',
-      'Ninja publishes no wattage or max temperature for the DZ901',
+      'New model, thin evidence: only 29 Amazon ratings in the old Dec 2026 data (few ratings — Dec 4 research could not verify a count) and NO independent lab test of the DZ901 itself',
+      'Price is highly volatile — $199.99 on 2 Nov, $139.99 on 23 Nov (Dec 4 price not verified)',
+      'Max 400°F per the Amazon listing — no thermometer, and the full temperature range is not published by Ninja',
       '10 qt is a headline total — neither basket holds a 10-qt batch',
       'Takes up a lot of counter space — 16.93 in wide, 19.4 lb',
       'Two baskets + two plates = double the washing; 1-year warranty',
@@ -597,12 +667,17 @@ export const airfryers: AirFryer[] = [
       'The best dual-basket air fryer in the US by design. The DZ901 is the American equivalent of the UK AF400UK — same brilliant Sync cooking, bigger total capacity, and the most flexible family air fryer we ranked — but go in knowing the evidence is thin: no lab test yet, only 29 Amazon ratings.',
     summary:
       'Our USA Best Dual Basket pick. A 10-qt Ninja DualZone with Smart Finish — cook two foods at once and finish together. New model: only 29 Amazon ratings, no lab test yet.',
+    reviewBody: [
+      "The Ninja DualZone DZ901 is the only model here that cooks a main and a side at different temperatures and finishes them together. Two independent 5-qt baskets, each with its own heater, fan, time and temperature, add up to 10 qt in total. Smart Finish staggers the start so both finish at the same moment, and Match Cook duplicates the settings across both baskets when you want a double batch of the same food. For a family that eats chicken and fries, or salmon and vegetables, most nights, that solves the basket fryer's biggest problem, one temperature at a time. It was $139.99 in Dec 2026, against a $249.99 list price, and at 12.6 inches tall it fits under most upper cabinets, which the 17.72-inch DoubleStack does not.",
+      "But the evidence behind it is thin, and that matters more than the feature list. There is no independent lab test of the DZ901 itself in any source checked: it is a new 2026 model, and the old Dec 2026 data gave it only 29 Amazon ratings, while the Dec 4 research could not verify a review count at all. So no star rating and no DZ901 cooking times are quoted for it, because any fry or wing timing would be invented. What can be said comes from the DualZone lineage: Food Network named the DualZone (DZ201) best for families, TechGearLab called the 8-qt two-basket Ninja a favourite for meal prepping, and RTINGS rates the DZ201 nearly as versatile as the pricier DualZone Pro. The DZ901 is bigger than the DZ201, two 5-qt baskets instead of two 4-qt baskets, and the DZ201 itself is still on sale at $122.26, updated 4 December 2026, if you want the same idea with a proven owner record. Do not be fooled by the star rating you may see elsewhere: the DZ201's 4.8 stars from 25,230 Amazon ratings belongs to the DZ201, not the DZ901.",
+      "The price is volatile too, at $199.99 on Amazon on 2 November, $139.99 on 23 November, and $139.99 direct from SharkNinja on 25 November, with the 4 December price not verified, so check it twice. The Amazon listing gives a maximum of 400°F and 1,690W, and the full temperature range is not published by Ninja, so do not assume 105 to 450°F, since that range belongs to the DZ201. The DZ950 sibling adds a thermometer and 450°F if you want them. Dimensions conflict between sources, Amazon saying 16.1 by 14.2 by 12.6 inches at 18.7 lb and Ninja's own site saying 16.93 by 14.57 by 12.6 inches at 19.4 lb, so measure your counter with an inch to spare either way. Cleaning is the dual-basket trade-off: crisper plates are nonstick and dishwasher-safe, but two baskets and two plates mean double the washing of a single basket, and the baskets take up much of a dishwasher rack, while the baskets themselves are hand-wash recommended to prolong their life. At up to 16.93 inches wide and 19.4 lb it is the widest basket model here and needs about 17 inches of depth on the counter. There is no thermometer, no window and no app, and the warranty is one year. It suits families of 3 to 5 cooking a protein and a side most nights, meal-preppers, and households replacing two batches with one cook. It is not for one or two people, for small counters, for cooks who mainly make one large item like a whole chicken or a pizza, since neither basket holds a 10-qt batch, or for buyers who want a long warranty or a proven multi-year owner record.",
+    ],
     features: ['DualZone with Smart Finish', 'Match Cook', '6 functions per basket', '10-qt total capacity'],
     specs: [
       { label: 'Capacity', value: '10 qt (2 × 5 qt)' },
-      { label: 'Power', value: 'Not published by Ninja' },
-      { label: 'Functions', value: 'Air Fry, Roast, Bake, Reheat, Dehydrate, Max Crisp (per DZ lineage — verify against Ninja’s DZ901 page)' },
-      { label: 'Max temperature', value: 'Not published by Ninja' },
+      { label: 'Power', value: '1,690W' },
+      { label: 'Functions', value: 'Air Fry, Air Broil / Max Crisp, Roast, Bake, Reheat, Dehydrate' },
+      { label: 'Max temperature', value: '400°F max (Amazon listing — full range not published by Ninja)' },
       { label: 'Dimensions', value: '16.93 × 14.57 × 12.6 in' },
       { label: 'Weight', value: '19.4 lb' },
       { label: 'Dishwasher-safe parts', value: 'Crisper plates (nonstick)' },
@@ -624,7 +699,7 @@ export const airfryers: AirFryer[] = [
     power: '1,500W',
     priceLabel: '$149.95',
     priceUs: '$149.95',
-    buyUrlUs: 'https://www.amazon.com/s?k=Ninja+Crispi+FN101', // AFFILIATE_LINK_TO_REPLACE
+    buyUrlUs: 'https://www.amazon.com/dp/B0DDDD8WD6?tag=pcexplorers-20', // Amazon Associates, tag pcexplorers-20 via OneLink
     pros: [
       'Only model here with no nonstick-coated cooking surface — PFAS/PTFE-free borosilicate glass',
       'Glass containers — cook, serve and store without extra dishes; Recrisp leftovers in the same dish',
@@ -642,6 +717,11 @@ export const airfryers: AirFryer[] = [
       'The most interesting new design in the US. The Crispi is not for big families, but for one or two people who love glass, portability and easy serving, it is genuinely clever.',
     summary:
       'A portable glass air fryer system from Ninja — cook in glass, serve in glass, store in glass. Best for small households and portable use.',
+    reviewBody: [
+      "The Ninja Crispi FN101 is the most interesting new design in the US, and the only model here with no nonstick-coated cooking surface at all. It is a 1,500W PowerPod, heater, fan and controls in a detachable lid, that sits on top of borosilicate glass containers: a 4-qt and a 6-cup, both PFAS- and PTFE-free, freezer-to-air-fryer safe, and dishwasher-safe. You cook in the glass, serve in the glass, put the storage lid on, put it in the fridge, and Recrisp leftovers later in the same dish. For meal prep and leftovers, nothing else on this list works like that, and because the PowerPod nests inside the containers for storage, it is also the most storable model here. It was $149.95 in Dec 2026, against a $179.99 list price, with 4.4 stars from over 7,000 Amazon ratings.",
+      "But it is a specialist, not a family workhorse, and its price is its biggest problem: $149.95 for a 4-qt, 1,500W, 4-mode machine, when a basket 4-qt costs $50 to $80. The other problem is control: there is no exact temperature dial, preset modes only, up to 450°F Max Crisp, so a recipe that says air fry at 375°F needs translating, and that will frustrate precision cooks. RTINGS scored its air-frying only 6.0 out of 10, against 8.1 for the Crispi Pro, and Tom's Guide calls it less powerful than full-size fryers. Serious Eats' favourite in the Crispi line is the Crispi Pro AS101, not the FN101, so do not transfer that endorsement to this model. In cooking tests, Food Network found fries shatteringly crisp, chicken breasts browned and juicy in 16 minutes, zucchini evenly browned in 7 minutes, and muffins done in 10 minutes. TechAdvisor found a whole chicken took about 70 minutes and the skin never really crisped, though the meat was moist, a real limitation for large items, and TechRadar found Bake weak, with a browned top and raw middle.",
+      "Cleaning is the easiest conceptually, with glass containers and plates dishwasher-safe, no coated basket to baby, and no odour or stain retention, but glass gets very hot, so use the handles and let it cool before washing, it is heavier than a basket and can break if dropped, and there are a lot of parts to keep track of: pod, two containers, two plates, two lids and an adapter. Mumsnet warns the control pod gets very hot and needs careful handling. It suits one to two people, small kitchens, dorms and RVs, meal-preppers, PFAS-conscious buyers, and anyone who wants to see food cooking and store it in the same dish. It is not for families of four or more cooking daily, whole-chicken roasters, precision-recipe cooks, buyers wanting the cheapest 4-qt, or anyone who will drop it or hates handling hot glass.",
+    ],
     features: ['Glass cooking containers', 'Portable power pod', 'Max Crisp / Air Fry / Bake / Recrisp', 'Easy-clean glass'],
     specs: [
       { label: 'Capacity', value: '4-qt + 6-cup glass containers' },
@@ -668,7 +748,7 @@ export const airfryers: AirFryer[] = [
     power: '1,800W',
     priceLabel: '$399.95',
     priceUs: '$399.95',
-    buyUrlUs: 'https://www.amazon.com/s?k=Breville+Smart+Oven+Air+Fryer+Pro', // AFFILIATE_LINK_TO_REPLACE
+    buyUrlUs: 'https://www.amazon.com/dp/B01N5UPTZS?tag=pcexplorers-20', // Amazon Associates, tag pcexplorers-20 via OneLink
     pros: [
       'A true countertop oven — 13 functions: air fry, roast, bake, dehydrate, proof, slow cook and more',
       'Best toast/pizza/baking of any model here — ShouldIt 9.8/10 pizza, 9.0/10 toast; Wirecutter top air-fryer toaster oven',
@@ -686,6 +766,11 @@ export const airfryers: AirFryer[] = [
       'The premium pick. If you want one appliance to replace a toaster oven and an air fryer — and do both brilliantly — the Breville Smart Oven Air Fryer Pro is the best in the US.',
     summary:
       'Our USA Best Premium pick. A large countertop oven with super convection air frying, 13 functions and room for a whole turkey — the ultimate kitchen upgrade.',
+    reviewBody: [
+      "The Breville Smart Oven Air Fryer Pro BOV900 is not a basket fryer, and it should not be judged as one. It is a full countertop oven, 1 cubic foot with 13 functions including toast, bagel, broil, bake, roast, warm, pizza, proof, air fry, reheat, cookies, slow cook and dehydrate, with Element iQ and six independent quartz elements, that also air-fries. Wirecutter names it the top air-fryer toaster oven, Food Network names it best toaster-oven style, Forbes Vetted names it best air-fryer toaster oven, and TechGearLab scored it 82 out of 100 and named it best high-end toaster oven, with ease of use 10.0. If you will use toast, bake, roast, air fry and dehydrate every week, it replaces four appliances. If you only want fast fries and wings, it is the wrong machine at four to five times the price of a basket fryer.",
+      "The price needs a warning: $399.95 is the Dec 2026 price, and it is the list price. It was $299.95 on Amazon on Black Friday, the 365-day low, and $319.95 on 27 September, so do not quote $299.95 as the December price. The Amazon star figure is also weaker than the others here: about 4.5 stars from about 13,000 reviews, listing-derived via an aggregator, not a verified direct Amazon read. For cooking, air frying is a competent extra here, not its strongest mode. ShouldIt scored fries 8.6 out of 10, 18 minutes at 400°F air fry, slower than a basket fryer, since Serious Eats' Instant did fries in 14 minutes in a different lab. A 3-lb whole roasted chicken scored 8.9 out of 10. Where it beats every basket fryer on the list is everything else: ShouldIt scored pizza 9.8 out of 10, a 9-inch thick-crust pizza in 5 minutes at 450°F, and toast 9.0 out of 10, the best toast score it had recorded, while TechGearLab scored baking and roasting 8.3. It fits a 13-inch pizza, most 9 by 13 pans, a 12-cup muffin tray, a 14-lb turkey and a 5-qt Dutch oven, which no basket fryer here does.",
+      "Cleaning is the heaviest burden here: an oven cavity to wipe, multiple racks and pans, a crumb tray and a glass door, and the parts are not dishwasher-safe, which TechGearLab and Reviewed both flag. At 21.4 by 17.3 by 12.7 inches and 38.89 lb it is by far the largest and heaviest model here and needs a deep, permanent counter spot, so check the 17.3-inch depth against your counter depth. The exterior gets hot, the manual lacks cooking charts, and no noise figure was found for the BOV900. It suits daily cooks who will use toast, bake, roast, air fry and dehydrate weekly, small kitchens wanting one appliance instead of four, holiday cooks needing a second oven, and 2 to 4-person households using it as a primary oven. It is not for anyone who mainly wants fast fries and wings, for small counters, renters or anyone who needs to stow it, for budget buyers, or for one-person households. Do not confuse it with the BOV845 Smart Oven Pro, which has no air fry, or the BOV950 Joule at $499.95 list, which adds Wi-Fi and an app.",
+    ],
     features: ['13 cooking functions', 'Super convection', 'Element IQ heating', 'LCD display'],
     specs: [
       { label: 'Capacity', value: '1 cu ft (16 × 13.5 × 7 in interior)' },
@@ -695,6 +780,257 @@ export const airfryers: AirFryer[] = [
       { label: 'Dimensions', value: '21.4 × 17.3 × 12.7 in' },
       { label: 'Weight', value: '38.89 lb' },
       { label: 'Dishwasher-safe parts', value: 'Check per accessory — not all dishwasher-safe like a basket' },
+    ],
+  },
+  {
+    slug: 'ninja-air-fryer-pro-af141',
+    name: 'Ninja Air Fryer Pro AF141',
+    brand: 'Ninja',
+    region: 'us',
+    tagline: 'The crispiest fries in Wirecutter’s 2026 test — simple buttons, no fuss.',
+    badge: 'Best for Crispness — USA',
+    bestFor: '1–3 people, crispiest fries and wings, small kitchens',
+    rating: 9.2,
+    stars: 4.7,
+    // Dec 4 2026 research: 4.7 stars, but the review count CONFLICTS across sources (about 8,000 in one, about 96,000 in another — likely listing aggregation). No single figure is quoted, so reviewCount is 0 here — do not invent one.
+    reviewCount: 0,
+    capacity: '5 qt',
+    power: '1,750W',
+    priceLabel: '$78.99',
+    priceUs: '$78.99',
+    // ASIN B0CSZ7WBYW is from a SECONDARY source only — not directly verified on Amazon. Check the listing before buying.
+    buyUrlUs: 'https://www.amazon.com/dp/B0CSZ7WBYW?tag=pcexplorers-20', // Amazon Associates, tag pcexplorers-20 via OneLink — ASIN secondary-source only
+    pros: [
+      'Wirecutter top pick (June 2026) and Tom’s Guide best overall — crispiest fries, nuggets and wings in Wirecutter’s test',
+      'Simple physical buttons — no touchscreen, no app, no preheat needed',
+      'Low and wide at 10.39 in tall — fits under cabinets where taller fryers do not',
+      'Ceramic-coated basket, PTFE-free per RTINGS / Ninja via Wirecutter',
+      'Cheapest top-tier fryer here at $78.99 on sale (list $129.99)',
+      'Replacement baskets are sold — owners report units lasting 6–7 years',
+    ],
+    cons: [
+      'Runs hot — Wirecutter found it overshoots temperature (about 430°F at max)',
+      'Loud / droning fan, by owner reports',
+      'No viewing window',
+      'Max 400°F — no 450°F Max Crisp like the AF181',
+      'Only 1-year warranty',
+      'Amazon review count conflicts across sources — do not trust a single figure',
+    ],
+    verdict:
+      'The crispiest single-basket air fryer in the US for the money. If you want the crunchiest fries and wings and the simplest controls, the AF141 is the Wirecutter pick for a reason — just expect it to run hot and loud.',
+    summary:
+      'Our USA Best for Crispness pick. Wirecutter’s top pick (June 2026) — a 5-qt Ninja Pro with the crispiest fries in its test, simple buttons and a $78.99 sale price. Review count conflicts across sources, so none is quoted.',
+    reviewBody: [
+      "If crispness is the whole job, this is the fryer. Wirecutter, updated June 2026, names the Ninja Air Fryer Pro AF141 its top pick, and Tom's Guide names it best overall: the crispiest chicken nuggets, fries and wings in Wirecutter's test, the easiest interface, praised by Wirecutter's accessibility panel, and no preheat step. It is the only fryer here that two major labs both crown, and at $78.99 in Dec 2026, against a $129.99 list price, it is the cheapest top-tier fryer in the ranking. Amazon owners give it 4.7 stars, though the review count conflicts across sources, about 8,000 in one and about 96,000 in another, almost certainly listing aggregation, so no count is quoted for it.",
+      "What you get is deliberately simple: a 5-qt basket, four functions (Air Fry, Roast, Bake, Reheat), physical buttons, and a ceramic-coated basket that RTINGS and Ninja via Wirecutter describe as PTFE-free. There is no touchscreen, no app, no window and no preheat step, which is exactly the point for buyers who want to press a button and cook. At 14.84 by 11.3 by 10.39 inches it is low and wide, so it fits under cabinets where the taller AF181 and the stacked DoubleStack do not. Owners report units lasting six to seven years, and Ninja sells replacement baskets, a small thing that matters when a coating eventually wears. Cleaning is straightforward, with a dishwasher-safe basket and crisper plate.",
+      "The trade-offs are real. Wirecutter found it overshoots temperature, about 430°F at maximum, so delicate food can overcook if you trust the dial blindly. Owners call the fan loud and droning, and there is no window to check food without opening the drawer. Maximum temperature is 400°F, so there is no 450°F Max Crisp finish like the AF181 has, and the warranty is one year, half of Cosori's two. The ASIN in the buy link comes from a secondary source only and was not directly verified on Amazon, so check the model number AF141 on the listing before you buy, and do not confuse it with the AF140, which is the same 5-qt unit under an older code, or the AF181, the bigger 6.5-qt Pro XL. It is best for one to three people, fry and wing lovers who want the crispiest results, small kitchens, and buyers who prefer simple physical buttons over a touchscreen. It is not the pick for families of four or more, since the 5-qt basket means cooking in batches, or for precision cooks, anyone who wants a 450°F sear, or buyers who need a viewing window or a two-year warranty.",
+    ],
+    features: ['4-in-1 functions', 'Max 400°F', 'Physical buttons, no preheat', 'Dishwasher-safe ceramic basket'],
+    specs: [
+      { label: 'Capacity', value: '5 qt' },
+      { label: 'Power', value: '1,750W' },
+      { label: 'Functions', value: 'Air Fry, Roast, Bake, Reheat' },
+      { label: 'Max temperature', value: '400°F' },
+      { label: 'Dimensions', value: '14.84 × 11.3 × 10.39 in' },
+      { label: 'Weight', value: '~10.3 lb' },
+      { label: 'Dishwasher-safe parts', value: 'Basket & crisper plate' },
+    ],
+  },
+  {
+    slug: 'typhur-dome-2',
+    name: 'Typhur Dome 2',
+    brand: 'Typhur',
+    region: 'us',
+    tagline: 'The best premium air fryer — a wide, flat drawer that cooks a 12-inch pizza without flipping.',
+    badge: 'Best Premium — USA',
+    bestFor: 'Premium buyers, big single-layer batches, 12-inch pizza',
+    rating: 8.8,
+    stars: 4.5,
+    // Dec 4 2026 research: 4.5 stars, 1,316 ratings.
+    reviewCount: 1316,
+    capacity: '5.7 qt',
+    power: '1,750W',
+    priceLabel: '$386',
+    priceUs: '$386',
+    // NO verified ASIN for Typhur Dome 2 — do not invent one. Search link only.
+    buyUrlUs: 'https://www.amazon.com/s?k=Typhur+Dome+2', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
+    pros: [
+      'RTINGS best high-end air fryer; Prudent Reviews and Sprint Kitchen performance winner',
+      'Dual top and bottom heating elements — even cooking with no flipping',
+      'Wide flat drawer fits a 12-inch pizza in one layer',
+      'Quiet at 51 dB, with a self-clean function',
+      'Wings in 18 minutes and the most even cookies in Prudent Reviews’ tests',
+    ],
+    cons: [
+      'Expensive at $386 — about four times the Cosori TurboBlaze',
+      'Huge on the counter at 9 kg — needs a permanent spot',
+      'Warranty not verified in the sources checked — check the listing',
+      'No verified Amazon ASIN in the sources checked — check the model number at checkout',
+    ],
+    verdict:
+      'The best air fryer money can buy if performance and quiet matter more than price. The Typhur Dome 2 cooks more evenly than any basket fryer here — but at $386 it is a luxury, not a value pick.',
+    summary:
+      'Our USA Best Premium pick. RTINGS’ best high-end air fryer — a wide, flat 5.7-qt drawer with top and bottom elements, even no-flip cooking and room for a 12-inch pizza, at $386.',
+    reviewBody: [
+      "The Typhur Dome 2 is the best air fryer money can buy if performance matters more than price, and the most different shape here. It is a wide, flat drawer, not a tall basket: 5.7 qt spread over one layer, so a 12-inch pizza fits flat, and fries and wings cook in a single layer instead of piled up. RTINGS names it best high-end air fryer, and Prudent Reviews and Sprint Kitchen both name it a performance winner, with wings in 18 minutes and the most even cookies in Prudent Reviews' tests. It holds 4.5 stars from 1,316 Amazon ratings, and it was $386 in Dec 2026, against a $399 list price.",
+      "The trick is two heating elements, top and bottom, instead of one element and a fan. That is why it cooks evenly with no flipping: the bottom element browns the underside while the top crisps the top. It is also quiet at 51dB, and it has a self-clean function, which no basket fryer here offers. It runs at 1,750W across a 105 to 450°F range. The wide flat shape is the whole point of the machine, and it is what lets a single layer of food cook evenly where a tall basket would need shaking and rearranging.",
+      "The trade-offs are size and price. At 9 kg and 50 by 39.6 by 26.2 cm it is huge on the counter and needs a permanent spot, and at $386 it costs about four times the Cosori TurboBlaze, which does most of what this does for a quarter of the price. The warranty was not verified in the sources checked, so check the listing, and there is no verified Amazon ASIN in the sources checked, so the buy link goes to an Amazon search and you should check the model number at checkout. It suits premium buyers who want the most even cooking and the quietest premium fryer, pizza lovers, and cooks who batch in single layers. It is not for anyone on a budget, for small counters, or for buyers who need a verified warranty and a direct product link before they buy.",
+    ],
+    features: ['Dual top + bottom elements', 'No-flip even cooking', 'Self-clean function', '51 dB quiet'],
+    specs: [
+      { label: 'Capacity', value: '5.7 qt (5.3 L)' },
+      { label: 'Power', value: '1,750W' },
+      { label: 'Functions', value: 'Air Fry, Roast, Bake and more — check the listing' },
+      { label: 'Max temperature', value: '450°F' },
+      { label: 'Dimensions', value: '50 × 39.6 × 26.2 cm' },
+      { label: 'Weight', value: '9 kg' },
+      { label: 'Dishwasher-safe parts', value: 'Not verified — check the listing' },
+    ],
+  },
+  {
+    slug: 'ninja-crispi-pro-as101',
+    name: 'Ninja Crispi Pro AS101',
+    brand: 'Ninja',
+    region: 'us',
+    tagline: 'The Crispi, grown up — glass cooking, family-sized, with a real temperature dial.',
+    badge: 'Best Glass, Family Size — USA',
+    bestFor: 'Families who want glass cooking with adjustable temperature',
+    rating: 8.7,
+    stars: 0,
+    // Dec 4 2026 research: no single Amazon star average or review count verified for the AS101 — stars 0 means unrated, not 0 stars.
+    reviewCount: 0,
+    capacity: '6-qt + 2.5-qt glass',
+    power: '1,800W',
+    priceLabel: '$249.90',
+    priceUs: '$249.90',
+    // NO verified ASIN for Crispi Pro AS101 — do not invent one. Search link only.
+    buyUrlUs: 'https://www.amazon.com/s?k=Ninja+Crispi+Pro+AS101', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
+    pros: [
+      'RTINGS air-frying 8.1/10 — far ahead of the FN101’s 6.0/10',
+      'Adjustable temperature to 450°F in 5° steps — fixes the FN101’s preset-only problem',
+      '6 functions, including Roast, Dehydrate and Bake/Proof',
+      'Glass containers — PFAS/PTFE-free cooking surface, cook-serve-store like the FN101',
+      'Serious Eats’ editor favourite in the Crispi line — not the FN101',
+    ],
+    cons: [
+      'About $100 more than the FN101 at $249.90 (list $299.99)',
+      'Dimensions conflict between sources (11.8 × 12.2 × 11 in / 11.4 lb in one, 15.6 × 12.5 × 12.2 in / 16.5 lb in another) — measure before you buy',
+      'No single Amazon star average verified in the sources checked',
+      'Still a specialist glass system — bulky with many parts to store',
+    ],
+    verdict:
+      'The Crispi for families. The Pro fixes the FN101’s biggest flaw — no temperature dial — and cooks markedly better in RTINGS’ tests. If you loved the glass idea but need a bigger, more adjustable fryer, this is the one.',
+    summary:
+      'Our USA Best Glass, Family Size pick. The Crispi Pro AS101 — 6-qt + 2.5-qt glass, adjustable temperature to 450°F, RTINGS air-frying 8.1/10 — at $249.90.',
+    reviewBody: [
+      "The Ninja Crispi Pro AS101 is the Crispi that Serious Eats actually likes, and it fixes the FN101's biggest flaw. Launched in October 2025, it is a 6-qt plus 2.5-qt glass system with 1,800W, six functions including Max Crisp, Air Fry, Roast, Bake, Dehydrate and Proof, and, the key change, an adjustable temperature dial to 450°F in 5° steps. A recipe that says air fry at 375°F finally works as written. RTINGS scored its air-frying 8.1 out of 10, against 6.0 for the FN101: that is not a small gap, it is the difference between a good cook and a mediocre one. The Air Fryer Insider's review of 30 October 2026 puts it the same way, that the Pro is the Crispi for people who actually cook.",
+      "Everything else you liked about the FN101 carries over: borosilicate glass containers, a PFAS- and PTFE-free cooking surface, cook-serve-store in the same dish, and dishwasher-safe glass. You can watch food cook through the glass, and there is no coated basket to baby. The price is the problem: $249.90 on Amazon on 23 to 25 November 2026, and $269.95 on 30 October, against a $299.99 list price, about $100 more than the FN101. It is still a specialist glass system, bulky with many parts to store, and glass gets very hot and can break if dropped, so it needs the same careful handling as the smaller Crispi.",
+      "Two things were not verified in the sources checked, and both matter before you buy. No single Amazon star average was verified for the AS101, so none is quoted, and dimensions conflict between sources, 11.8 by 12.2 by 11 inches at 11.4 lb in one, and 15.6 by 12.5 by 12.2 inches at 16.5 lb in another, so measure your counter before you buy. There is also no verified ASIN in the sources checked, so the buy link goes to an Amazon search: check the model number AS101, not FN101, at checkout. It suits families who loved the glass idea but outgrew the FN101, precision cooks who need a temperature dial, and PFAS-conscious buyers who want a bigger glass fryer. It is not for budget buyers, since the FN101 does the same glass trick for about $100 less, for small kitchens, or for anyone who hates handling hot glass and tracking many parts.",
+    ],
+    features: ['Glass cooking containers', 'Adjustable temperature to 450°F', '6 functions', '1,800W'],
+    specs: [
+      { label: 'Capacity', value: '6-qt + 2.5-qt glass' },
+      { label: 'Power', value: '1,800W' },
+      { label: 'Functions', value: 'Max Crisp, Air Fry, Roast, Bake, Dehydrate, Proof' },
+      { label: 'Max temperature', value: '450°F (adjustable in 5° steps)' },
+      { label: 'Dimensions', value: '11.8 × 12.2 × 11 in / 11.4 lb — one source lists 15.6 × 12.5 × 12.2 in / 16.5 lb, unverified' },
+      { label: 'Dishwasher-safe parts', value: 'Glass containers' },
+    ],
+  },
+  {
+    slug: 'gourmia-gaf486',
+    name: 'Gourmia GAF486',
+    brand: 'Gourmia',
+    region: 'us',
+    tagline: 'Wirecutter’s budget pick — a real 4-qt air fryer for about $45.',
+    badge: 'Best Budget — USA',
+    bestFor: '1–2 people, first air fryer, tight budgets',
+    rating: 8.4,
+    stars: 4.6,
+    // Dec 4 2026 research: 4.6 stars from over 4,000 ratings in one source.
+    reviewCount: 4000,
+    capacity: '4 qt',
+    power: '1,300W',
+    priceLabel: '~$45',
+    priceUs: '~$45',
+    // NO verified ASIN for Gourmia GAF486 — do not invent one. Search link only.
+    buyUrlUs: 'https://www.amazon.com/s?k=Gourmia+GAF486', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
+    pros: [
+      'Wirecutter’s budget pick — the cheapest good air fryer here at about $45',
+      '12 presets — more than fryers costing twice as much',
+      '4.6 stars from over 4,000 Amazon ratings in one source',
+      '90–400°F range, 1,300W — genuinely capable for the price',
+    ],
+    cons: [
+      'Consumer Reports measured only 2.8 qt of usable capacity, not 4 qt',
+      'Drawer can be hard to seat properly',
+      'Owner reports of units failing around 1 year',
+      'Black coating chipping is a recurring owner complaint',
+      'Not the recalled Gourmia GTF7530 oven — different model, but check the model number',
+    ],
+    verdict:
+      'The cheapest air fryer worth buying in the US. At about $45 the Gourmia GAF486 does the core job well for one or two people — just buy it knowing the capacity is smaller than claimed and the coating needs gentle handling.',
+    summary:
+      'Our USA Best Budget pick. Wirecutter’s budget pick — a 4-qt Gourmia with 12 presets for about $45. Usable capacity measured at 2.8 qt by Consumer Reports.',
+    reviewBody: [
+      "The Gourmia GAF486 is Wirecutter's budget pick, and the cheapest air fryer worth buying in the US. It is a 4-qt basket with 12 presets, more than fryers costing twice as much, 1,300W, and a 90 to 400°F range, for about $45 in Dec 2026, though the price is sale-dependent so check it before you buy. It holds 4.6 stars from over 4,000 Amazon ratings in one source. For one or two people on a tight budget, or as a first air fryer, it does the core job, crisp, fast, low-oil cooking, for the price of a takeaway.",
+      "The honest catch is capacity. Consumer Reports measured only 2.8 qt of usable capacity, not the claimed 4 qt, and that bites hardest here because the basket is small to start with: it feeds one or two people, and anyone cooking for two together will be pushing it. Owners also report the drawer can be hard to seat properly, black coating chipping as a recurring complaint, and units failing around one year. The basket is top-rack dishwasher-safe, but the coating needs gentle handling, and there is no verified ASIN in the sources checked, so the buy link goes to an Amazon search and you should check the model number at checkout.",
+      "One safety note matters here: the Gourmia basket fryer is not the recalled Gourmia. In November 2026 Gourmia recalled about 175,951 GTF7530 French-door ovens, after doors closing when bumped caused 57 reports and 40 burns, with a free doorstop repair kit. The GAF486 is a different model and is not on that recall. Still, check the model number on the label, GAF486, not GTF7530, before you buy, and check cpsc.gov/Recalls. It suits one to two people on a tight budget who want presets and a real basket, but not anyone cooking for two or more together, who should buy a 5 or 6-qt instead, or anyone who wants a long warranty record and a direct product link.",
+    ],
+    features: ['12 presets', '90–400°F', '4-qt basket', 'Top-rack dishwasher-safe basket'],
+    specs: [
+      { label: 'Capacity', value: '4 qt claimed / 2.8 qt measured (Consumer Reports)' },
+      { label: 'Power', value: '1,300W' },
+      { label: 'Functions', value: '12 presets' },
+      { label: 'Max temperature', value: '400°F' },
+      { label: 'Dishwasher-safe parts', value: 'Basket (top rack)' },
+    ],
+  },
+  {
+    slug: 'dash-tasti-crisp-dcaf260',
+    name: 'Dash Tasti-Crisp DCAF260',
+    brand: 'Dash',
+    region: 'us',
+    tagline: 'Consumer Reports’ highest-rated air fryer it has ever tested — tiny, quiet and cheap.',
+    badge: 'Best Small — USA',
+    bestFor: '1 person, small kitchens, dorms, quiet cooking',
+    rating: 8.3,
+    stars: 0,
+    // Dec 4 2026 research: over 8,000 Amazon reviews, mostly 5 stars, in one source — but no single verified star average, so stars 0 means unrated, not 0 stars.
+    reviewCount: 8000,
+    capacity: '2.6 qt',
+    power: '1,000W',
+    priceLabel: '~$60',
+    priceUs: '~$60',
+    // NO verified ASIN for Dash DCAF260 — do not invent one. Search link only.
+    buyUrlUs: 'https://www.amazon.com/s?k=Dash+Tasti-Crisp+DCAF260', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
+    pros: [
+      'Consumer Reports’ highest-rated air fryer it has ever tested',
+      'Perfect Consumer Reports noise score — the quietest approach here',
+      'Tiny footprint and only 6 lb — fits anywhere, easy to store',
+      'About $60 — the cheapest way into a top-rated fryer',
+    ],
+    cons: [
+      'Consumer Reports measured only 2.4 qt of usable capacity, not 2.6 qt',
+      'Too small for two people cooking together — one portion at a time',
+      'No single verified Amazon star average in the sources checked',
+      'Basic controls — no presets or window',
+    ],
+    verdict:
+      'The best small air fryer in the US by Consumer Reports’ own testing. If you cook for one and want something tiny, quiet and cheap, the Dash Tasti-Crisp is the pick — just do not expect it to feed two.',
+    summary:
+      'Our USA Best Small pick. Consumer Reports’ highest-rated air fryer — a 2.6-qt Dash Tasti-Crisp for about $60, tiny and quiet, for one person.',
+    reviewBody: [
+      "The Dash Tasti-Crisp DCAF260 is Consumer Reports' highest-rated air fryer it has ever tested, which is a remarkable claim for a fryer that costs about $60 in Dec 2026. Consumer Reports tested about 86 to 90 models and weights controls, convenience, cleaning and noise heavily, and the Dash came out on top, with a perfect Consumer Reports noise score, the quietest approach here. It is a 2.6-qt basket at 1,000W, tiny at only 6 lb, with a footprint that fits anywhere and is easy to store. One source counts over 8,000 Amazon reviews, mostly 5 stars, though no single verified Amazon star average was found for it, so none is quoted.",
+      "The honest catch, as with the Gourmia, is capacity. Consumer Reports measured only 2.4 qt of usable capacity, not the claimed 2.6 qt, and that matters because the basket is small to start with: the Dash feeds one person, and it is too small for two people cooking together, one portion at a time. That is the pattern across this whole ranking, usable capacity is smaller than claimed, but it bites hardest on the smallest fryers. There is no verified ASIN in the sources checked, so the buy link goes to an Amazon search and you should check the model number at checkout.",
+      "It is deliberately basic: basic controls, no presets and no window, and no noise figure beyond the Consumer Reports perfect score to quote. The basket is dishwasher-safe, which keeps cleaning simple, and the tiny size and light weight make it the easiest fryer here to put away between uses. It suits one person, a dorm or an RV, or anyone who wants the quietest fryer Consumer Reports has tested and the cheapest way into a top-rated fryer. It is not for anyone cooking for two or more together, who should buy a 5 or 6-qt instead, or for anyone who wants presets, a viewing window, a long warranty record, or a direct product link.",
+    ],
+    features: ['Compact 2.6-qt basket', '1,000W', 'Lightweight at 6 lb', 'Dishwasher-safe basket'],
+    specs: [
+      { label: 'Capacity', value: '2.6 qt claimed / 2.4 qt measured (Consumer Reports)' },
+      { label: 'Power', value: '1,000W' },
+      { label: 'Weight', value: '6 lb' },
+      { label: 'Dishwasher-safe parts', value: 'Basket' },
     ],
   },
 ];
