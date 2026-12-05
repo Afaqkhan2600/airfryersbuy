@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ukPicks, usPicks, PRICE_NOTE } from '@/data/airfryers';
 import { useRegion } from '@/lib/region';
-import { RankedList } from '@/components/ProductCard';
+import { RankedList, ProductPhoto } from '@/components/ProductCard';
 import { ComparisonTable } from '@/components/ComparisonTable';
 import { Faq } from '@/components/Faq';
 import { AffiliateNote, BuyButton } from '@/components/ui';
@@ -54,9 +54,12 @@ export default function HomePage() {
           </p>
 
           {/* #1 pick */}
-          <div className="mt-10 grid gap-6 border-2 border-ink bg-smoke p-6 shadow-hard md:grid-cols-[auto_1fr_auto] md:items-center">
-            <span className="rank-number rank-number--solid text-8xl sm:text-9xl">01</span>
-            <div>
+          <div className="mt-10 grid min-w-0 gap-6 border-2 border-ink bg-smoke p-6 shadow-hard md:grid-cols-[auto_200px_minmax(0,1fr)_auto] md:items-center">
+            <span className="rank-number rank-number--solid shrink-0 text-8xl sm:text-9xl">01</span>
+            <div className="min-w-0">
+              <ProductPhoto product={no1} size="card" />
+            </div>
+            <div className="min-w-0">
               <p className="eyebrow text-accent">#1 Pick — {region === 'uk' ? 'UK' : 'USA'}</p>
               <h2 className="display mt-2 text-2xl sm:text-4xl">{no1.name}</h2>
               <p className="mt-2 max-w-xl text-neutral-600">{no1.summary}</p>

@@ -17,7 +17,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="display text-lg sm:text-xl">
+        <Link href="/" className="display min-w-0 shrink-0 text-base sm:text-xl">
           AirFryers<span className="text-accent">Buy</span>
           <span className="ml-1 hidden text-[10px] font-bold tracking-[0.25em] text-neutral-500 sm:inline">.COM</span>
         </Link>
@@ -32,7 +32,7 @@ export function Header() {
           <RegionToggle />
           <button
             type="button"
-            className="border-2 border-ink px-3 py-1.5 text-xs font-extrabold uppercase lg:hidden"
+            className="shrink-0 border-2 border-ink px-2 py-1.5 text-xs font-extrabold uppercase sm:px-3 lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label="Toggle menu"

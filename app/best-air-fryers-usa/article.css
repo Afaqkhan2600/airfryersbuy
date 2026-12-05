@@ -145,9 +145,22 @@
   font-size: 0.9rem;
 }
 .article .article-image-placeholder img {
-  max-width: 100%;
+  max-width: 620px;
+  width: 100%;
   height: auto;
   display: block;
+  margin: 0 auto;
+}
+/* Visible title under each photo — shows the air fryer's name even if the
+   photo file is missing, and as a caption when the photo loads. */
+.article .image-title {
+  display: block;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: center;
+  margin-top: 0.5rem;
 }
 
 /* Pros / cons — designed boxes */
@@ -160,13 +173,21 @@
 @media (min-width: 640px) {
   .article .pros-cons { grid-template-columns: 1fr 1fr; }
 }
-.article .pros-box, .article .cons-box { padding: 1rem 1.25rem; }
+.article .pros-box, .article .cons-box { padding: 0; overflow: hidden; }
+.article .pros-box h4, .article .cons-box h4 {
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  color: #fff;
+  font-size: 0.95rem;
+}
+.article .pros-box h4 { background: var(--green); }
+.article .cons-box h4 { background: var(--red); }
+.article .pros-box ul, .article .cons-box ul { padding: 1rem 1.25rem; margin-left: 0; }
+.article .pros-box li, .article .cons-box li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.article .pros-box li::before { content: "\2713"; color: var(--green); font-weight: 900; flex-shrink: 0; }
+.article .cons-box li::before { content: "\2715"; color: var(--red); font-weight: 900; flex-shrink: 0; }
 .article .pros-box { background: var(--green-bg); border: 2px solid var(--green); }
 .article .cons-box { background: var(--red-bg); border: 2px solid var(--red); }
-.article .pros-box h4, .article .cons-box h4 { margin-top: 0; }
-.article .pros-box h4 { color: var(--green); }
-.article .cons-box h4 { color: var(--red); }
-.article .pros-box ul, .article .cons-box ul { margin-left: 1.1rem; margin-bottom: 0; }
 
 /* Buy box */
 .article .buy-box {
@@ -174,9 +195,23 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-  border-top: 2px solid var(--ink);
-  padding-top: 1rem;
-  margin-top: 1.25rem;
+  border: 2px solid var(--ink);
+  background: var(--smoke);
+  box-shadow: 6px 6px 0 0 var(--ink);
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.article .buy-box .buy-price {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.article .buy-box > a {
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+@media (max-width: 640px) {
+  .article .buy-box { flex-direction: column; align-items: stretch; }
+  .article .buy-box > a { width: 100%; justify-content: center; }
 }
 .article .buy-button {
   display: inline-flex;
@@ -338,4 +373,63 @@
   .article .rank-big { font-size: 3.25rem; }
   .article .review-card { padding: 1rem; }
   .article table.article-table { font-size: 0.85rem; }
+}
+
+/* ── Mobile fixes (Dec 2026): stop the page scrolling left–right on phones ── */
+.article {
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  /* NOTE: do NOT add max-width here — the article's width comes from
+     Tailwind's max-w-4xl class on the <article> tag, and an unlayered
+     max-width here would beat it and stretch the article full-width. */
+}
+.article a {
+  overflow-wrap: anywhere;
+}
+/* Wide tables (quick picks, specs, size guide, running costs) scroll
+   inside their own box on a phone instead of pushing the whole page wide */
+.article table.article-table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.article table.article-table th,
+.article table.article-table td {
+  min-width: 0;
+}
+.article img,
+.article video {
+  max-width: 100%;
+  height: auto;
+}
+.article .review-card,
+.article .verdict-box,
+.article .top3-card,
+.article .split-box,
+.article .callout,
+.article .honesty-box,
+.article .mistakes-box,
+.article .toc {
+  max-width: 100%;
+  min-width: 0;
+}
+.article .review-head,
+.article .buy-box {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .article h2.article-h2 { font-size: 1.4rem; }
+  .article h3.article-h3 { font-size: 1.15rem; }
+  .article .rank-big { font-size: 3rem; }
+  .article .review-card { padding: 1rem; box-shadow: 4px 4px 0 0 var(--ink); }
+  .article .verdict-box { padding: 1rem; box-shadow: 4px 4px 0 0 var(--ink); }
+  .article table.article-table { font-size: 0.8rem; }
+  .article table.article-table th,
+  .article table.article-table td { padding: 0.5rem; }
+  .article .top3-image { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 380px) {
+  .article { font-size: 0.95rem; }
+  .article .rank-big { font-size: 2.5rem; }
 }

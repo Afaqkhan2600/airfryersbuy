@@ -106,7 +106,7 @@ function ArticleImage({ alt, title, src, priority }: { alt: string; title: strin
       aria-label={alt}
       title={title}
     >
-      {/* PHOTO — put the file in public/images/best-air-fryers-usa/ and set src="/images/best-air-fryers-usa/your-photo.jpg" on that product's own <ArticleImage> call only — do NOT change the src inside this function, that is what made all the images show the same image. Keep the alt and title exactly as written for SEO. */}
+      {/* PHOTO — src is the file in public/images/best-air-fryers-usa/, set on that product's own <ArticleImage> call only — do NOT change the src inside this function, that is what made all the images show the same image. Alt and title are unchanged for SEO. If no photo file is found, the air fryer's title below is shown instead of an empty placeholder. */}
       {src && (
         <img
           src={src}
@@ -118,7 +118,7 @@ function ArticleImage({ alt, title, src, priority }: { alt: string; title: strin
           fetchPriority={priority ? 'high' : undefined}
         />
       )}
-      {!src && <span>Photo placeholder — add your photo here. Keep the alt text and title for SEO.</span>}
+      <span className="image-title">{title}</span>
     </div>
   );
 }
@@ -127,7 +127,7 @@ function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
   return (
     <div className="pros-cons" aria-label="Pros and cons">
       <div className="pros-box">
-        <h4>What we liked</h4>
+        <h4>Pros</h4>
         <ul>
           {pros.map((p) => (
             <li key={p}>{p}</li>
@@ -135,7 +135,7 @@ function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
         </ul>
       </div>
       <div className="cons-box">
-        <h4>What we did not like</h4>
+        <h4>Cons</h4>
         <ul>
           {cons.map((c) => (
             <li key={c}>{c}</li>
@@ -208,7 +208,7 @@ function TopPickCard({
         <img className="top3-image" src={image} alt={alt} title={title} width={1200} height={800} loading="lazy" />
       ) : (
         <div className="top3-image article-image-placeholder" role="img" aria-label={alt} title={title}>
-          <span>Photo placeholder — add your photo here.</span>
+          <span className="image-title">{title}</span>
         </div>
       )}
       <p className="top3-badge">{badge}</p>

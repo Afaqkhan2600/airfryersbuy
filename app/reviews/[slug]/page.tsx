@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { airfryers, getBuyUrl, getPrice, PRICE_NOTE, type AirFryer } from '@/data/airfryers';
 import { productJsonLd, siteMetadata } from '@/lib/seo';
 import { ProsCons, VerdictBox } from '@/components/ComparisonTable';
+import { ProductPhoto } from '@/components/ProductCard';
 import { AffiliateNote, Breadcrumbs, BuyButton, RatingStars, ScoreBar } from '@/components/ui';
 
 export function generateStaticParams() {
@@ -63,8 +64,23 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
         </div>
       </div>
 
-      <div className="mt-10 grid gap-6 border-2 border-ink bg-smoke p-6 shadow-hard md:grid-cols-[1fr_auto] md:items-center">
-        <div className="max-w-md">
+      <div className="mt-10 flex justify-center border-2 border-ink bg-white p-6 shadow-hard">
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={product.name}
+            title={product.name}
+            className="h-64 w-auto max-w-full object-contain sm:h-72"
+          />
+        ) : (
+          <div className="flex h-64 w-full max-w-md items-center justify-center border-2 border-dashed border-line bg-smoke text-center font-bold text-neutral-500">
+            Photo coming soon — {product.name}
+          </div>
+        )}
+      </div>
+
+      <div className="mt-10 grid min-w-0 gap-6 border-2 border-ink bg-smoke p-6 shadow-hard md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+        <div className="min-w-0 max-w-md">
           <ScoreBar score={product.rating} />
           <p className="mt-3 text-sm leading-relaxed text-neutral-600">{product.summary}</p>
         </div>
@@ -117,9 +133,10 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
       <h2 className="display mt-12 text-3xl">More in {product.region === 'uk' ? 'the UK' : 'the USA'}</h2>
       <ul className="mt-5 space-y-3">
         {siblings.map((s) => (
-          <li key={s.slug} className="flex flex-wrap items-center justify-between gap-3 border-2 border-ink px-4 py-3">
-            <Link href={`/reviews/${s.slug}`} className="font-extrabold hover:text-accent">{s.name}</Link>
-            <span className="text-sm font-bold">{s.rating.toFixed(1)}/10 · {getPrice(s, s.region)}</span>
+          <li key={s.slug} className="flex min-w-0 flex-wrap items-center gap-3 border-2 border-ink px-4 py-3">
+            <ProductPhoto product={s} size="thumb" />
+            <Link href={`/reviews/${s.slug}`} className="min-w-0 flex-1 font-extrabold hover:text-accent">{s.name}</Link>
+            <span className="shrink-0 text-sm font-bold">{s.rating.toFixed(1)}/10 · {getPrice(s, s.region)}</span>
           </li>
         ))}
       </ul>

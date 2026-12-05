@@ -35,11 +35,40 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Mobile: never let the page scroll sideways. overflow-x: clip (not hidden)
+   stops the left-right wobble while keeping the sticky header working.
+   Every image, table and long link is also capped at the screen width. */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   background: #fff;
   color: var(--ink);
   font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* NOTE: do NOT put an unlayered `img { height: auto }` rule here — it beats
+   Tailwind's h-64 / h-44 height utilities and makes every product photo
+   blow up to its natural size on desktop. Tailwind's own preflight already
+   caps images at max-width: 100%, so nothing is needed here. */
+
+p,
+li,
+a,
+h1,
+h2,
+h3,
+td,
+th {
+  overflow-wrap: break-word;
+}
+
+a {
+  overflow-wrap: anywhere;
 }
 
 /* Monolith Ranked — Swiss display type */
@@ -81,4 +110,31 @@ body {
 ::selection {
   background: #ff4d00;
   color: #fff;
+}
+
+/* ── Phones and small tablets: media queries for every screen size ── */
+@media (max-width: 640px) {
+  /* Big display headings must never be wider than the phone */
+  .display {
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+  }
+  /* The 6px hard shadow on cards can push a card wider than the screen;
+     shrink it on phones so nothing sticks out */
+  .shadow-hard {
+    box-shadow: 4px 4px 0 0 #0a0a0a;
+  }
+  /* Rank numbers are huge on desktop — keep them inside the screen */
+  .rank-number {
+    font-size: 4.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .rank-number {
+    font-size: 3.75rem;
+  }
+  body {
+    font-size: 0.95rem;
+  }
 }

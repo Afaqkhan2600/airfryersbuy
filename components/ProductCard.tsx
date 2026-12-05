@@ -3,6 +3,32 @@ import type { AirFryer, Region } from '@/data/airfryers';
 import { getBuyUrl, getPrice } from '@/data/airfryers';
 import { AffiliateNote, BuyButton, RatingStars, ScoreBar } from './ui';
 
+export function ProductPhoto({ product, size }: { product: AirFryer; size: 'card' | 'thumb' }) {
+  const cls =
+    size === 'card'
+      ? 'h-44 w-full object-contain sm:h-48 md:h-40 md:w-[180px]'
+      : 'h-14 w-14 shrink-0 object-contain';
+  if (!product.image) {
+    return (
+      <div
+        className={
+          size === 'card'
+            ? 'flex h-44 w-full items-center justify-center border-2 border-dashed border-line bg-smoke px-3 text-center text-xs font-bold text-neutral-500 sm:h-48 md:h-40 md:w-[180px]'
+            : 'flex h-14 w-14 shrink-0 items-center justify-center border-2 border-dashed border-line bg-smoke text-center text-[10px] font-bold leading-tight text-neutral-500'
+        }
+      >
+        Photo coming soon
+      </div>
+    );
+  }
+  return (
+    <Link href={`/reviews/${product.slug}`} aria-label={`${product.name} — read the full review`}>
+      {/* Plain <img> (not next/image): local files, no optimiser config needed, works offline */}
+      <img src={product.image} alt={product.name} title={product.name} loading="lazy" className={cls} />
+    </Link>
+  );
+}
+
 export function ProductCard({
   product,
   rank,
@@ -14,9 +40,9 @@ export function ProductCard({
 }) {
   const rankLabel = String(rank).padStart(2, '0');
   return (
-    <article className="grid gap-6 border-2 border-ink bg-white p-5 shadow-hard sm:p-6 md:grid-cols-[auto_1fr_auto] md:items-start">
-      <div className="flex items-start gap-4 md:block">
-        <span className="rank-number text-7xl md:text-8xl" aria-label={`Rank ${rank}`}>
+    <article className="grid min-w-0 gap-5 border-2 border-ink bg-white p-5 shadow-hard sm:p-6 md:grid-cols-[auto_180px_minmax(0,1fr)_auto] md:items-start">
+      <div className="flex min-w-0 items-start gap-4 md:block">
+        <span className="rank-number shrink-0 text-7xl md:text-8xl" aria-label={`Rank ${rank}`}>
           {rankLabel}
         </span>
         {product.badge && (
@@ -26,7 +52,11 @@ export function ProductCard({
         )}
       </div>
 
-      <div>
+      <div className="min-w-0">
+        <ProductPhoto product={product} size="card" />
+      </div>
+
+      <div className="min-w-0">
         <h3 className="display text-xl leading-tight sm:text-2xl">
           <Link href={`/reviews/${product.slug}`} className="hover:text-accent">
             {product.name}
@@ -48,7 +78,7 @@ export function ProductCard({
         </p>
       </div>
 
-      <div className="flex flex-col items-start gap-2 border-t-2 border-ink pt-4 md:w-56 md:border-l-2 md:border-t-0 md:pl-6 md:pt-0">
+      <div className="flex min-w-0 flex-col items-start gap-2 border-t-2 border-ink pt-4 md:w-56 md:border-l-2 md:border-t-0 md:pl-6 md:pt-0">
         <span className="eyebrow text-neutral-500">Price · {region === 'uk' ? 'UK' : 'USA'}</span>
         <span className="display text-3xl">{getPrice(product, region)}</span>
         <BuyButton href={getBuyUrl(product, region)} />
@@ -66,7 +96,7 @@ export function RankedList({ products, region }: { products: AirFryer[]; region:
   return (
     <ol className="space-y-6">
       {sorted.map((p, i) => (
-        <li key={p.slug}>
+        <li key={p.slug} className="min-w-0">
           <ProductCard product={p} rank={i + 1} region={region} />
         </li>
       ))}

@@ -24,6 +24,8 @@ export type Region = 'uk' | 'us';
 
 export interface AirFryer {
   slug: string;
+  /** Product photo, relative to /public — shown on home, compare and review pages */
+  image?: string;
   name: string;
   brand: string;
   region: Region;
@@ -59,6 +61,7 @@ export const airfryers: AirFryer[] = [
   // ── UK ────────────────────────────────────────────────────────────────
   {
     slug: 'ninja-foodi-max-dual-af400uk',
+    image: '/images/best-air-fryers-uk/ninja-af400uk.webp',
     name: 'Ninja Foodi Max Dual Zone AF400UK',
     brand: 'Ninja',
     region: 'uk',
@@ -114,6 +117,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'cosori-turboblaze-6l',
+    image: '/images/best-air-fryers-uk/cosori-turboblaze-6l.webp',
     name: 'Cosori TurboBlaze 6L',
     brand: 'Cosori',
     region: 'uk',
@@ -213,6 +217,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'philips-5000-series-hd9280',
+    image: '/images/best-air-fryers-uk/philips-hd9280.webp',
     name: 'Philips 5000 Series Airfryer HD9280',
     brand: 'Philips',
     region: 'uk',
@@ -267,6 +272,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'ninja-af160uk',
+    image: '/images/best-air-fryers-uk/ninja-af160uk.webp',
     name: 'Ninja Air Fryer AF160UK',
     brand: 'Ninja',
     region: 'uk',
@@ -317,6 +323,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'tower-t17102-vortex-11l',
+    image: '/images/best-air-fryers-uk/tower-t17102.webp',
     name: 'Tower T17102 Vortx Vizion 11L Dual Compartment Air Fryer Oven',
     brand: 'Tower',
     region: 'uk',
@@ -371,6 +378,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'ninja-double-stack-xl-sl400uk',
+    image: '/images/best-air-fryers-uk/ninja-sl400uk.webp',
     name: 'Ninja Double Stack XL SL400UK',
     brand: 'Ninja',
     region: 'uk',
@@ -422,6 +430,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'instant-vortex-plus-dual-7-6l',
+    image: '/images/best-air-fryers-uk/instant-vortex-plus-dual.webp',
     name: 'Instant Vortex Plus Dual 7.6L',
     brand: 'Instant',
     region: 'uk',
@@ -473,6 +482,7 @@ export const airfryers: AirFryer[] = [
   // ── USA ───────────────────────────────────────────────────────────────
   {
     slug: 'cosori-turboblaze-6qt-caf-dc601',
+    image: '/images/best-air-fryers-usa/cosori-turboblaze-6qt.webp',
     name: 'Cosori TurboBlaze 6-Qt CAF-DC601',
     brand: 'Cosori',
     region: 'us',
@@ -526,6 +536,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'ninja-air-fryer-pro-xl-af181',
+    image: '/images/best-air-fryers-usa/ninja-af181.webp',
     name: 'Ninja Air Fryer Pro XL AF181',
     brand: 'Ninja',
     region: 'us',
@@ -578,6 +589,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'instant-vortex-plus-6qt-clearcook',
+    image: '/images/best-air-fryers-usa/instant-vortex-plus-6qt-clearcook.webp',
     name: 'Instant Vortex Plus 6-Qt ClearCook',
     brand: 'Instant',
     region: 'us',
@@ -630,6 +642,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'ninja-dualzone-dz901',
+    image: '/images/best-air-fryers-usa/ninja-dualzone-dz901.webp',
     name: 'Ninja DualZone DZ901',
     brand: 'Ninja',
     region: 'us',
@@ -685,6 +698,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'ninja-crispi-fn101',
+    image: '/images/best-air-fryers-usa/ninja-crispi-fn101.webp',
     name: 'Ninja Crispi FN101',
     brand: 'Ninja',
     region: 'us',
@@ -734,6 +748,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'breville-smart-oven-air-fryer-pro',
+    image: '/images/best-air-fryers-usa/breville-smart-oven-air-fryer-pro.webp',
     name: 'Breville Smart Oven Air Fryer Pro',
     brand: 'Breville',
     region: 'us',
@@ -784,6 +799,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'ninja-air-fryer-pro-af141',
+    image: '/images/best-air-fryers-usa/ninja-air-fryer-pro-af141.webp',
     name: 'Ninja Air Fryer Pro AF141',
     brand: 'Ninja',
     region: 'us',
@@ -838,6 +854,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'typhur-dome-2',
+    image: '/images/best-air-fryers-usa/typhur-dome-2.webp',
     name: 'Typhur Dome 2',
     brand: 'Typhur',
     region: 'us',
@@ -889,6 +906,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'ninja-crispi-pro-as101',
+    image: '/images/best-air-fryers-usa/ninja-crispi-pro-as101.webp',
     name: 'Ninja Crispi Pro AS101',
     brand: 'Ninja',
     region: 'us',
@@ -939,6 +957,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'gourmia-gaf486',
+    image: '/images/best-air-fryers-usa/gourmia-gaf486.webp',
     name: 'Gourmia GAF486',
     brand: 'Gourmia',
     region: 'us',
@@ -988,6 +1007,7 @@ export const airfryers: AirFryer[] = [
   },
   {
     slug: 'dash-tasti-crisp-dcaf260',
+    image: '/images/best-air-fryers-usa/dash-tasti-crisp-dcaf260.webp',
     name: 'Dash Tasti-Crisp DCAF260',
     brand: 'Dash',
     region: 'us',

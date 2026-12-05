@@ -93,7 +93,7 @@ export function RegionToggle() {
           type="button"
           onClick={() => setRegion(r)}
           aria-pressed={region === r}
-          className={`px-3 py-1.5 text-xs font-extrabold uppercase tracking-widest transition ${
+          className={`px-2 py-1.5 text-[11px] font-extrabold uppercase tracking-widest transition sm:px-3 sm:text-xs ${
             region === r ? 'bg-ink text-white' : 'bg-white text-ink hover:bg-smoke'
           }`}
         >

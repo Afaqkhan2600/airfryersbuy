@@ -102,7 +102,7 @@ function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
   return (
     <div className="pros-cons" aria-label="Pros and cons">
       <div className="pros-box">
-        <h4>What we liked</h4>
+        <h4>Pros</h4>
         <ul>
           {pros.map((p) => (
             <li key={p}>{p}</li>
@@ -110,7 +110,7 @@ function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
         </ul>
       </div>
       <div className="cons-box">
-        <h4>What we did not like</h4>
+        <h4>Cons</h4>
         <ul>
           {cons.map((c) => (
             <li key={c}>{c}</li>
@@ -222,13 +222,13 @@ export default function BestUkArticlePage() {
     'tower-t17102-vortex-11l': { lowPrice: 79, highPrice: 90 },
   };
   const productImages: Record<string, string> = {
-    'ninja-foodi-max-dual-af400uk': '/images/Ninja-AF400UK-Foodi-MAX-XL-Dual-Zone-9.5L-Air-Fryer-Room.jpg',
-    'ninja-double-stack-xl-sl400uk': '/images/Ninja-Double-Stack-XL-SL400UK.png',
-    'cosori-turboblaze-6l': '/images/Cosori-TurboBlaze-6L.webp',
-    'philips-5000-series-hd9280': '/images/Philips%205000%20Series%20HD9280.jpg',
-    'instant-vortex-plus-dual-7-6l': '/images/Instant%20Vortex%20Plus%20Dual%207.6L.jpg',
-    'ninja-af160uk': '/images/Ninja%20Air%20Fryer%20AF160UK.avif',
-    'tower-t17102-vortex-11l': '/images/Tower%20T17102%20Vortx%20Vizion%2011L.webp',
+    'ninja-foodi-max-dual-af400uk': '/images/best-air-fryers-uk/ninja-af400uk.webp',
+    'ninja-double-stack-xl-sl400uk': '/images/best-air-fryers-uk/ninja-sl400uk.webp',
+    'cosori-turboblaze-6l': '/images/best-air-fryers-uk/cosori-turboblaze-6l.webp',
+    'philips-5000-series-hd9280': '/images/best-air-fryers-uk/philips-hd9280.webp',
+    'instant-vortex-plus-dual-7-6l': '/images/best-air-fryers-uk/instant-vortex-plus-dual.webp',
+    'ninja-af160uk': '/images/best-air-fryers-uk/ninja-af160uk.webp',
+    'tower-t17102-vortex-11l': '/images/best-air-fryers-uk/tower-t17102.webp',
   };
   const rankedProducts = [af400, sl400, cosori6, philips, instant, af160, tower];
   const itemListJsonLd = {
@@ -588,7 +588,7 @@ export default function BestUkArticlePage() {
           rank="01"
           badge="Best Overall"
           why="Best for most families — two drawers, Sync cooking, crispiest chips"
-          image="/images/Ninja-AF400UK-Foodi-MAX-XL-Dual-Zone-9.5L-Air-Fryer-Room.jpg"
+          image="/images/best-air-fryers-uk/ninja-af400uk.webp"
           alt="Ninja Foodi Max Dual Zone AF400UK air fryer on a kitchen worktop"
           title="Ninja Foodi Max Dual Zone AF400UK — Best Overall Air Fryer UK 2027"
           anchor="#ninja-af400uk"
@@ -599,7 +599,7 @@ export default function BestUkArticlePage() {
           rank="02"
           badge="Best for Narrow Kitchens"
           why="Same 9.5L in 28cm wide — best if worktop width is tight"
-          image="/images/Ninja-Double-Stack-XL-SL400UK.png"
+          image="/images/best-air-fryers-uk/ninja-sl400uk.webp"
           alt="Ninja Double Stack XL SL400UK stacked dual air fryer in a small kitchen"
           title="Ninja Double Stack XL SL400UK — Best Air Fryer for Narrow Kitchens UK 2027"
           anchor="#ninja-sl400uk"
@@ -609,7 +609,7 @@ export default function BestUkArticlePage() {
           rank="03"
           badge="Best Single Drawer"
           why="Best single drawer under £100 — quiet, fast, even"
-          image="/images/Cosori-TurboBlaze-6L.webp"
+          image="/images/best-air-fryers-uk/cosori-turboblaze-6l.webp"
           alt="Cosori TurboBlaze 6L air fryer on a kitchen worktop"
           title="Cosori TurboBlaze 6L — Best Single-Drawer Air Fryer UK 2027"
           anchor="#cosori-turboblaze-6l"
@@ -633,7 +633,7 @@ export default function BestUkArticlePage() {
             </div>
           </div>
           <ArticleImage
-            src="/images/Ninja-AF400UK-Foodi-MAX-XL-Dual-Zone-9.5L-Air-Fryer-Room.jpg"
+            src="/images/best-air-fryers-uk/ninja-af400uk.webp"
             alt="Ninja Foodi Max Dual Zone AF400UK air fryer on a kitchen worktop"
             title="Ninja Foodi Max Dual Zone AF400UK — Best Overall Air Fryer UK 2027"
           />
@@ -714,7 +714,7 @@ export default function BestUkArticlePage() {
             </div>
           </div>
           <ArticleImage
-            src="/images/Ninja-Double-Stack-XL-SL400UK.png"
+            src="/images/best-air-fryers-uk/ninja-sl400uk.webp"
             alt="Ninja Double Stack XL SL400UK stacked dual air fryer in a small kitchen"
             title="Ninja Double Stack XL SL400UK — Best Air Fryer for Narrow Kitchens UK 2027"
           />
@@ -795,7 +795,7 @@ export default function BestUkArticlePage() {
             </div>
           </div>
           <ArticleImage
-            src="/images/Cosori-TurboBlaze-6L.webp"
+            src="/images/best-air-fryers-uk/cosori-turboblaze-6l.webp"
             alt="Cosori TurboBlaze 6L air fryer on a kitchen worktop"
             title="Cosori TurboBlaze 6L — Best Single-Drawer Air Fryer UK 2027"
           />
@@ -885,7 +885,7 @@ export default function BestUkArticlePage() {
             </div>
           </div>
           <ArticleImage
-            src="/images/Philips%205000%20Series%20HD9280.jpg"
+            src="/images/best-air-fryers-uk/philips-hd9280.webp"
             alt="Philips 5000 Series HD9280 air fryer on a kitchen worktop"
             title="Philips 5000 Series HD9280 — Best Even Browning Air Fryer UK 2027"
           />
@@ -956,7 +956,7 @@ export default function BestUkArticlePage() {
             </div>
           </div>
           <ArticleImage
-            src="/images/Instant%20Vortex%20Plus%20Dual%207.6L.jpg"
+            src="/images/best-air-fryers-uk/instant-vortex-plus-dual.webp"
             alt="Instant Vortex Plus Dual 7.6L air fryer with ClearCook viewing windows"
             title="Instant Vortex Plus Dual 7.6L — Best Air Fryer for Chips UK 2027"
           />
@@ -1025,7 +1025,7 @@ export default function BestUkArticlePage() {
             </div>
           </div>
           <ArticleImage
-            src="/images/Ninja%20Air%20Fryer%20AF160UK.avif"
+            src="/images/best-air-fryers-uk/ninja-af160uk.webp"
             alt="Ninja Air Fryer AF160UK 5.2 litre air fryer in a small kitchen"
             title="Ninja Air Fryer AF160UK — Best Budget Ninja Air Fryer UK 2027"
           />
@@ -1087,7 +1087,7 @@ export default function BestUkArticlePage() {
             </div>
           </div>
           <ArticleImage
-            src="/images/Tower%20T17102%20Vortx%20Vizion%2011L.webp"
+            src="/images/best-air-fryers-uk/tower-t17102.webp"
             alt="Tower T17102 Vortx Vizion 11L dual compartment air fryer oven"
             title="Tower T17102 Vortx Vizion 11L — Cheapest 11L Air Fryer UK 2027"
           />
