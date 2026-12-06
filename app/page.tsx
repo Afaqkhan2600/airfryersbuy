@@ -331,32 +331,30 @@ export default function HomePage() {
               {match ? (
                 <>
                   <p className="eyebrow text-[#ff8a4d]">Your match</p>
-                  <div className="mt-4 flex items-start gap-5">
-                    {match.image ? (
-                      <Link href={`/reviews/${match.slug}`} aria-label={`${match.name} — read the full review`}>
-                        <img
-                          src={match.image}
-                          alt={match.name}
-                          title={match.name}
-                          loading="eager"
-                          fetchPriority="high"
-                          className="h-32 w-32 shrink-0 border-2 border-white/30 bg-white object-contain p-1 sm:h-40 sm:w-40"
-                        />
-                      </Link>
-                    ) : (
-                      <div className="flex h-32 w-32 shrink-0 items-center justify-center border-2 border-dashed border-white/40 bg-ink px-2 text-center text-xs font-bold text-neutral-400 sm:h-40 sm:w-40">
-                        Photo coming soon
-                      </div>
-                    )}
-                    <div className="min-w-0">
-                      <h2 className="display text-2xl leading-tight sm:text-3xl">
-                        <Link href={`/reviews/${match.slug}`} className="hover:text-accent">
-                          {match.name}
-                        </Link>
-                      </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-neutral-300">{matchEntry.why}</p>
+                  {/* Photo on top, full width of the match card — change h-56 / sm:h-64
+                      to make it taller or shorter (e.g. h-72 for a bigger photo). */}
+                  {match.image ? (
+                    <Link href={`/reviews/${match.slug}`} aria-label={`${match.name} — read the full review`} className="mt-4 block">
+                      <img
+                        src={match.image}
+                        alt={match.name}
+                        title={match.name}
+                        loading="eager"
+                        fetchPriority="high"
+                        className="h-56 w-full border-2 border-white/30 bg-white object-contain p-2 sm:h-64"
+                      />
+                    </Link>
+                  ) : (
+                    <div className="mt-4 flex h-56 w-full items-center justify-center border-2 border-dashed border-white/40 bg-ink px-2 text-center text-xs font-bold text-neutral-400 sm:h-64">
+                      Photo coming soon
                     </div>
-                  </div>
+                  )}
+                  <h2 className="display mt-4 text-2xl leading-tight sm:text-3xl">
+                    <Link href={`/reviews/${match.slug}`} className="hover:text-accent">
+                      {match.name}
+                    </Link>
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-300">{matchEntry.why}</p>
                   <p className="mt-5 text-sm font-bold">
                     <span className="text-accent">★★★★★</span> {match.rating.toFixed(1)}/10 ·{' '}
                     {match.reviewCount.toLocaleString()} owner ratings
