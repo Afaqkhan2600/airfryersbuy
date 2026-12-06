@@ -10,6 +10,11 @@ export const metadata: Metadata = siteMetadata({
   description:
     'Best air fryer UK 2027: Ninja AF400UK, Ninja SL400UK, Cosori TurboBlaze 6L, Philips HD9280, Instant Vortex Plus Dual, Ninja AF160UK and Tower T17102 — ranked with real pros and cons, prices checked Dec 2026, and no single winner claimed.',
   path: '/best-air-fryers-uk',
+  languages: {
+    'en-GB': 'https://airfryersbuy.com/best-air-fryers-uk',
+    'en-US': 'https://airfryersbuy.com/best-air-fryers-usa',
+    'x-default': 'https://airfryersbuy.com/',
+  },
   ogImage: 'https://airfryersbuy.com/images/Best-AirFryers-To-Buy-In-The-UK-2027.webp',
   keywords: [
     'best air fryer uk',
@@ -309,6 +314,13 @@ export default function BestUkArticlePage() {
       <p className="mt-2 text-sm text-neutral-600">
         Tested and priced in Dec 2026, ranked for 2027 — prices are Dec 2026 snapshots, re-check on
         the day you buy.
+      </p>
+      <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+        New to air frying? Start with our step-by-step guide:{' '}
+        <Link href="/how-to-use-an-air-fryer" className="font-bold text-ink underline underline-offset-4 hover:text-accent">
+          How to Use an Air Fryer
+        </Link>{' '}
+        — setup, first cook, temperatures and cleaning, in plain English.
       </p>
 
       <ArticleImage

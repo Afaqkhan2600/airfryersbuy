@@ -6,7 +6,7 @@ import { Header, Footer } from '@/components/Header';
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://airfryersbuy.com'),
   title: {
-    default: 'AirFryersBuy.com — Best Air Fryers to Buy in the UK & USA (2026)',
+    default: 'AirFryersBuy.com — Best Air Fryers to Buy in the UK & USA (2027)',
     template: '%s | AirFryersBuy.com',
   },
   description:

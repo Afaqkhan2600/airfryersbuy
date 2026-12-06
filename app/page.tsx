@@ -111,8 +111,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* HOW WE TEST + BUYING GUIDE */}
-      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 md:grid-cols-2">
+      {/* HOW WE TEST + BUYING GUIDE + HOW TO USE */}
+      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 md:grid-cols-2 lg:grid-cols-3">
         <Link href="/how-we-test" className="group border-2 border-ink p-8 hover:bg-smoke">
           <p className="display text-5xl text-accent">01</p>
           <h3 className="display mt-4 text-2xl">How we test</h3>
@@ -126,6 +126,14 @@ export default function HomePage() {
           <h3 className="display mt-4 text-2xl">Buying guide</h3>
           <p className="mt-2 leading-relaxed text-neutral-600">
             What size do you need? Dual or single? How much should you spend? Answered in plain English.
+          </p>
+          <span className="mt-4 inline-block font-extrabold uppercase tracking-wide underline underline-offset-4 group-hover:text-accent">Read the guide →</span>
+        </Link>
+        <Link href="/how-to-use-an-air-fryer" className="group border-2 border-ink p-8 hover:bg-smoke md:col-span-2 lg:col-span-1">
+          <p className="display text-5xl text-accent">03</p>
+          <h3 className="display mt-4 text-2xl">How to use an air fryer</h3>
+          <p className="mt-2 leading-relaxed text-neutral-600">
+            Setup, first cook, temperatures, cleaning and safety — every type of air fryer, step by step.
           </p>
           <span className="mt-4 inline-block font-extrabold uppercase tracking-wide underline underline-offset-4 group-hover:text-accent">Read the guide →</span>
         </Link>

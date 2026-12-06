@@ -122,6 +122,7 @@ export default function BuyingGuidePage() {
           <Link href="/best-air-fryers-usa" className="border-2 border-ink px-6 py-3 font-extrabold uppercase tracking-wide hover:bg-ink hover:text-white">Best USA →</Link>
           <Link href="/compare" className="border-2 border-ink px-6 py-3 font-extrabold uppercase tracking-wide hover:bg-ink hover:text-white">Compare →</Link>
           <Link href="/how-we-test" className="border-2 border-ink px-6 py-3 font-extrabold uppercase tracking-wide hover:bg-ink hover:text-white">How we test →</Link>
+          <Link href="/how-to-use-an-air-fryer" className="border-2 border-ink px-6 py-3 font-extrabold uppercase tracking-wide hover:bg-ink hover:text-white">How to use one →</Link>
         </div>
       </div>
       <div className="mt-12">

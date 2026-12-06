@@ -10,6 +10,11 @@ export const metadata: Metadata = siteMetadata({
   description:
     'Best air fryer USA 2027: Cosori TurboBlaze 6-Qt, Ninja AF141, Instant Vortex Plus ClearCook, Ninja AF181, Ninja DualZone DZ901, Ninja Crispi FN101, Typhur Dome 2, Breville Smart Oven Air Fryer Pro, Ninja Crispi Pro AS101, Gourmia GAF486 and Dash Tasti-Crisp — ranked with real pros and cons, prices checked Dec 2026, and no lab test invented.',
   path: '/best-air-fryers-usa',
+  languages: {
+    'en-GB': 'https://airfryersbuy.com/best-air-fryers-uk',
+    'en-US': 'https://airfryersbuy.com/best-air-fryers-usa',
+    'x-default': 'https://airfryersbuy.com/',
+  },
   ogImage: 'https://airfryersbuy.com/images/best-air-fryers-usa/best-air-fryer-usa-featured-top5.webp',
   keywords: [
     'best air fryer usa',
@@ -351,6 +356,13 @@ export default function BestUsaArticlePage() {
         This is the best air fryer USA 2027 guide — ten air fryers, ranked honestly, with the
         split verdict, the real pros and cons, the expert disagreements, and the prices as they
         were in November and December 2026.
+      </p>
+      <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+        New to air frying? Start with our step-by-step guide:{' '}
+        <Link href="/how-to-use-an-air-fryer" className="font-bold text-ink underline underline-offset-4 hover:text-accent">
+          How to Use an Air Fryer
+        </Link>{' '}
+        — setup, first cook, temperatures and cleaning, in plain English.
       </p>
 
       <ArticleImage

@@ -9,6 +9,7 @@ const NAV = [
   { label: 'Best USA', href: '/best-air-fryers-usa' },
   { label: 'Compare', href: '/compare' },
   { label: 'Buying Guide', href: '/buying-guide' },
+  { label: 'How to Use', href: '/how-to-use-an-air-fryer' },
   { label: 'How We Test', href: '/how-we-test' },
 ];
 
@@ -85,6 +86,7 @@ export function Footer() {
             <li><Link href="/best-air-fryers-usa" className="hover:text-accent">Best Air Fryers USA</Link></li>
             <li><Link href="/compare" className="hover:text-accent">Compare All</Link></li>
             <li><Link href="/buying-guide" className="hover:text-accent">Buying Guide</Link></li>
+            <li><Link href="/how-to-use-an-air-fryer" className="hover:text-accent">How to Use an Air Fryer</Link></li>
           </ul>
         </div>
         <div>

@@ -7,6 +7,8 @@ export function siteMetadata(opts: {
   path?: string;
   keywords?: string[];
   ogImage?: string;
+  /** hreflang map, e.g. { 'en-GB': ukUrl, 'en-US': usUrl, 'x-default': homeUrl } */
+  languages?: Record<string, string>;
 }): Metadata {
   const url = `${SITE_URL}${opts.path ?? '/'}`;
   // Default OG image is the Best Air Fryer UK 2027 featured image. Pages that
@@ -18,7 +20,7 @@ export function siteMetadata(opts: {
     title: opts.title,
     description: opts.description,
     keywords: opts.keywords,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: opts.languages },
     openGraph: {
       title: opts.title,
       description: opts.description,
