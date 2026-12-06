@@ -170,15 +170,17 @@ function BuyBox({ slug, price }: { slug: string; price: string }) {
   const p = getProduct(slug);
   if (!p) return null;
   return (
+    <>
     <div className="buy-box" aria-label={`Buy ${p.name}`}>
       <span className="buy-price" aria-label={`Price ${price}`}>
         {price}
       </span>
       <BuyButton href={getBuyUrl(p, 'us')} big label="Check Price on Amazon" />
-      <span className="text-sm text-neutral-500">
-        Checked Dec 2026 — check current price on Amazon. Prices are Dec 2026 snapshots, not live checkout prices.
-      </span>
     </div>
+    <p className="buy-note">
+      Checked Dec 2026 — check current price on Amazon. Prices are Dec 2026 snapshots, not live checkout prices.
+    </p>
+    </>
   );
 }
 
@@ -790,6 +792,7 @@ export default function BestUsaArticlePage() {
             it is the community’s number one favourite at 91% positive, praised for quiet
             operation and easy cleanup.
           </p>
+          <h4 className="article-h4">What makes it special</h4>
           <p>
             What makes it special is the DC motor with five fan speeds, up to 3,600 RPM. Low fan
             speeds proof dough and dehydrate gently at 90°F; high speeds broil and cook frozen food
@@ -800,28 +803,29 @@ export default function BestUsaArticlePage() {
             measurement. RTINGS measured a usable 6.3 qt and a 75.5 sq in cooking floor — bigger
             than the claimed 6 qt suggests.
           </p>
-          <h3 className="article-h4">Cooking tests — fries, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — fries, chicken, frozen food</h4>
           <p>
-            <strong>Fries [Expert test]:</strong> TechGearLab called its fries and tater tots
+            [Expert test] TechGearLab called its fries and tater tots
             exceptional after a 4-minute preheat — crunchy, chip-like exterior, fluffy interior,
             browning remarkably uniform, though not perfectly even. RTINGS found fries crispy and
             golden brown, with only a few under- or overcooked pieces. Tater tots took 18 minutes
             after preheat.
           </p>
           <p>
-            <strong>Chicken [Expert test]:</strong> TechGearLab found wings with good browning,
+            [Expert test] TechGearLab found wings with good browning,
             slightly less crisp than hoped, but excellent juiciness, and salmon moist inside with
             crisp skin — the fastest salmon in its group, cooked in 10 minutes to 145°F. RTINGS
             found wings take a little longer, with less even browning, but mostly crispy outside
             and tender and moist inside.
           </p>
           <p>
-            <strong>Frozen food [Expert test]:</strong> the dedicated Frozen turbo mode is the
+            [Expert test] The dedicated Frozen turbo mode is the
             selling point, and Cosori claims up to 46% faster — but that claim is against
             Cosori’s own older CP168 and Pro Gen 2 models, not against air fryers generally
             [Manufacturer spec]. Treat it as a Cosori-vs-Cosori claim. In the lab, frozen food
             cooks fast and crisps well; the fan speed does the work.
           </p>
+          <h4 className="article-h4">The dissenting voice</h4>
           <p>
             Now the one dissenting voice, which I will not hide. [Expert test] TechRadar’s test of
             the same 6L model found results often inconsistent — uneven with some foods and
@@ -838,7 +842,8 @@ export default function BestUsaArticlePage() {
             <h3 className="article-h4" style={{ marginTop: 0 }}>
               Warning: buy the dark-gray model — and know the coating is disputed
             </h3>
-            <p>
+            <h4 className="article-h4">Which model to buy</h4>
+          <p>
               Buy the <strong>dark-gray CAF-DC601-KUS</strong> for the PFAS-free ceramic basket.
               The light gray and cream TurboBlaze Smart models cost $129.99, are app-connected, and
               their baskets are described only as nonstick — no PFAS wording — and one spec table
@@ -900,6 +905,7 @@ export default function BestUsaArticlePage() {
             sale against a $129.99 list. For one to three people in a small kitchen, it is hard to
             argue with.
           </p>
+          <h4 className="article-h4">Deliberately simple</h4>
           <p>
             What you get is deliberately simple: a 5-qt basket, four functions, physical buttons,
             and a ceramic-coated basket that RTINGS and Ninja via Wirecutter describe as PTFE-free.
@@ -908,6 +914,7 @@ export default function BestUsaArticlePage() {
             DoubleStack do not. Owners report units lasting six to seven years, and Ninja sells
             replacement baskets — a small thing that matters when a coating eventually wears.
           </p>
+          <h4 className="article-h4">The trade-offs</h4>
           <p>
             The trade-offs are real. [Expert test] Wirecutter found it overshoots temperature —
             about 430°F at maximum — so delicate food can overcook if you trust the dial blindly.
@@ -924,7 +931,8 @@ export default function BestUsaArticlePage() {
             <h3 className="article-h4" style={{ marginTop: 0 }}>
               Warning: AF140 is the same fryer under an older code
             </h3>
-            <p>
+            <h4 className="article-h4">Don’t confuse the models</h4>
+          <p>
               The AF141 is sold in some listings as the <strong>AF140</strong> — the older code
               for the same 5-qt unit. That is the same fryer, not a different model. But do not
               confuse it with the <strong>AF181</strong>, the bigger 6.5-qt Pro XL with Max Crisp
@@ -982,6 +990,7 @@ export default function BestUsaArticlePage() {
             the drawer and losing heat. ClearCook was $79.99 on 23 November and $89.98–$89.99 on
             4 December 2026; the OdorErase version is $89.99–$99.99.
           </p>
+          <h4 className="article-h4">Where the experts disagree</h4>
           <p>
             But this is the fryer where the experts genuinely disagree, and I am going to report
             both sides instead of picking one. <strong>For:</strong> Food Network called its fries
@@ -996,8 +1005,9 @@ export default function BestUsaArticlePage() {
             dry except for tater tots. Both can be true: it is accurate, and it is not unanimously
             the best cook. If even fries are your top priority, the Cosori is the safer pick.
           </p>
+          <h4 className="article-h4">A warning about the star rating</h4>
           <p>
-            <strong>The pooled-rating warning:</strong> the 4.5 stars from 81,573 ratings is
+            The 4.5 stars from 81,573 ratings is
             pooled across Vortex Plus 6-qt listings — it is not ClearCook-only. A ClearCook-
             specific aggregator gave 4.6 stars from about 7,887 buyers, while another roundup
             cites 4.5 stars from 81,617 ratings and a plain Vortex Plus figure of 4.6 stars from
@@ -1009,7 +1019,7 @@ export default function BestUsaArticlePage() {
             the weakest reliability record here. Consumer Reports measured only 5.2 qt of usable
             capacity, not the claimed 6 qt.
           </p>
-          <h3 className="article-h4">Cooking tests — fries, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — fries, chicken, frozen food</h4>
           <p>
             <strong>Fries [Expert test]:</strong> see the conflict above — crispiest and most even
             at Food Network, poor frying at RTINGS. Serious Eats: 14 minutes. <strong>Chicken
@@ -1021,8 +1031,9 @@ export default function BestUsaArticlePage() {
             RTINGS — Instant does not state a max temperature for the ClearCook on its own page —
             so it has less searing power for proteins than the 450°F Cosori and Ninja.
           </p>
+          <h4 className="article-h4">Noise, cleaning and model numbers</h4>
           <p>
-            <strong>Noise and cleaning:</strong> it is Quiet Mark certified [Manufacturer spec] —
+            It is Quiet Mark certified [Manufacturer spec] —
             the only brand with Quiet Mark air fryers — and TechRadar measured about 52dB, the
             quietest here. But buyers repeatedly complain about loud, unmutable beeps, loud enough
             to wake the kids. Fan noise and beep noise are different things, and this fryer is
@@ -1098,8 +1109,9 @@ export default function BestUsaArticlePage() {
             it runs hot and its controls are odd. The price moved too: $98.99 on 23 November, $129.99
             on 16 November, $99.99 direct from Ninja on 23 November, against a $179.99 list.
           </p>
+          <h4 className="article-h4">A warning about the star rating</h4>
           <p>
-            <strong>The pooled-rating warning:</strong> the 4.7 stars from 11,130 ratings is
+            The 4.7 stars from 11,130 ratings is
             Amazon’s listing pooling ratings across related Ninja listings — it is not AF181-
             only. A model-filtered check found 4.7 stars across 2,197 ratings, with 539 written
             reviews of which 21.0% were critical, including 61 one-star reviews. That is a much
@@ -1107,9 +1119,9 @@ export default function BestUsaArticlePage() {
             coating peeling and scratching, followed by noise, units stopping, and the fan running
             when the basket is pulled out.
           </p>
-          <h3 className="article-h4">Cooking tests — fries, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — fries, chicken, frozen food</h4>
           <p>
-            <strong>Fries [Expert test]:</strong> TechGearLab found fries with perfect crunch and
+            [Expert test] TechGearLab found fries with perfect crunch and
             tater tots perfectly golden — fries in 16 minutes after a 3-minute preheat, about 5
             minutes less than other fryers in that test. Good Housekeeping found 1 lb of fries fit
             with room to spare, but browned heavily at the edges — shake midway. Ninja rates it
@@ -1117,14 +1129,15 @@ export default function BestUsaArticlePage() {
             why it is the best-for-fries pick by load.
           </p>
           <p>
-            <strong>Chicken [Expert test]:</strong> TechGearLab found wings crispy outside and
+            [Expert test] TechGearLab found wings crispy outside and
             juicy and moist inside, with pretty good browning. Salmon came out drier and less
             moist than rivals — because the fryer runs hot. <strong>Frozen food [Expert
             test]:</strong> Max Crisp, fixed at 450°F, gives notably faster, crispier results on
             frozen food if times are adjusted and food is shaken frequently.
           </p>
+          <h4 className="article-h4">The temperature problem</h4>
           <p>
-            <strong>The temperature problem [Expert test]:</strong> TechGearLab measured an average
+            [Expert test] TechGearLab measured an average
             of 410.3°F at a 400°F setpoint — plus 10.3°F hot. That is why the salmon dried out.
             The controls make it worse: irregular 5 to 15°F steps, and no temperature selection at
             all between 400°F and 450°F. Max Crisp is fixed at 450°F. There is no shake reminder
@@ -1135,8 +1148,9 @@ export default function BestUsaArticlePage() {
             height, so tall loads brown unevenly and need frequent shaking. One comparison measured
             about 1,560W of actual power draw against the 1,750W rating.
           </p>
+          <h4 className="article-h4">Noise and cleaning</h4>
           <p>
-            <strong>Noise and cleaning:</strong> noise opinions diverge — some owners find it
+            Noise opinions diverge — some owners find it
             tolerable and fairly quiet, others call it a distracting roar at high heat. No decibel
             figure was found for the AF181 itself, and Tom’s Guide’s ~72dB figure belongs to the
             older AF141, not this model, so I do not quote it. Cleaning scored 8.0 out of 10 at
@@ -1148,7 +1162,8 @@ export default function BestUsaArticlePage() {
             <h3 className="article-h4" style={{ marginTop: 0 }}>
               Warning: three generations share the name “Ninja Air Fryer Pro”
             </h3>
-            <p>
+            <h4 className="article-h4">Don’t confuse the models</h4>
+          <p>
               The <strong>AF181 (6.5 qt, Max Crisp 450°F)</strong> is the current single-basket
               Pro on sharkninja.com. The <strong>AF141 (5 qt, 4-in-1, max 400°F)</strong> and the{' '}
               <strong>AF101 (4 qt)</strong> no longer appear on Ninja’s store, but Amazon
@@ -1208,6 +1223,7 @@ export default function BestUsaArticlePage() {
             vegetables, most nights, that solves the basket fryer’s biggest problem — one
             temperature at a time.
           </p>
+          <h4 className="article-h4">The evidence problem</h4>
           <p>
             But I have to be honest about the evidence, because it is thin. <strong>There is no
             independent lab test of the DZ901 itself</strong> in any source I read. It is a new
@@ -1221,6 +1237,7 @@ export default function BestUsaArticlePage() {
             baskets instead of two 4-qt baskets — and the DZ201 itself is still on sale at $122.26,
             updated 4 December 2026, if you want the same idea with a proven owner record.
           </p>
+          <h4 className="article-h4">Price and the rating trap</h4>
           <p>
             The price is volatile, so check it twice. The DZ901 was $199.99 on Amazon on 2
             November, $139.99 on 23 November, and $139.99 direct from SharkNinja on 25 November —
@@ -1244,9 +1261,9 @@ export default function BestUsaArticlePage() {
               crisper plates are dishwasher-safe.
             </p>
           </div>
-          <h3 className="article-h4">Cooking — what we know, and what we do not</h3>
+          <h4 className="article-h4">Cooking — what we know, and what we do not</h4>
           <p>
-            <strong>Fries, chicken and frozen food:</strong> no DZ901-specific lab timings were
+            No DZ901-specific lab timings were
             found, so I do not invent them. By design, chicken goes in one basket and fries or
             vegetables in the other, finishing together — that is the whole point of the machine,
             and it is why it ranks fifth despite the thin evidence. Predecessor owners of the
@@ -1254,8 +1271,9 @@ export default function BestUsaArticlePage() {
             than expected, and recipes running longer than the stated times. Treat both as warnings
             for the DZ901 too, until a lab tests it.
           </p>
+          <h4 className="article-h4">Cleaning and size</h4>
           <p>
-            <strong>Cleaning and size:</strong> crisper plates are nonstick and dishwasher-safe
+            Crisper plates are nonstick and dishwasher-safe
             [Manufacturer spec]. Two baskets and two plates means double the washing of a single
             basket — the most repeated dual-basket owner complaint in general — and the baskets
             take up much of a dishwasher rack. At up to 16.93 inches wide and 19.4 lb, it is the
@@ -1317,6 +1335,7 @@ export default function BestUsaArticlePage() {
             else on this list works like that. The PowerPod nests inside the containers for
             storage, so it is also the most storable model here.
           </p>
+          <h4 className="article-h4">A specialist, not a workhorse</h4>
           <p>
             But it is a specialist, not a family workhorse, and its price is its biggest problem:
             $149.95 for a 4-qt, 1,500W, 4-mode machine, when a basket 4-qt costs $50 to $80. Amazon
@@ -1328,16 +1347,16 @@ export default function BestUsaArticlePage() {
             than full-size fryers. The Crispi Pro, the AS101 at $249.90, fixes this with a
             temperature dial — at about twice the price.
           </p>
-          <h3 className="article-h4">Cooking tests — fries, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — fries, chicken, frozen food</h4>
           <p>
-            <strong>Fries [Expert test]:</strong> Food Network found fries shatteringly crisp.
+            [Expert test] Food Network found fries shatteringly crisp.
             Currys found fries crispy outside and fluffy inside with very little oil. TechAdvisor
             found panko cauliflower its best success at 15 minutes, and cookies excellent in 4 to
             5 minutes — one at a time, and looking a bit burnt. Mumsnet rated crispiness excellent
             when not overcrowded, and quicker than a conventional oven.
           </p>
           <p>
-            <strong>Chicken [Expert test]:</strong> Food Network found chicken breasts browned and
+            [Expert test] Food Network found chicken breasts browned and
             juicy in 16 minutes, zucchini evenly browned in 7 minutes, and muffins done in 10
             minutes. Currys found chicken juicy, evenly cooked and golden. TechAdvisor found a
             whole chicken took about 70 minutes and the skin never really crisped, though the meat
@@ -1348,8 +1367,9 @@ export default function BestUsaArticlePage() {
             FN101 was found, so I do not invent one. TechRadar found Bake weak — browned top, raw
             middle.
           </p>
+          <h4 className="article-h4">Cleaning and handling</h4>
           <p>
-            <strong>Cleaning and handling:</strong> the easiest conceptually — glass containers and
+            The easiest conceptually — glass containers and
             plates dishwasher-safe, no coated basket to baby, no odour or stain retention. But
             glass gets very hot, so use the handles and let it cool before washing; it is heavier
             than a basket and can break if dropped; and there are a lot of parts to keep track of —
@@ -1362,7 +1382,8 @@ export default function BestUsaArticlePage() {
             <h3 className="article-h4" style={{ marginTop: 0 }}>
               Warning: Serious Eats’ favourite Crispi is not this one
             </h3>
-            <p>
+            <h4 className="article-h4">Don’t confuse it with the Crispi Pro</h4>
+          <p>
               Serious Eats highlights the <strong>Crispi Pro AS101</strong> as an editor favourite
               — 6-in-1, 6-qt plus 2.5-qt, temperature dial to 450°F, about $250 to $300. Do not
               transfer that endorsement to the FN101. There is also a Crispi DualZone DD101, two
@@ -1423,16 +1444,19 @@ export default function BestUsaArticlePage() {
             fryer. Prudent Reviews and Sprint Kitchen both name it a performance winner, with
             wings in 18 minutes and the most even cookies in Prudent Reviews’ tests.
           </p>
+          <h4 className="article-h4">How it works</h4>
           <p>
-            The trick is two heating elements, top and bottom, instead of one element and a fan.
-            That is why it cooks evenly with no flipping — the bottom element browns the underside
-            while the top crisps the top. It is also quiet at 51dB, and it has a self-clean
-            function, which no basket fryer here offers. At 9 kg and 50 cm wide it is huge, and
-            at $386 it costs about four times the Cosori TurboBlaze. The warranty was not verified
-            in the sources checked, so check the listing, and there is no verified Amazon ASIN in
-            the sources checked — the buy link below goes to an Amazon search, so check the model
-            number at checkout. The Typhur Sync 8-Qt also appears in cook-offs, but it was not
-            separately verified here.
+            The trick is two heating elements, top and bottom, instead of one element and a fan. That is why it
+            cooks evenly with no flipping — the bottom element browns the underside while the top crisps the
+            top. It is also quiet at 51dB, and it has a self-clean function, which no basket fryer here offers.
+          </p>
+          <h4 className="article-h4">Size, price and what to check</h4>
+          <p>
+            At 9 kg and 50 cm wide it is huge, and at $386 it costs about four times the Cosori TurboBlaze. The
+            warranty was not verified in the sources checked, so check the listing, and there is no verified
+            Amazon ASIN in the sources checked — the buy link below goes to an Amazon search, so check the model
+            number at checkout. The Typhur Sync 8-Qt also appears in cook-offs, but it was not separately
+            verified here.
           </p>
           <ProsCons pros={typhur.pros} cons={typhur.cons} />
           <SpecTable specs={typhur.specs} />
@@ -1485,24 +1509,25 @@ export default function BestUsaArticlePage() {
             fries and wings, it is the wrong machine at four to five times the price of a basket
             fryer.
           </p>
+          <h4 className="article-h4">Price warning</h4>
           <p>
-            <strong>Price warning:</strong> $399.95 is the December 4 price, and it is the list
+            $399.95 is the December 4 price, and it is the list
             price. It was $299.95 on Amazon on Black Friday — the 365-day low — and $319.95 on 27
             September. Do not quote $299.95 as the December price, and do not expect it to be
             $299.95 when you click through. The Amazon star figure is also weaker than the others
             here: about 4.5 stars from about 13,231 reviews on 9 November via an aggregator,
             listing-derived, not a verified direct Amazon read.
           </p>
-          <h3 className="article-h4">Cooking tests — fries, chicken, and everything else</h3>
+          <h4 className="article-h4">Cooking tests — fries, chicken, and everything else</h4>
           <p>
-            <strong>Fries [Expert test]:</strong> ShouldIt scored fries 8.6 out of 10 — 18 minutes
+            [Expert test] ShouldIt scored fries 8.6 out of 10 — 18 minutes
             at 400°F air fry, tossed at 10 minutes. Good, not best-in-class, and slower than a
             basket fryer: Serious Eats’ Instant did fries in 14 minutes in a different lab,
             so present that as indicative, not a head-to-head ranking. Air frying is a competent
             extra here, not its strongest mode.
           </p>
           <p>
-            <strong>Chicken [Expert test]:</strong> ShouldIt scored a 3-lb whole roasted chicken
+            [Expert test] ShouldIt scored a 3-lb whole roasted chicken
             8.9 out of 10 — 50 minutes at 350°F air fry, better than roast mode for protein. The
             Tested Hub, over nine weeks, found wings crisp-skinned and fries crisped properly.
             <strong>Everything else [Expert test]:</strong> this is where it beats every basket
@@ -1513,8 +1538,9 @@ export default function BestUsaArticlePage() {
             of that. The temperature range is given as 150–500°F in one spec table, but it is not
             consistently stated across sources — verify it on the listing.
           </p>
+          <h4 className="article-h4">Cleaning and size</h4>
           <p>
-            <strong>Cleaning and size:</strong> the heaviest cleaning burden here. An oven cavity
+            The heaviest cleaning burden here. An oven cavity
             to wipe, multiple racks and pans, a crumb tray and a glass door — and the parts are not
             dishwasher-safe, which TechGearLab and Reviewed both flag. No basket-in-the-dishwasher-
             and-done workflow. At 21.4 × 17.3 × 12.7 inches and 38.89 lb, it is by far the largest
@@ -1577,16 +1603,19 @@ export default function BestUsaArticlePage() {
             The Air Fryer Insider’s review, 30 October 2026, puts it the same way — the Pro is the
             Crispi for people who actually cook.
           </p>
+          <h4 className="article-h4">What carries over</h4>
           <p>
-            Everything else you liked about the FN101 carries over: borosilicate glass containers,
-            PFAS- and PTFE-free cooking surface, cook-serve-store in the same dish, dishwasher-safe
-            glass. The price is the problem: $249.90 on Amazon 23–25 November, $269.95 on 30
-            October, against a $299.99 list — about $100 more than the FN101. And two things were
-            not verified in the sources checked: no single Amazon star average, and dimensions that
-            conflict between sources — 11.8 × 12.2 × 11 inches at 11.4 lb in one, 15.6 × 12.5 ×
-            12.2 inches at 16.5 lb in another. Measure your counter before you buy, and check the
-            model number: AS101, not FN101. There is no verified ASIN in the sources checked, so
-            the buy link below goes to an Amazon search.
+            Everything else you liked about the FN101 carries over: borosilicate glass containers, PFAS- and
+            PTFE-free cooking surface, cook-serve-store in the same dish, dishwasher-safe glass.
+          </p>
+          <h4 className="article-h4">Price and what to check</h4>
+          <p>
+            The price is the problem: $249.90 on Amazon 23–25 November, $269.95 on 30 October, against a $299.99
+            list — about $100 more than the FN101. And two things were not verified in the sources checked: no
+            single Amazon star average, and dimensions that conflict between sources — 11.8 × 12.2 × 11 inches
+            at 11.4 lb in one, 15.6 × 12.5 × 12.2 inches at 16.5 lb in another. Measure your counter before you
+            buy, and check the model number: AS101, not FN101. There is no verified ASIN in the sources checked,
+            so the buy link below goes to an Amazon search.
           </p>
           <ProsCons pros={crispiPro.pros} cons={crispiPro.cons} />
           <SpecTable specs={crispiPro.specs} />
@@ -1638,6 +1667,7 @@ export default function BestUsaArticlePage() {
             price before you buy — and neither has a verified ASIN in the sources checked, so both
             buy links below go to an Amazon search.
           </p>
+          <h4 className="article-h4">The catch — capacity</h4>
           <p>
             The honest catch, for both, is capacity. Consumer Reports measured the Gourmia at only
             2.8 qt of usable capacity, not the claimed 4 qt, and the Dash at only 2.4 qt, not 2.6
@@ -1648,6 +1678,7 @@ export default function BestUsaArticlePage() {
             The Dash has no presets and no window, and no single verified Amazon star average was
             found for it, even though one source counts over 8,000 Amazon reviews, mostly 5 stars.
           </p>
+          <h4 className="article-h4">A safety note</h4>
           <p>
             One safety note that matters here: the Gourmia basket fryer is <strong>not</strong> the
             recalled Gourmia. In November 2026 Gourmia recalled about 175,951 GTF7530 French-door

@@ -145,15 +145,17 @@ function BuyBox({ slug, price }: { slug: string; price: string }) {
   const p = getProduct(slug);
   if (!p) return null;
   return (
+    <>
     <div className="buy-box" aria-label={`Buy ${p.name}`}>
       <span className="buy-price" aria-label={`Price ${price}`}>
         {price}
       </span>
       <BuyButton href={getBuyUrl(p, 'uk')} big label="Check Price on Amazon" />
-      <span className="text-sm text-neutral-500">
-        As an Amazon Associate, we earn from qualifying purchases. Checked Dec 2026 — check current price on Amazon.
-      </span>
     </div>
+    <p className="buy-note">
+      As an Amazon Associate, we earn from qualifying purchases. Checked Dec 2026 — check current price on Amazon.
+    </p>
+  </>
   );
 }
 
@@ -662,29 +664,31 @@ export default function BestUkArticlePage() {
             models in real family kitchens. BBC Good Food gave it 5 out of 5, and the Good
             Housekeeping Institute scored it 95 out of 100 for families.
           </p>
-          <h3 className="article-h4">Cooking tests — chips, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — chips and chicken</h4>
           <p>
-            <strong>Chips [Expert test]:</strong> Mumsnet cooked fries in about 12 minutes, rather
+            [Expert test] Mumsnet cooked fries in about 12 minutes, rather
             crispy, and the kids inhaled them. TechRadar found homemade and frozen fries crisp
             outside with soft centres, though browning was not perfectly uniform. Use Max Crisp for
             frozen chips, shake the drawer halfway, and do not overcrowd — overcrowding is the
             number one cause of soggy chips in every model on this list.
           </p>
           <p>
-            <strong>Chicken [Expert test]:</strong> TechRadar found crisp chicken wings. BBC Good
+            [Expert test] TechRadar found crisp chicken wings. BBC Good
             Food found chicken breast moist with a slight golden colour, and salmon with crispy
             skin, cooked at different temperatures in the two drawers with no flavour transfer.
             Mumsnet cooked buttermilk chicken, shawarma and schnitzel over a month of daily use, all
             good. A whole large chicken is a squeeze in a 4.75-litre drawer — cook pieces instead.
           </p>
+          <h4 className="article-h4">Frozen food</h4>
           <p>
-            <strong>Frozen food [Expert test]:</strong> Max Crisp mode, up to 240°C, is designed for
+            [Expert test] Max Crisp mode, up to 240°C, is designed for
             frozen food. TechRadar found frozen fries good. No major test quoted a timed frozen-food
             test for this model, so I will not invent one — expect frozen chips and nuggets to crisp
             well, and check them a few minutes early the first time.
           </p>
+          <h4 className="article-h4">Noise and cleaning</h4>
           <p>
-            <strong>Noise and cleaning [Expert test]:</strong> TechRadar measured 60.7dB. Mumsnet
+            [Expert test] TechRadar measured 60.7dB. Mumsnet
             said it was not as loud as a microwave, but not quiet — a droning hum, background white
             noise, not too disruptive. Cleaning scored 5 out of 5 with Mumsnet, and the drawers and
             crisper plates are dishwasher-safe. [Buyer reviews] A small number of owners report
@@ -742,29 +746,31 @@ export default function BestUkArticlePage() {
             Trusted Reviews gave it 5 out of 5 and its Best Air Fryer 2024 award. TechRadar gave it
             5 out of 5 and called it my favourite air fryer.
           </p>
-          <h3 className="article-h4">Cooking tests — chips, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — chips and chicken</h4>
           <p>
-            <strong>Chips [Expert test]:</strong> BBC Good Food found Max Crisp chips crisp outside
+            [Expert test] BBC Good Food found Max Crisp chips crisp outside
             and fluffy inside. TechRadar called them gorgeous fluffy fries with perfect bite. T3
             found them uneven at first, fixed by shaking — and that is the honest pattern for this
             machine: it cooks brilliantly, but it rewards shaking more than the AF400UK does.
           </p>
           <p>
-            <strong>Chicken [Expert test]:</strong> TechRadar found perfectly crispy chicken wings
+            [Expert test] TechRadar found perfectly crispy chicken wings
             without a drop of oil. Mumsnet found chicken and salmon perfectly crisping skin without
             drying the fillets. The Ambient roasted a whole chicken in about an hour with crispy
             skin. The two stainless-steel multi-layer racks let you cook on four levels, up to four
             foods at once — genuinely useful for a complete meal, and genuinely fiddly when you need
             to turn food on the lower level.
           </p>
+          <h4 className="article-h4">Frozen food</h4>
           <p>
-            <strong>Frozen food [Expert test]:</strong> Mumsnet found frozen food cooked quickly and
+            [Expert test] Mumsnet found frozen food cooked quickly and
             evenly. The Ambient found hash browns on Max Crisp at 240°C fast, with a nice crisp
             exterior and fluffy interior. BBC Good Food cooked brownies on top and salmon below,
             synced, with no flavour transfer.
           </p>
+          <h4 className="article-h4">The trade-offs, plainly</h4>
           <p>
-            <strong>The trade-offs, plainly [Expert test + Buyer reviews]:</strong> it is tall at
+            [Expert test + Buyer reviews] It is tall at
             38.5cm and deep at 47cm, so measure width and depth and cupboard height — Mumsnet warns
             to avoid it if your worktop is shallow. Uneven cooking is the recurring complaint across
             BBC Good Food, Expert Reviews, T3 and owners: chips uneven after the first minutes,
@@ -823,6 +829,7 @@ export default function BestUkArticlePage() {
             fish fingers in 15 minutes, great crisp and moist flakiness. Ideal Home cooked frozen
             chips in 14 minutes, a bit quicker than most.
           </p>
+          <h4 className="article-h4">The dissenting voice</h4>
           <p>
             Now the part other round-ups smooth over, and I will not. [Expert test] TechRadar, after
             a week hands-on, found it consistently inconsistent: some things beautifully, basics like
@@ -834,7 +841,7 @@ export default function BestUkArticlePage() {
             degrees the first time. My advice is the same: expect trial and error, shake the basket
             despite the no-shake-needed claim, and do not judge it on your first batch.
           </p>
-          <h3 className="article-h4">Cooking tests — chips, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — chips, chicken, frozen food</h4>
           <p>
             <strong>Chips:</strong> best case 14 to 17 minutes, even and golden. Worst case,
             TechRadar, burnt and undercooked in the same batch. <strong>Chicken:</strong> TechRadar
@@ -850,15 +857,17 @@ export default function BestUkArticlePage() {
             <h3 className="article-h4" style={{ marginTop: 0 }}>
               Warning: the TurboBlaze 6L and the Cosori 5.5L are different fryers
             </h3>
-            <p>
+            <h4 className="article-h4">Specs — 6L vs 5.5L</h4>
+          <p>
               The TurboBlaze 6L, model CAF-DC601, is 1,725W, 30 to 230°C, nine functions, five fan
               speeds, and a PFAS-free ceramic coating on the listing. The Cosori 5.5L, model
               CP158-AF, is 1,700W, 11 presets, and £79.98 on Amazon. It is Mumsnet Best Budget, and
               it is a good fryer in its own right — but it is noisier, and it is not the TurboBlaze.
               Several round-ups conflate the two. Do not buy one expecting the other.
             </p>
-            <p>
-              <strong>Budget alternative:</strong> {cosori55.name} — {cosori55.priceLabel}, Mumsnet
+            <h4 className="article-h4">Budget alternative</h4>
+          <p>
+              {cosori55.name} — {cosori55.priceLabel}, Mumsnet
               Best Budget, 4.7 stars from about 17,400 ratings. Single drawer, no dual zone, vented
               basket fiddly to clean by hand. Buy it if £80 is your ceiling; buy the 6L TurboBlaze
               if you can stretch to £94.98.
@@ -913,6 +922,7 @@ export default function BestUkArticlePage() {
             automatically after cooking, and the HomeID app sends recipes — time and temperature —
             straight to the fryer. That sounds like a gimmick, but for a new cook it actually helps.
           </p>
+          <h4 className="article-h4">The correction that matters</h4>
           <p>
             Now the correction that matters most on this page. This HD9280 is <strong>not</strong>{' '}
             the Philips that won Expert Reviews Best Overall in 2026. That was the Philips 5000
@@ -922,7 +932,7 @@ export default function BestUkArticlePage() {
             of its own in the sources I checked. It is still a very good fryer. It is just not an
             award winner, and I will not pretend it is.
           </p>
-          <h3 className="article-h4">Cooking tests — chips, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — chips, chicken, frozen food</h4>
           <p>
             <strong>Chips [Buyer reviews]:</strong> even and crispy in normal quantities, uneven
             when overloaded, according to the idealo summary. No timed chip test from a major UK
@@ -983,7 +993,7 @@ export default function BestUkArticlePage() {
             with no parboiling, and named it Best Buy and Air Fryer of the Year 2023. Ideal Home
             still calls it the air fryer it uses every day after more than a year.
           </p>
-          <h3 className="article-h4">Cooking tests — chips, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — chips, chicken, frozen food</h4>
           <p>
             <strong>Chips [Expert test]:</strong> 25 to 30 minutes for 500g of raw chips at 190°C,
             no parboiling. <strong>Chicken [Expert test]:</strong> TechRadar found crisp, evenly
@@ -994,8 +1004,9 @@ export default function BestUkArticlePage() {
             timing was quoted, so I use the 25 to 30 minute raw-chip figure and do not invent a
             frozen one.
           </p>
+          <h4 className="article-h4">Energy</h4>
           <p>
-            <strong>Energy [Expert test]:</strong> Expert Reviews measured 0.99kWh with both
+            [Expert test] Expert Reviews measured 0.99kWh with both
             drawers at 200°C and 0.55kWh with a single drawer — the lowest dual-drawer figure in its
             comparison. At 26.32p per kWh that is about 26p and 14p per hour-equivalent, but present
             it as kilowatt-hours, not as a meal price, because the test method is one hour at 200°C.
@@ -1053,18 +1064,25 @@ export default function BestUkArticlePage() {
             £169.99. That matters, because at 5.2 litres it fits a small whole chicken and four
             portions — it is not the tiny solo fryer the old numbers suggested.
           </p>
-          <h3 className="article-h4">Cooking tests — chips, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — chips and chicken</h4>
           <p>
-            <strong>Chips [Expert test]:</strong> TechRadar found hand-cut chunky fries golden,
-            crisped and fluffy inside in 20 minutes. Goodto found the first homemade chips needed
-            practice — some slightly raw in the middle, others a bit overdone — and it took a couple
-            of attempts. That is honest, and it is normal for a first air fryer.
-            <strong>Chicken [Expert test]:</strong> Olive Magazine found the roomy drawer fits a
-            small chicken for roasting, and named it best small air fryer for baking after a light,
-            airy apple and almond cake. <strong>Frozen food:</strong> Max Crisp at 240°C cooks from
-            frozen [Manufacturer spec]; no timed frozen test was found in the major sources, so I do
-            not invent one. <strong>Cleaning:</strong> dishwasher-safe basket and crisper plate, easy
-            to clean, and the crisper plate is easy to remove even with oven gloves on.
+            [Expert test] TechRadar found hand-cut chunky fries golden, crisped and fluffy inside in 20 minutes.
+            Goodto found the first homemade chips needed practice — some slightly raw in the middle, others a
+            bit overdone — and it took a couple of attempts. That is honest, and it is normal for a first air
+            fryer.
+          </p>
+          <p>
+            [Expert test] Olive Magazine found the roomy drawer fits a small chicken for roasting, and named it
+            best small air fryer for baking after a light, airy apple and almond cake.
+          </p>
+          <h4 className="article-h4">Frozen food and cleaning</h4>
+          <p>
+            Max Crisp at 240°C cooks from frozen [Manufacturer spec]; no timed frozen test was found in the
+            major sources, so I do not invent one.
+          </p>
+          <p>
+            Dishwasher-safe basket and crisper plate, easy to clean, and the crisper plate is easy to remove
+            even with oven gloves on.
           </p>
           <ProsCons pros={af160.pros} cons={af160.cons} />
           <SpecTable specs={af160.specs} />
@@ -1115,22 +1133,33 @@ export default function BestUkArticlePage() {
             explains the cleaning complaints, and the fiddly turning, and the window crack. It is not
             a pull-out drawer fryer, and you should not buy it expecting one.
           </p>
-          <h3 className="article-h4">Cooking tests — chips, chicken, frozen food</h3>
+          <h4 className="article-h4">Cooking tests — chips and chicken</h4>
           <p>
-            <strong>Chips and chicken [Expert test]:</strong> Mumsnet rated crispiness Excellent and
-            doneness Excellent — chips, roasties, sausages, bacon, breakfast muffins, lasagne, whole
-            chickens, roast vegetables and stuffing all handled, cooked through excellently. But
-            evenness was poor: Side B consistently cooked faster than Side A, which undermines sync
-            cooking. It also dries food out faster than the tester previous model, so it needs
-            watching. <strong>Cleaning [Expert test]:</strong> the worst on this list. Mumsnet gave
-            it 2 out of 5. None of the removable parts are dishwasher-safe, food sticks every time —
-            fish fingers and mini baking potatoes — and there are four baskets plus drip trays and
-            shelves to scrub. <strong>The window:</strong> a crack appeared in the right viewing
-            window after one week, with no obvious cause; the tester suspects the doors opening down
-            onto the worktop. <strong>Noise:</strong> louder than expected was the first thing the
-            tester noticed. <strong>Capacity:</strong> despite 11 litres, it felt too small for a
-            family of four, because the shelf layout wastes space compared with drawer volume.
+            [Expert test] Mumsnet rated crispiness Excellent and doneness Excellent — chips, roasties, sausages,
+            bacon, breakfast muffins, lasagne, whole chickens, roast vegetables and stuffing all handled, cooked
+            through excellently. But evenness was poor: Side B consistently cooked faster than Side A, which
+            undermines sync cooking. It also dries food out faster than the tester previous model, so it needs
+            watching.
           </p>
+          <h4 className="article-h4">Cleaning</h4>
+          <p>
+            [Expert test] The worst on this list. Mumsnet gave it 2 out of 5. None of the removable parts are
+            dishwasher-safe, food sticks every time — fish fingers and mini baking potatoes — and there are four
+            baskets plus drip trays and shelves to scrub.
+          </p>
+          <h4 className="article-h4">The window, noise and capacity</h4>
+          <p>
+            A crack appeared in the right viewing window after one week, with no obvious cause; the tester
+            suspects the doors opening down onto the worktop.
+          </p>
+          <p>
+            Louder than expected was the first thing the tester noticed.
+          </p>
+          <p>
+            Despite 11 litres, it felt too small for a family of four, because the shelf layout wastes space
+            compared with drawer volume.
+          </p>
+          <h4 className="article-h4">What buyers say</h4>
           <p>
             [Buyer reviews] Robert Dyas buyers gave it 4 out of 5, mixed, including E3 overheating
             errors, the unit shutting down once while cooking, and a very shallow fat tray that drips

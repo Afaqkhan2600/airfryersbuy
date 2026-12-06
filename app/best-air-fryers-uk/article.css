@@ -1,7 +1,7 @@
 /* Best Air Fryer UK 2026 — article.css
    Separate stylesheet for app/best-air-fryers-uk/page.tsx only.
    Imported with: import './article.css';
-   Monolith Ranked: bold Swiss type, black/white, orange #FF4D00 only
+   Monolith Ranked: bold Swiss type, black/white, orange #C2410C only
    for scores and Buy buttons. Plain CSS — no Tailwind @apply, so it
    works in Tailwind v4 and v3 alike. */
 
@@ -10,8 +10,8 @@
   --paper: #ffffff;
   --smoke: #f4f4f2;
   --line: #e5e5e0;
-  --accent: #ff4d00;
-  --accent-dark: #d63e00;
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
   --green: #0f7a3d;
   --green-bg: #eaf7ef;
   --red: #b42318;
@@ -56,10 +56,15 @@
 /* Verdict box — first thing a buyer reads */
 .article .verdict-box {
   border: 3px solid var(--ink);
+  border-top: 8px solid var(--accent);
   background: var(--smoke);
   padding: 1.5rem;
-  margin: 1.5rem 0 2rem;
+  margin: 1.5rem 0 2.5rem;
   box-shadow: 6px 6px 0 0 var(--ink);
+}
+.article .verdict-box h2,
+.article .verdict-box h3 {
+  color: var(--accent);
 }
 .article .verdict-box p:last-child { margin-bottom: 0; }
 
@@ -162,44 +167,85 @@
 @media (min-width: 640px) {
   .article .pros-cons { grid-template-columns: 1fr 1fr; }
 }
-.article .pros-box, .article .cons-box { padding: 0; overflow: hidden; }
+/* Pros / Cons — same design as the single review pages:
+   bold uppercase header bar, circled check / cross markers, white body. */
+.article .pros-box, .article .cons-box { padding: 0; overflow: hidden; background: #fff; }
+.article .pros-box { border: 2px solid #047857; }
+.article .cons-box { border: 2px solid #b91c1c; }
 .article .pros-box h4, .article .cons-box h4 {
   margin: 0;
   padding: 0.75rem 1.25rem;
   color: #fff;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
-.article .pros-box h4 { background: var(--green); }
-.article .cons-box h4 { background: var(--red); }
-.article .pros-box ul, .article .cons-box ul { padding: 1rem 1.25rem; margin-left: 0; }
-.article .pros-box li, .article .cons-box li { display: flex; gap: 0.6rem; align-items: flex-start; }
-.article .pros-box li::before { content: "\2713"; color: var(--green); font-weight: 900; flex-shrink: 0; }
-.article .cons-box li::before { content: "\2715"; color: var(--red); font-weight: 900; flex-shrink: 0; }
-.article .pros-box { background: var(--green-bg); border: 2px solid var(--green); }
-.article .cons-box { background: var(--red-bg); border: 2px solid var(--red); }
+.article .pros-box h4 { background: #047857; }
+.article .pros-box h4::before { content: "\2713  "; }
+.article .cons-box h4 { background: #b91c1c; }
+.article .cons-box h4::before { content: "\2715  "; }
+.article .pros-box ul, .article .cons-box ul { padding: 1.25rem; margin-left: 0; }
+.article .pros-box li, .article .cons-box li {
+  display: flex; gap: 0.625rem; align-items: flex-start;
+  margin-bottom: 0.75rem; line-height: 1.5;
+}
+.article .pros-box li:last-child, .article .cons-box li:last-child { margin-bottom: 0; }
+.article .pros-box li::before {
+  content: "\2713";
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.25rem; height: 1.25rem; flex-shrink: 0;
+  border-radius: 9999px; background: #047857; color: #fff;
+  font-size: 0.7rem; font-weight: 900; line-height: 1;
+}
+.article .cons-box li::before {
+  content: "\2715";
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.25rem; height: 1.25rem; flex-shrink: 0;
+  border-radius: 9999px; background: #b91c1c; color: #fff;
+  font-size: 0.7rem; font-weight: 900; line-height: 1;
+}
 
 /* Buy box */
+/* Buy box — Design 2 "Split Bar": black price panel on the left, the orange
+   Check Price button filling the rest of the bar edge to edge. */
 .article .buy-box {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
+  align-items: stretch;
   border: 2px solid var(--ink);
-  background: var(--smoke);
+  background: #fff;
   box-shadow: 6px 6px 0 0 var(--ink);
-  padding: 1.25rem 1.5rem;
   margin-top: 1.5rem;
+  overflow: hidden;
 }
 .article .buy-box .buy-price {
   font-family: "Arial Black", Arial, sans-serif;
-  font-size: 1.75rem;
+  font-size: 1.6rem;
   line-height: 1;
+  background: var(--ink);
+  color: #fff;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 .article .buy-box > a {
-  box-shadow: 3px 3px 0 0 var(--ink);
+  flex: 1;
 }
+/* Price note, now outside the bar (see BuyBox in page.tsx). */
+.article .buy-note {
+  font-size: 0.875rem;
+  color: #666;
+  margin: 0.9rem 0 0;
+  line-height: 1.45;
+}
+/* The "Read the full review" line after a buy box: the article's plain `p`
+   margin rule beats Tailwind's mt-3, which is why it sat tight against the
+   box. Give it a real gap. */
+.article .buy-note + p { margin-top: 1.25rem; }
 @media (max-width: 640px) {
   .article .buy-box { flex-direction: column; align-items: stretch; }
+  .article .buy-box .buy-price { justify-content: center; }
   .article .buy-box > a { width: 100%; justify-content: center; }
 }
 .article .buy-button {
@@ -346,11 +392,32 @@
 /* Table of contents */
 .article .toc {
   border: 2px solid var(--ink);
-  padding: 1.25rem 1.5rem;
-  margin: 1.5rem 0;
-  background: #fff;
+  border-left: 6px solid var(--accent);
+  padding: 0 1.5rem 1.25rem;
+  margin: 2.5rem 0;
+  background: #fff7f0;
+  box-shadow: 6px 6px 0 0 var(--ink);
 }
+.article .toc h2 {
+  background: var(--accent);
+  color: #fff;
+  margin: 0 -1.5rem 1rem;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.article .toc h2::before { content: "\2630  "; }
 .article .toc ol { margin-bottom: 0; }
+.article .toc ol > li { margin-bottom: 0.55rem; line-height: 1.5; }
+.article .toc ol > li::marker { color: var(--accent); font-weight: 900; }
+.article .toc a {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.article .toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 @media (max-width: 640px) {
   .article { font-size: 1rem; }

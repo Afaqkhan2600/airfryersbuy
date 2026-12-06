@@ -8,8 +8,8 @@
   --color-paper: #ffffff;
   --color-smoke: #f4f4f2;
   --color-line: #e5e5e0;
-  --color-accent: #ff4d00;
-  --color-accent-dark: #d63e00;
+  --color-accent: #c2410c;
+  --color-accent-dark: #9a3412;
   --color-accent-soft: #fff1ea;
   --color-brand-50: #fff7ed;
   --color-brand-100: #ffedd5;
@@ -28,11 +28,17 @@
 
 :root {
   --ink: #0a0a0a;
-  --accent: #ff4d00;
+  --accent: #c2410c;
 }
 
+/* NOTE: do NOT put `scroll-behavior: smooth` on html — in Chrome/Edge on
+   Windows it makes the mouse wheel glide: one small flick keeps travelling
+   and the next flick queues behind it, so the page skips past images and
+   paragraphs. Wheel scrolling must stay instant (`auto`). Anchor links
+   (table of contents, "Read the full review") still work — they just jump
+   straight to the section instead of gliding there. */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 /* Mobile: never let the page scroll sideways. overflow-x: clip (not hidden)
@@ -108,7 +114,7 @@ a {
 }
 
 ::selection {
-  background: #ff4d00;
+  background: #c2410c;
   color: #fff;
 }
 

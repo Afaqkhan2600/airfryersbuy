@@ -3,15 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { RegionToggle } from './ui';
-
-const NAV = [
-  { label: 'Best UK', href: '/best-air-fryers-uk' },
-  { label: 'Best USA', href: '/best-air-fryers-usa' },
-  { label: 'Compare', href: '/compare' },
-  { label: 'Buying Guide', href: '/buying-guide' },
-  { label: 'How to Use', href: '/how-to-use-an-air-fryer' },
-  { label: 'How We Test', href: '/how-we-test' },
-];
+import { mainNav, footerRankings, footerAbout } from '@/lib/site-links';
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -23,7 +15,7 @@ export function Header() {
           <span className="ml-1 hidden text-[10px] font-bold tracking-[0.25em] text-neutral-500 sm:inline">.COM</span>
         </Link>
         <nav className="hidden items-center gap-5 text-[13px] font-bold uppercase tracking-wide lg:flex" aria-label="Main">
-          {NAV.map((n) => (
+          {mainNav.map((n) => (
             <Link key={n.href} href={n.href} className="hover:text-accent">
               {n.label}
             </Link>
@@ -45,7 +37,7 @@ export function Header() {
       {open && (
         <nav className="border-t-2 border-ink bg-white px-4 py-3 lg:hidden" aria-label="Mobile">
           <ul className="space-y-2 text-sm font-bold uppercase tracking-wide">
-            {NAV.map((n) => (
+            {mainNav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} onClick={() => setOpen(false)} className="block py-1 hover:text-accent">
                   {n.label}
@@ -82,21 +74,17 @@ export function Footer() {
         <div>
           <p className="eyebrow text-neutral-400">Rankings</p>
           <ul className="mt-3 space-y-2 text-sm font-bold">
-            <li><Link href="/best-air-fryers-uk" className="hover:text-accent">Best Air Fryers UK</Link></li>
-            <li><Link href="/best-air-fryers-usa" className="hover:text-accent">Best Air Fryers USA</Link></li>
-            <li><Link href="/compare" className="hover:text-accent">Compare All</Link></li>
-            <li><Link href="/buying-guide" className="hover:text-accent">Buying Guide</Link></li>
-            <li><Link href="/how-to-use-an-air-fryer" className="hover:text-accent">How to Use an Air Fryer</Link></li>
+            {footerRankings.map((n) => (
+              <li key={n.href}><Link href={n.href} className="hover:text-accent">{n.label}</Link></li>
+            ))}
           </ul>
         </div>
         <div>
           <p className="eyebrow text-neutral-400">About</p>
           <ul className="mt-3 space-y-2 text-sm font-bold">
-            <li><Link href="/how-we-test" className="hover:text-accent">How We Test</Link></li>
-            <li><Link href="/about" className="hover:text-accent">About Us</Link></li>
-            <li><Link href="/contact" className="hover:text-accent">Contact</Link></li>
-            <li><Link href="/affiliate-disclosure" className="hover:text-accent">Affiliate Disclosure</Link></li>
-            <li><Link href="/privacy-policy" className="hover:text-accent">Privacy Policy</Link></li>
+            {footerAbout.map((n) => (
+              <li key={n.href}><Link href={n.href} className="hover:text-accent">{n.label}</Link></li>
+            ))}
           </ul>
         </div>
       </div>

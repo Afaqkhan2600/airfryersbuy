@@ -175,6 +175,7 @@ export const airfryers: AirFryer[] = [
     tagline: 'A different, cheaper Cosori — Mumsnet Best Budget, not the TurboBlaze 6L.',
     badge: 'Budget Alternative — UK',
     bestFor: 'Budget buyers who want a simple 5.5L single drawer under £100',
+    image: '/images/best-air-fryers-uk/cosori-5-5l-cp158-af.webp',
     rating: 8.6,
     stars: 4.7,
     reviewCount: 17400,
@@ -182,7 +183,7 @@ export const airfryers: AirFryer[] = [
     power: '1,700W',
     priceLabel: '£79.98',
     priceUk: '£79.98',
-    buyUrlUk: 'https://www.amazon.co.uk/s?k=Cosori+5.5L+CP158', // AFFILIATE_LINK_TO_REPLACE
+    buyUrlUk: 'https://www.amazon.co.uk/s?k=Cosori+5.5L+CP158&tag=pcexplorers-20', // AFFILIATE_LINK_TO_REPLACE
     pros: [
       'Mumsnet Best Budget air fryer',
       'Golden chips and juicy chicken breasts, faster than the oven',
@@ -287,7 +288,7 @@ export const airfryers: AirFryer[] = [
     priceLabel: '~£99',
     priceUk: '~£99',
     // WRONG MODEL — user link B0CZXPLXBK is Ninja Air Fryer MAX PRO AF180UKCP (6.2L, £129.99-159.99), NOT AF160UK (5.2L, ~£99) — do not use, get correct AF160UK ASIN.
-    buyUrlUk: 'https://www.amazon.co.uk/s?k=Ninja+Air+Fryer+AF160UK', // AFFILIATE_LINK_TO_REPLACE
+    buyUrlUk: 'https://www.amazon.co.uk/s?k=Ninja+Air+Fryer+AF160UK&tag=pcexplorers-20', // AFFILIATE_LINK_TO_REPLACE
     pros: [
       'Great price for a Ninja — about £99 street price in Dec 2026, RRP £149.99–£169.99',
       'Compact 5.2L size fits small kitchens — narrowest Ninja here at 25cm wide',
@@ -870,7 +871,7 @@ export const airfryers: AirFryer[] = [
     priceLabel: '$386',
     priceUs: '$386',
     // NO verified ASIN for Typhur Dome 2 — do not invent one. Search link only.
-    buyUrlUs: 'https://www.amazon.com/s?k=Typhur+Dome+2', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
+    buyUrlUs: 'https://www.amazon.com/s?k=Typhur+Dome+2&tag=pcexplorers-20', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
     pros: [
       'RTINGS best high-end air fryer; Prudent Reviews and Sprint Kitchen performance winner',
       'Dual top and bottom heating elements — even cooking with no flipping',
@@ -922,7 +923,7 @@ export const airfryers: AirFryer[] = [
     priceLabel: '$249.90',
     priceUs: '$249.90',
     // NO verified ASIN for Crispi Pro AS101 — do not invent one. Search link only.
-    buyUrlUs: 'https://www.amazon.com/s?k=Ninja+Crispi+Pro+AS101', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
+    buyUrlUs: 'https://www.amazon.com/s?k=Ninja+Crispi+Pro+AS101&tag=pcexplorers-20', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
     pros: [
       'RTINGS air-frying 8.1/10 — far ahead of the FN101’s 6.0/10',
       'Adjustable temperature to 450°F in 5° steps — fixes the FN101’s preset-only problem',
@@ -973,7 +974,7 @@ export const airfryers: AirFryer[] = [
     priceLabel: '~$45',
     priceUs: '~$45',
     // NO verified ASIN for Gourmia GAF486 — do not invent one. Search link only.
-    buyUrlUs: 'https://www.amazon.com/s?k=Gourmia+GAF486', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
+    buyUrlUs: 'https://www.amazon.com/s?k=Gourmia+GAF486&tag=pcexplorers-20', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
     pros: [
       'Wirecutter’s budget pick — the cheapest good air fryer here at about $45',
       '12 presets — more than fryers costing twice as much',
@@ -1023,7 +1024,7 @@ export const airfryers: AirFryer[] = [
     priceLabel: '~$60',
     priceUs: '~$60',
     // NO verified ASIN for Dash DCAF260 — do not invent one. Search link only.
-    buyUrlUs: 'https://www.amazon.com/s?k=Dash+Tasti-Crisp+DCAF260', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
+    buyUrlUs: 'https://www.amazon.com/s?k=Dash+Tasti-Crisp+DCAF260&tag=pcexplorers-20', // AFFILIATE_LINK_TO_REPLACE — no verified ASIN
     pros: [
       'Consumer Reports’ highest-rated air fryer it has ever tested',
       'Perfect Consumer Reports noise score — the quietest approach here',

@@ -1,13 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { ukPicks, usPicks, PRICE_NOTE } from '@/data/airfryers';
+import { useState } from 'react';
+import {
+  ukPicks,
+  usPicks,
+  PRICE_NOTE,
+  getProduct,
+  getBuyUrl,
+  getPrice,
+  type AirFryer,
+  type Region,
+} from '@/data/airfryers';
 import { useRegion } from '@/lib/region';
-import { RankedList, ProductPhoto } from '@/components/ProductCard';
+import { ProductCard } from '@/components/ProductCard';
 import { ComparisonTable } from '@/components/ComparisonTable';
 import { Faq } from '@/components/Faq';
 import { AffiliateNote, BuyButton } from '@/components/ui';
-import { getBuyUrl, getPrice } from '@/data/airfryers';
 
 const FAQS = [
   {
@@ -32,71 +41,415 @@ const FAQS = [
   },
 ];
 
+/* ── Finder: which air fryer is right for you ────────────────────────────
+   size × budget × region → the one fryer to buy, with the honest reason.
+   When a budget cannot feed that household, the match says so and shows
+   the cheapest fryer that can. Slugs must exist in data/airfryers.ts. */
+type Size = 'single' | 'family' | 'five';
+type Budget = 'under50' | 'under100' | 'under200' | 'any';
+type Match = { slug: string; why: string; note?: string };
+
+const MATCH: Record<Region, Record<Size, Record<Budget, Match>>> = {
+  uk: {
+    single: {
+      under50: {
+        slug: 'cosori-5-5l-cp158-af',
+        why: 'Nothing good costs under £50 — this is the cheapest fryer we would actually buy. Simple 5.5L single drawer, great for one or two people.',
+        note: '£30 over your budget — but the cheapest fryer we recommend.',
+      },
+      under100: {
+        slug: 'cosori-turboblaze-6l',
+        why: 'Best single drawer under £100. Quiet, even cooking, and the crispiest results in its price range.',
+      },
+      under200: {
+        slug: 'cosori-turboblaze-6l',
+        why: 'Best single drawer under £100. Quiet, even cooking, and the crispiest results in its price range.',
+      },
+      any: {
+        slug: 'cosori-turboblaze-6l',
+        why: 'Best single drawer full stop. For one or two people, nothing beats it — and it costs under £100.',
+      },
+    },
+    family: {
+      under50: {
+        slug: 'instant-vortex-plus-dual-7-6l',
+        why: 'Under £50 will not feed a family of 4 — the cheapest dual-zone that will is this one. Two drawers, windows and lights, best chips we scored.',
+        note: '£43 over your budget — but the cheapest dual that feeds 4.',
+      },
+      under100: {
+        slug: 'instant-vortex-plus-dual-7-6l',
+        why: 'Best dual-zone under £100. Two drawers, SyncCook, and the best chips we scored.',
+      },
+      under200: {
+        slug: 'ninja-foodi-max-dual-af400uk',
+        why: 'Best overall. Two 4.75L drawers, cook two foods at once and finish together — a whole family meal in one go.',
+      },
+      any: {
+        slug: 'ninja-foodi-max-dual-af400uk',
+        why: 'Best overall. Two 4.75L drawers, cook two foods at once and finish together — a whole family meal in one go.',
+      },
+    },
+    five: {
+      under50: {
+        slug: 'instant-vortex-plus-dual-7-6l',
+        why: 'Under £50 will not feed 5 or more — the cheapest dual-zone that will is this one. Two drawers, best chips we scored.',
+        note: '£43 over your budget — but the cheapest dual that feeds 5+.',
+      },
+      under100: {
+        slug: 'instant-vortex-plus-dual-7-6l',
+        why: 'Best dual-zone under £100. Two drawers, SyncCook, and the best chips we scored.',
+      },
+      under200: {
+        slug: 'ninja-foodi-max-dual-af400uk',
+        why: 'Best overall. 9.5L across two drawers — the only fryer here that comfortably feeds 5 or more.',
+      },
+      any: {
+        slug: 'ninja-foodi-max-dual-af400uk',
+        why: 'Best overall. 9.5L across two drawers — the only fryer here that comfortably feeds 5 or more.',
+      },
+    },
+  },
+  us: {
+    single: {
+      under50: {
+        slug: 'gourmia-gaf486',
+        why: 'Best under $50. Small, simple and cheap — the right first fryer for one or two people.',
+      },
+      under100: {
+        slug: 'ninja-air-fryer-pro-af141',
+        why: 'Wirecutter top pick. The crispiest fries and wings we scored, made for 1–3 people and small kitchens.',
+      },
+      under200: {
+        slug: 'ninja-air-fryer-pro-af141',
+        why: 'Wirecutter top pick. The crispiest fries and wings we scored, made for 1–3 people and small kitchens.',
+      },
+      any: {
+        slug: 'ninja-air-fryer-pro-af141',
+        why: 'Wirecutter top pick. The crispiest fries and wings we scored, made for 1–3 people and small kitchens.',
+      },
+    },
+    family: {
+      under50: {
+        slug: 'instant-vortex-plus-6qt-clearcook',
+        why: 'Under $50 will not feed a family of 4 — the cheapest that will is this one. Clear window, big 6-Qt drawer, best budget family pick.',
+        note: '$30 over your budget — but the cheapest that feeds 4.',
+      },
+      under100: {
+        slug: 'cosori-turboblaze-6qt-caf-dc601',
+        why: 'Best overall in the USA. Quiet, even, and the best everyday fryer for most households.',
+      },
+      under200: {
+        slug: 'ninja-dualzone-dz901',
+        why: 'Best dual-zone in the USA. Two independent zones — mains and sides finish together for the whole family.',
+      },
+      any: {
+        slug: 'ninja-dualzone-dz901',
+        why: 'Best dual-zone in the USA. Two independent zones — mains and sides finish together for the whole family.',
+      },
+    },
+    five: {
+      under50: {
+        slug: 'instant-vortex-plus-6qt-clearcook',
+        why: 'Under $50 will not feed 5 or more — the cheapest that will is this one. Big 6-Qt drawer, best budget family pick.',
+        note: '$30 over your budget — but the cheapest that feeds 5+.',
+      },
+      under100: {
+        slug: 'cosori-turboblaze-6qt-caf-dc601',
+        why: 'Best overall in the USA. Quiet, even, and the best everyday fryer for most households.',
+      },
+      under200: {
+        slug: 'ninja-dualzone-dz901',
+        why: 'Best dual-zone in the USA. Two independent zones — mains and sides finish together for the whole family.',
+      },
+      any: {
+        slug: 'ninja-dualzone-dz901',
+        why: 'Best dual-zone in the USA. Two independent zones — mains and sides finish together for the whole family.',
+      },
+    },
+  },
+};
+
+/* Ranked order for "All the air fryers" — matches the UK/USA articles
+   (rating order alone would put DZ901 ahead of AF141 in the USA). */
+const UK_ORDER = [
+  'ninja-foodi-max-dual-af400uk',
+  'ninja-double-stack-xl-sl400uk',
+  'cosori-turboblaze-6l',
+  'philips-5000-series-hd9280',
+  'instant-vortex-plus-dual-7-6l',
+  'ninja-af160uk',
+  'cosori-5-5l-cp158-af',
+  'tower-t17102-vortex-11l',
+];
+const US_ORDER = [
+  'cosori-turboblaze-6qt-caf-dc601',
+  'ninja-air-fryer-pro-af141',
+  'instant-vortex-plus-6qt-clearcook',
+  'ninja-air-fryer-pro-xl-af181',
+  'ninja-dualzone-dz901',
+  'ninja-crispi-fn101',
+  'typhur-dome-2',
+  'breville-smart-oven-air-fryer-pro',
+  'ninja-crispi-pro-as101',
+  'gourmia-gaf486',
+  'dash-tasti-crisp-dcaf260',
+];
+
+const BRANDS = [
+  {
+    name: 'Ninja',
+    count: '8 models reviewed',
+    why: 'The dual-zone kings. Best if you cook two things at once or feed a family.',
+    href: '/reviews/ninja-foodi-max-dual-af400uk',
+    linkLabel: 'See the best Ninja →',
+  },
+  {
+    name: 'Cosori',
+    count: '3 models reviewed',
+    why: 'The value pick. Quiet, even cooking, and the best single drawer under £100 / $100.',
+    href: '/reviews/cosori-turboblaze-6qt-caf-dc601',
+    linkLabel: 'See the best Cosori →',
+  },
+  {
+    name: 'Instant',
+    count: '2 models reviewed',
+    why: 'Best for chips and frozen food, with windows and lights so you can watch it cook.',
+    href: '/reviews/instant-vortex-plus-dual-7-6l',
+    linkLabel: 'See the best Instant →',
+  },
+  {
+    name: 'Philips',
+    count: '1 model reviewed',
+    why: 'The simple, even, set-and-forget drawer — plus app recipes if you want them.',
+    href: '/reviews/philips-5000-series-hd9280',
+    linkLabel: 'See the Philips pick →',
+  },
+  {
+    name: 'Breville',
+    count: '1 model reviewed',
+    why: 'The premium one. An oven that air fries — for serious cooks, not first-timers.',
+    href: '/reviews/breville-smart-oven-air-fryer-pro',
+    linkLabel: 'See the Breville pick →',
+  },
+  {
+    name: 'Tower',
+    count: '1 model reviewed',
+    why: 'Big capacity for small money — 11 litres for under £90, if you will hand-wash.',
+    href: '/reviews/tower-t17102-vortex-11l',
+    linkLabel: 'See the Tower pick →',
+  },
+];
+
+const SIZE_OPTIONS: { value: Size; label: string }[] = [
+  { value: 'single', label: 'Just me / two of us' },
+  { value: 'family', label: 'Family of 4' },
+  { value: 'five', label: 'Feeding 5 or more' },
+];
+const BUDGET_OPTIONS: { value: Budget; label: string }[] = [
+  { value: 'under50', label: 'Under £50 / $50' },
+  { value: 'under100', label: 'Under £100' },
+  { value: 'under200', label: 'Under £200' },
+  { value: 'any', label: 'Best, any price' },
+];
+
 export default function HomePage() {
-  const { region } = useRegion();
+  const { region, setRegion } = useRegion();
+  const [size, setSize] = useState<Size>('family');
+  const [budget, setBudget] = useState<Budget>('under200');
+
   const picks = region === 'uk' ? ukPicks : usPicks;
   const top = [...picks].sort((a, b) => b.rating - a.rating);
-  const no1 = top[0];
   const top5 = top.slice(0, 5);
+
+  const matchEntry = MATCH[region][size][budget];
+  const match: AirFryer | undefined = getProduct(matchEntry.slug);
+  const orderedSlugs = region === 'uk' ? UK_ORDER : US_ORDER;
+  const ranked: AirFryer[] = orderedSlugs
+    .map((slug) => getProduct(slug))
+    .filter((p): p is AirFryer => Boolean(p));
 
   return (
     <div>
-      {/* HERO — Monolith Ranked */}
-      <section className="border-b-2 border-ink">
+      {/* HERO + FINDER — Which air fryer is right for you? */}
+      <section className="border-b-2 border-ink bg-[#fff7f0]">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-          <p className="eyebrow text-accent">Ranked · Tested · Honest — Updated Dec 2026</p>
-          <h1 className="display mt-4 text-5xl sm:text-7xl lg:text-8xl">
-            Best Air<br />Fryers<span className="text-accent">.</span>
+          <p className="eyebrow text-accent">Best Air Fryer 2027 — Tested &amp; Ranked</p>
+          <h1 className="display mt-4 text-5xl leading-[0.98] sm:text-7xl">
+            Which air fryer is <span className="text-accent">right for you?</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-600 sm:text-xl">
-            The best air fryers to buy in the {region === 'uk' ? 'UK' : 'USA'} — ranked by score,
-            not by ads. Pick a winner in minutes.
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-600">
+            No endless scrolling, no guessing. Answer two questions and we show you the one
+            fryer to buy — with its photo, its score, its price, and the button to buy it.
           </p>
 
-          {/* #1 pick */}
-          <div className="mt-10 grid min-w-0 gap-6 border-2 border-ink bg-smoke p-6 shadow-hard md:grid-cols-[auto_200px_minmax(0,1fr)_auto] md:items-center">
-            <span className="rank-number rank-number--solid shrink-0 text-8xl sm:text-9xl">01</span>
-            <div className="min-w-0">
-              <ProductPhoto product={no1} size="card" />
-            </div>
-            <div className="min-w-0">
-              <p className="eyebrow text-accent">#1 Pick — {region === 'uk' ? 'UK' : 'USA'}</p>
-              <h2 className="display mt-2 text-2xl sm:text-4xl">{no1.name}</h2>
-              <p className="mt-2 max-w-xl text-neutral-600">{no1.summary}</p>
-              <p className="mt-3 text-sm font-bold">
-                Score {no1.rating.toFixed(1)}/10 · {no1.capacity} · {getPrice(no1, region)}
+          <div className="mt-10 flex flex-wrap border-2 border-ink bg-white shadow-hard">
+            {/* Steps */}
+            <div className="min-w-0 flex-1 basis-[520px] p-6 sm:p-8">
+              <p className="eyebrow text-accent">Step 1 — Who are you cooking for?</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {SIZE_OPTIONS.map((o) => (
+                  <button
+                    key={o.value}
+                    type="button"
+                    onClick={() => setSize(o.value)}
+                    aria-pressed={size === o.value}
+                    className={`border-2 border-ink px-4 py-3 text-sm font-extrabold ${
+                      size === o.value ? 'bg-accent text-white shadow-[3px_3px_0_0_#0a0a0a]' : 'bg-white hover:border-accent'
+                    }`}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+              <p className="eyebrow mt-6 text-accent">Step 2 — What is your budget?</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {BUDGET_OPTIONS.map((o) => (
+                  <button
+                    key={o.value}
+                    type="button"
+                    onClick={() => setBudget(o.value)}
+                    aria-pressed={budget === o.value}
+                    className={`border-2 border-ink px-4 py-3 text-sm font-extrabold ${
+                      budget === o.value ? 'bg-accent text-white shadow-[3px_3px_0_0_#0a0a0a]' : 'bg-white hover:border-accent'
+                    }`}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-6 text-sm leading-relaxed text-neutral-600">
+                Every match is a fryer we scored out of 10 from published expert tests and
+                thousands of owner reviews.{' '}
+                <Link href="/how-we-test" className="font-bold underline underline-offset-4 hover:text-accent">
+                  See how we test →
+                </Link>
               </p>
             </div>
-            <div className="flex flex-col gap-3">
-              <BuyButton href={getBuyUrl(no1, region)} big />
-              <Link href={`/reviews/${no1.slug}`} className="text-center text-sm font-extrabold uppercase tracking-wide underline underline-offset-4 hover:text-accent">
-                Read the full review →
-              </Link>
+
+            {/* Your match — with the recommended fryer's photo */}
+            <div className="min-w-0 flex-1 basis-[340px] bg-ink p-6 text-white sm:p-8">
+              {match ? (
+                <>
+                  <p className="eyebrow text-[#ff8a4d]">Your match</p>
+                  <div className="mt-4 flex items-start gap-5">
+                    {match.image ? (
+                      <Link href={`/reviews/${match.slug}`} aria-label={`${match.name} — read the full review`}>
+                        <img
+                          src={match.image}
+                          alt={match.name}
+                          title={match.name}
+                          loading="eager"
+                          fetchPriority="high"
+                          className="h-32 w-32 shrink-0 border-2 border-white/30 bg-white object-contain p-1 sm:h-40 sm:w-40"
+                        />
+                      </Link>
+                    ) : (
+                      <div className="flex h-32 w-32 shrink-0 items-center justify-center border-2 border-dashed border-white/40 bg-ink px-2 text-center text-xs font-bold text-neutral-400 sm:h-40 sm:w-40">
+                        Photo coming soon
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <h2 className="display text-2xl leading-tight sm:text-3xl">
+                        <Link href={`/reviews/${match.slug}`} className="hover:text-accent">
+                          {match.name}
+                        </Link>
+                      </h2>
+                      <p className="mt-2 text-sm leading-relaxed text-neutral-300">{matchEntry.why}</p>
+                    </div>
+                  </div>
+                  <p className="mt-5 text-sm font-bold">
+                    <span className="text-accent">★★★★★</span> {match.rating.toFixed(1)}/10 ·{' '}
+                    {match.reviewCount.toLocaleString()} owner ratings
+                  </p>
+                  <div className="mt-2 h-2.5 w-full border border-neutral-600 bg-neutral-800">
+                    <div className="h-full bg-accent" style={{ width: `${match.rating * 10}%` }} />
+                  </div>
+                  <div className="mt-5 flex flex-wrap items-center gap-4">
+                    <span className="display text-3xl">{getPrice(match, region)}</span>
+                    <BuyButton href={getBuyUrl(match, region)} big />
+                  </div>
+                  <p className="mt-4 text-xs leading-relaxed text-neutral-400">
+                    {matchEntry.note ?? 'Prices checked Dec 2026 — check current price on Amazon.'}
+                  </p>
+                  <p className="mt-3 text-sm">
+                    <Link href={`/reviews/${match.slug}`} className="font-bold text-[#ff8a4d] underline underline-offset-4 hover:text-white">
+                      Read the full {match.name} review →
+                    </Link>
+                  </p>
+                </>
+              ) : (
+                <p className="text-sm text-neutral-300">No match found — try a different combination.</p>
+              )}
             </div>
           </div>
           <AffiliateNote />
         </div>
       </section>
 
-      {/* RANKED TOP 5 */}
+      {/* ALL THE AIR FRYERS — ranked, UK / USA tabs */}
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow text-accent">The Ranking</p>
-            <h2 className="display mt-2 text-3xl sm:text-5xl">Top 5 — {region === 'uk' ? 'UK' : 'USA'}</h2>
-          </div>
-          <Link href={region === 'uk' ? '/best-air-fryers-uk' : '/best-air-fryers-usa'} className="font-extrabold uppercase tracking-wide underline underline-offset-4 hover:text-accent">
-            See all {picks.length} →
-          </Link>
+        <p className="eyebrow text-accent">Every fryer we recommend</p>
+        <h2 className="display mt-2 text-3xl sm:text-5xl">All the air fryers, ranked</h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-neutral-600">
+          Every model below is scored out of 10 from published expert tests and thousands of
+          owner reviews. Pick your region, find your score, tap the orange button to buy.
+        </p>
+        <div className="mt-6 inline-flex border-2 border-ink" role="tablist" aria-label="Region">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={region === 'uk'}
+            onClick={() => setRegion('uk')}
+            className={`px-5 py-3 text-sm font-extrabold uppercase tracking-wide ${region === 'uk' ? 'bg-ink text-white' : 'bg-white hover:text-accent'}`}
+          >
+            UK — 8 fryers
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={region === 'us'}
+            onClick={() => setRegion('us')}
+            className={`px-5 py-3 text-sm font-extrabold uppercase tracking-wide ${region === 'us' ? 'bg-ink text-white' : 'bg-white hover:text-accent'}`}
+          >
+            USA — 11 fryers
+          </button>
         </div>
-        <div className="mt-8">
-          <RankedList products={top5} region={region} />
-        </div>
+        <ol className="mt-8 space-y-6">
+          {ranked.map((p, i) => (
+            <li key={p.slug} className="min-w-0">
+              <ProductCard product={p} rank={i + 1} region={region} />
+            </li>
+          ))}
+        </ol>
         <p className="mt-4 text-xs text-neutral-500">{PRICE_NOTE}</p>
       </section>
 
+      {/* BEST BRANDS TO CONSIDER */}
+      <section className="border-y-2 border-ink bg-[#fff7f0]">
+        <div className="mx-auto max-w-6xl px-4 py-12">
+          <p className="eyebrow text-accent">Best Brands to Consider</p>
+          <h2 className="display mt-2 text-3xl sm:text-5xl">The brands worth your money</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-neutral-600">
+            Not every brand is worth considering. These six earned their place here — every one
+            has a fryer we scored 8.5 or higher.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {BRANDS.map((b) => (
+              <Link key={b.name} href={b.href} className="group border-2 border-ink bg-white p-6 shadow-hard hover:-translate-x-0.5 hover:-translate-y-0.5">
+                <p className="display text-2xl">{b.name}</p>
+                <p className="eyebrow mt-1 text-accent">{b.count}</p>
+                <p className="mt-3 text-sm leading-relaxed text-neutral-600">{b.why}</p>
+                <span className="mt-4 inline-block text-sm font-extrabold uppercase tracking-wide underline underline-offset-4 group-hover:text-accent">
+                  {b.linkLabel}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* COMPARE */}
-      <section className="border-y-2 border-ink bg-smoke">
+      <section className="border-b-2 border-ink bg-smoke">
         <div className="mx-auto max-w-6xl px-4 py-12">
           <p className="eyebrow text-accent">Side by side</p>
           <h2 className="display mt-2 text-3xl sm:text-5xl">Compare at a glance</h2>
