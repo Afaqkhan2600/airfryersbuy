@@ -25,6 +25,8 @@ export const footerRankings = [
   { label: 'Best Air Fryers UK', href: '/best-air-fryers-uk' },
   { label: 'Best Air Fryers USA', href: '/best-air-fryers-usa' },
   { label: 'Best Budget Air Fryer', href: '/best-budget-air-fryer' },
+  { label: 'Best Ninja Air Fryer', href: '/best-ninja-air-fryer' },
+  { label: 'Best Air Fryer for Family of 4', href: '/best-air-fryer-for-family-of-4' },
   { label: 'Compare All', href: '/compare' },
   { label: 'Buying Guide', href: '/buying-guide' },
   { label: 'How to Use an Air Fryer', href: '/how-to-use-an-air-fryer' },

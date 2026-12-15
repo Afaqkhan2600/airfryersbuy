@@ -15,6 +15,8 @@ export default function sitemap() {
     '/best-air-fryers-uk',
     '/best-air-fryers-usa',
     '/best-budget-air-fryer',
+    '/best-ninja-air-fryer',
+    '/best-air-fryer-for-family-of-4',
     '/how-to-use-an-air-fryer',
     '/compare',
     '/buying-guide',
