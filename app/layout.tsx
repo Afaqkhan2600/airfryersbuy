@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { RegionProvider } from '@/lib/region';
 import { Header, Footer } from '@/components/Header';
+import Script from "next/script";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://airfryersbuy.com'),
@@ -37,6 +38,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main>{children}</main>
           <Footer />
         </RegionProvider>
+        <Script id="statcounter-vars" strategy="afterInteractive">
+  {`var sc_project=13380137; var sc_invisible=1; var sc_security="d9c6e33b";`}
+</Script>
+<Script
+  id="statcounter"
+  src="https://www.statcounter.com/counter/counter.js"
+  strategy="afterInteractive"
+/>
+<noscript>
+  <div className="statcounter">
+    <a title="website statistics" href="https://statcounter.com/" target="_blank" rel="noopener noreferrer">
+      <img
+        className="statcounter"
+        src="https://c.statcounter.com/13380137/0/d9c6e33b/1/"
+        alt="website statistics"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+    </a>
+  </div>
+</noscript>
       </body>
     </html>
   );
