@@ -1,25 +1,25 @@
 'use client';
 
 import Link from 'next/link';
-import { ukPicks, usPicks, PRICE_NOTE } from '@/data/airfryers';
+import { ukPicks, usPicks, euPicks, PRICE_NOTE, EU_PRICE_NOTE } from '@/data/airfryers';
 import { useRegion } from '@/lib/region';
 import { ComparisonTable } from '@/components/ComparisonTable';
 import { Breadcrumbs, AffiliateNote } from '@/components/ui';
 
 export default function ComparePage() {
   const { region } = useRegion();
-  const picks = region === 'uk' ? ukPicks : usPicks;
+  const picks = region === 'uk' ? ukPicks : region === 'eu' ? euPicks : usPicks;
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Breadcrumbs items={[{ label: 'Compare' }]} />
-      <p className="eyebrow mt-6 text-accent">Side by side · {region === 'uk' ? 'UK' : 'USA'}</p>
+      <p className="eyebrow mt-6 text-accent">Side by side · {region === 'uk' ? 'UK' : region === 'eu' ? 'EU' : 'USA'}</p>
       <h1 className="display mt-3 text-4xl sm:text-6xl">Compare Air Fryers</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600">
-        Every ranked model, side by side. Use the UK / USA switcher in the header to change
+        Every ranked model, side by side. Use the UK / USA / EU switcher in the header to change
         region — prices, rankings and Amazon links update throughout the site.
       </p>
       <p className="mt-4 max-w-2xl leading-relaxed text-neutral-600">
-        The UK and USA lists are different models, so do not compare them against each other.
+        The UK, USA and EU lists are different models, so do not compare them against each other. EU models are 220–240V with a continental plug and EUR prices.
         A Cosori TurboBlaze in the UK is a 6-litre fryer with a UK plug; the Cosori TurboBlaze
         in the USA is a 6-quart fryer with a US plug and different voltage. The Ninja models
         are different in each country too. Compare within your region, and buy the model sold
@@ -45,7 +45,7 @@ export default function ComparePage() {
       <div className="mt-8">
         <ComparisonTable products={picks} region={region} />
       </div>
-      <p className="mt-4 text-xs text-neutral-500">{PRICE_NOTE}</p>
+      <p className="mt-4 text-xs text-neutral-500">{region === 'eu' ? EU_PRICE_NOTE : PRICE_NOTE}</p>
 
       <h2 className="display mt-12 text-3xl">Our verdict — who should buy what</h2>
       <div className="mt-5 space-y-4">
@@ -68,7 +68,8 @@ export default function ComparePage() {
       </div>
       <p className="mt-6 leading-relaxed text-neutral-600">
         Still not sure? Read the full ranked reviews — <Link href="/best-air-fryers-uk" className="font-bold underline underline-offset-4 hover:text-accent">Best Air Fryer UK 2027</Link> and{' '}
-        <Link href="/best-air-fryers-usa" className="font-bold underline underline-offset-4 hover:text-accent">Best Air Fryer USA 2027</Link> — or our{' '}
+        <Link href="/best-air-fryers-usa" className="font-bold underline underline-offset-4 hover:text-accent">Best Air Fryer USA 2027</Link> and{' '}
+        <Link href="/best-air-fryers-eu" className="font-bold underline underline-offset-4 hover:text-accent">Best Air Fryer EU 2027</Link> — or our{' '}
         <Link href="/buying-guide" className="font-bold underline underline-offset-4 hover:text-accent">buying guide</Link> for
         size, budget and cleaning in plain English.
       </p>

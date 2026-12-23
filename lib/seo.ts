@@ -64,12 +64,16 @@ export function productJsonLd(product: {
     brand: { '@type': 'Brand', name: product.brand },
     description: product.summary,
     url: `${SITE_URL}/reviews/${product.slug}`,
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: product.stars,
-      bestRating: 5,
-      reviewCount: product.reviewCount,
-    },
+    ...(product.stars > 0 && product.reviewCount > 0
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: product.stars,
+            bestRating: 5,
+            reviewCount: product.reviewCount,
+          },
+        }
+      : {}),
     review: {
       '@type': 'Review',
       reviewRating: { '@type': 'Rating', ratingValue: product.rating, bestRating: 10 },
@@ -78,7 +82,7 @@ export function productJsonLd(product: {
     },
     offers: {
       '@type': 'AggregateOffer',
-      priceCurrency: product.priceLabel.startsWith('$') ? 'USD' : 'GBP',
+      priceCurrency: product.priceLabel.startsWith('$') ? 'USD' : product.priceLabel.startsWith('€') ? 'EUR' : 'GBP',
       availability: 'https://schema.org/InStock',
     },
   };

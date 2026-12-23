@@ -22,16 +22,25 @@ export function RegionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
+      // The EU homepage / guide always mean EU, whatever was saved before.
+      const path = window.location.pathname;
+      if (path === '/eu' || path.startsWith('/eu/') || path === '/best-air-fryers-eu') {
+        setRegionState('eu');
+        window.localStorage.setItem('afb-region', 'eu');
+        return;
+      }
       const saved = window.localStorage.getItem('afb-region');
-      if (saved === 'uk' || saved === 'us') {
+      if (saved === 'uk' || saved === 'us' || saved === 'eu') {
         setRegionState(saved);
         return;
       }
-      // No saved choice yet: auto-detect from the visitor's timezone / language.
-      // US timezones or en-US -> USA, everything else -> UK.
+      // No saved choice yet: auto-detect from the visitor's timezone.
+      // Americas -> USA, London/Dublin -> UK, rest of Europe -> EU.
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       const lang = window.navigator.language || '';
       if (tz.startsWith('America/') || lang === 'en-US') setRegionState('us');
+      else if (tz === 'Europe/London' || tz === 'Europe/Dublin' || lang === 'en-GB') setRegionState('uk');
+      else if (tz.startsWith('Europe/')) setRegionState('eu');
       else setRegionState('uk');
     } catch {
       /* ignore */
@@ -52,8 +61,8 @@ export function RegionProvider({ children }: { children: ReactNode }) {
       value={{
         region,
         setRegion,
-        currency: region === 'uk' ? '£' : '$',
-        label: region === 'uk' ? 'UK' : 'USA',
+        currency: region === 'uk' ? '£' : region === 'eu' ? '€' : '$',
+        label: region === 'uk' ? 'UK' : region === 'eu' ? 'EU' : 'USA',
       }}
     >
       {children}

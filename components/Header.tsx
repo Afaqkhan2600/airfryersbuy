@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useRegion } from '@/lib/region';
 import {
@@ -23,14 +24,18 @@ type MenuId = 'best' | 'guides';
 
 function RegionToggle1B() {
   const { region, setRegion } = useRegion();
-  // EU has no pricing region on the site yet, so the EU button only
-  // marks the choice visually — UK/USA still switch the real prices.
-  const [euSelected, setEuSelected] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
+  // EU is a real region now: clicking EU sets the region AND opens the
+  // EU homepage (/eu). UK / USA set the region and open the main homepage,
+  // so the prices, rankings and Amazon links always match the button.
+  const onEuPage = pathname === '/eu' || pathname === '/best-air-fryers-eu';
+  const activeRegion = onEuPage ? 'eu' : region;
 
   const options = [
-    { id: 'uk', label: 'UK', prefix: 'GB', active: !euSelected && region === 'uk' },
-    { id: 'us', label: 'USA', prefix: 'US', active: !euSelected && region === 'us' },
-    { id: 'eu', label: 'EU', prefix: '', active: euSelected },
+    { id: 'uk', label: 'UK', prefix: 'GB' },
+    { id: 'us', label: 'USA', prefix: 'US' },
+    { id: 'eu', label: 'EU', prefix: '' },
   ] as const;
 
   return (
@@ -39,18 +44,20 @@ function RegionToggle1B() {
         <button
           key={o.id}
           type="button"
-          aria-pressed={o.active}
-          title={o.id === 'eu' ? 'EU coverage — UK/USA prices shown for now' : undefined}
+          aria-pressed={activeRegion === o.id}
+          title={
+            o.id === 'eu'
+              ? 'EU homepage — EUR prices, EU models'
+              : o.id === 'uk'
+                ? 'UK homepage — GBP prices, UK models'
+                : 'USA homepage — USD prices, US models'
+          }
           onClick={() => {
-            if (o.id === 'eu') {
-              setEuSelected(true);
-            } else {
-              setEuSelected(false);
-              setRegion(o.id);
-            }
+            setRegion(o.id);
+            router.push(o.id === 'eu' ? '/eu' : '/');
           }}
           className={`px-2 py-1.5 text-[11px] font-extrabold uppercase tracking-widest transition sm:px-3 sm:text-xs ${
-            o.active ? 'bg-white text-ink' : 'bg-transparent text-white hover:text-[#FDBA74]'
+            activeRegion === o.id ? 'bg-white text-ink' : 'bg-transparent text-white hover:text-[#FDBA74]'
           }`}
         >
           {o.prefix && <span className="mr-1 hidden opacity-60 md:inline">{o.prefix}</span>}
@@ -77,6 +84,7 @@ function MegaLink({ link, onNavigate }: { link: SiteLink; onNavigate: () => void
 }
 
 export function Header() {
+  const { region } = useRegion();
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -170,7 +178,7 @@ export function Header() {
   return (
     <header ref={headerRef} className="relative z-50 border-b-[3px] border-accent bg-ink text-white">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:gap-4">
-        <Link href="/" onClick={closeAll} className="display min-w-0 shrink-0 text-sm text-white sm:text-xl">
+        <Link href={region === 'eu' ? '/eu' : '/' } onClick={closeAll} className="display min-w-0 shrink-0 text-sm text-white sm:text-xl">
           AirFryers<span className="text-accent">Buy</span>
           <span className="ml-1 hidden text-[10px] font-bold tracking-[0.25em] text-neutral-400 sm:inline">.COM</span>
         </Link>

@@ -20,7 +20,7 @@
 // is SECONDARY-SOURCE ONLY. Typhur Dome 2, Crispi Pro AS101, Gourmia GAF486
 // and Dash DCAF260 have NO verified ASIN — search links only.
 
-export type Region = 'uk' | 'us';
+export type Region = 'uk' | 'us' | 'eu';
 
 export interface AirFryer {
   slug: string;
@@ -42,9 +42,11 @@ export interface AirFryer {
   priceLabel: string;
   priceUk?: string;
   priceUs?: string;
+  priceEu?: string;
   /** AFFILIATE_LINK_TO_REPLACE — Amazon search link, not a direct product link */
   buyUrlUk?: string;
   buyUrlUs?: string;
+  buyUrlEu?: string;
   pros: string[];
   cons: string[];
   verdict: string;
@@ -56,6 +58,8 @@ export interface AirFryer {
 }
 
 export const PRICE_NOTE = 'Prices checked Dec 2026, ranked for 2027 — check current price on Amazon. Prices are Nov/Dec 2026 snapshots, not live checkout prices.';
+
+export const EU_PRICE_NOTE = 'EU prices in EUR, checked 7–21 Dec 2026 from Amazon.de and EU retailer listings — check the current price, plug type and seller on Amazon before buying. EU models are 220–240V; do not buy a UK (Type G) or US (110–120V) model for an EU kitchen.';
 
 export const airfryers: AirFryer[] = [
   // ── UK ────────────────────────────────────────────────────────────────
@@ -1054,24 +1058,418 @@ export const airfryers: AirFryer[] = [
       { label: 'Dishwasher-safe parts', value: 'Basket' },
     ],
   },
+  // ── EU ────────────────────────────────────────────────────────────────
+  // EU models are the 220–240V versions sold for continental Europe
+  // (Type C/F plug — always confirm the plug on the listing, it varies by
+  // seller/country). EUR prices are dated Dec 2026 snapshots, not live:
+  // AF400EU €195 and Cosori CAF-R903 €99.98 (Amazon.de, checked 7 Dec 2026);
+  // TurboBlaze 6L €107.99 (Amazon, 9 Dec 2026); AF180EU €104.99 and
+  // SL400EU €169.99 (Amazon, 21 Dec 2026); AF500EU €231.99 (Amazon.de,
+  // Dec 2026, ASIN B0CJVNGMFL); SL400EU ASIN B0CZPJ1HFP verified on
+  // Amazon.de. Philips HD9280/70 €199 and Instant Vortex Plus Dual
+  // €199.99–€219.99 are EU retailer prices. Other EU buy links are Amazon.de
+  // SEARCH links with tag pcexplorers-20 — no ASIN was verified for them,
+  // so do not invent one. Stars/review counts are 0 = not quoted, because
+  // no single verified EU rating count was checked for these listings.
+  {
+    slug: 'ninja-foodi-max-dual-af400eu',
+    image: '/images/best-air-fryers-uk/ninja-af400uk.webp',
+    name: 'Ninja Foodi MAX Dual Zone AF400EU',
+    brand: 'Ninja',
+    region: 'eu',
+    tagline: 'The dual-drawer air fryer that does a whole family meal at once — EU 220–240V model.',
+    badge: 'Best Overall — EU',
+    bestFor: 'Families, batch cooking, cooking two foods at once',
+    rating: 9.4,
+    stars: 0,
+    reviewCount: 0,
+    capacity: '9.5L (2 × 4.75L drawers)',
+    power: '2,470W',
+    priceLabel: '€195',
+    priceEu: '€195',
+    buyUrlEu: 'https://www.amazon.de/s?k=Ninja+Foodi+MAX+Dual+Zone+AF400EU&tag=pcexplorers-20', // Amazon.de search link, tag pcexplorers-20 — no verified ASIN
+    pros: [
+      'Two independent 4.75L drawers — mains and sides at different times and temperatures',
+      'SYNC and MATCH finish both drawers together',
+      'Huge 9.5L capacity for families of 4–6',
+      'Max Crisp up to 240°C for frozen food',
+      'Proper EU model: 220–240V, 2,470W — not a UK/US import',
+    ],
+    cons: [
+      'Very wide at about 41.5cm — needs a permanent worktop spot',
+      'Heavy at about 8.8kg',
+      'No viewing window — open the drawer to check food',
+      'Price moves a lot: €195 in Dec 2026 against a €239.99 RRP, so check before buying',
+      'Confirm the plug type on the listing — EU sellers vary (Type C/F)',
+    ],
+    verdict:
+      'Still the air fryer to beat in Europe for most families. Buy the AF400EU, the EU model — not the AF400UK (UK plug) and not a US DualZone (110–120V).',
+    summary:
+      'Our EU Best Overall. The 9.5L AF400EU dual-zone Ninja with SYNC cooking and 2,470W of EU power, €195 on Amazon.de in Dec 2026.',
+    reviewBody: [
+      'Two drawers change how you cook. Chicken goes in one drawer and potatoes in the other, at different temperatures and times, and SYNC finishes both together. MATCH copies one setting across both drawers for a double batch. Each drawer is 4.75 litres, so this is a real family machine: a main and a side for four to six people in one go, with Max Crisp up to 240°C for frozen chips and nuggets.',
+      'Buy the right model code. AF400EU is the European 220–240V version with a continental plug. AF400UK is the same machine with a UK Type G plug, and the US DualZone models run on 110–120V and must never be plugged into an EU socket with a cheap adapter. The trade-offs are size and weight: about 41.5cm wide and 8.8kg, no viewing window, and a price that swings — €195 on Amazon.de on 7 Dec 2026 against a €239.99 RRP. At that price it is the EU family pick; near RRP, compare the Cosori Dual Basket below first.',
+    ],
+    features: ['Dual Zone with SYNC & MATCH', '6 cooking functions', 'Max Crisp up to 240°C', 'EU 220–240V, 2,470W'],
+    specs: [
+      { label: 'Capacity', value: '9.5L (2 × 4.75L)' },
+      { label: 'Power', value: '2,470W' },
+      { label: 'Voltage / plug', value: '220–240V — confirm Type C/F plug on listing' },
+      { label: 'Max temperature', value: '240°C' },
+      { label: 'Dimensions', value: 'About 41.5 × 27 × 32.5 cm (W × D × H)' },
+      { label: 'Weight', value: 'About 8.8 kg' },
+      { label: 'Dishwasher-safe parts', value: 'Drawers & crisper plates' },
+    ],
+  },
+  {
+    slug: 'ninja-foodi-flexdrawer-af500eu',
+    image: '/images/best-dual-basket-air-fryer/ninja-af500uk-flexdrawer.webp',
+    name: 'Ninja Foodi FlexDrawer AF500EU',
+    brand: 'Ninja',
+    region: 'eu',
+    tagline: 'One huge 10.4L MegaZone drawer that splits into two zones when you need it.',
+    badge: 'Best Large Capacity — EU',
+    bestFor: 'Large families, whole chicken, big joints and traybakes',
+    rating: 9.3,
+    stars: 0,
+    reviewCount: 0,
+    capacity: '10.4L MegaZone (splits into 2 zones)',
+    power: '2,470W',
+    priceLabel: '€231.99',
+    priceEu: '€231.99',
+    buyUrlEu: 'https://www.amazon.de/dp/B0CJVNGMFL?tag=pcexplorers-20', // Verified Amazon.de ASIN B0CJVNGMFL, tag pcexplorers-20
+    pros: [
+      'Remove the divider for one 10.4L MegaZone — whole chicken and large joints fit',
+      'Divider in: two independent zones with SYNC cooking',
+      'The biggest useful drawer in this EU ranking',
+      'EU plug model, 220–240V, 2,470W',
+    ],
+    cons: [
+      'Premium price: €231.99 on Amazon.de in Dec 2026, and it moves',
+      'One giant drawer is awkward to wash in a small sink',
+      'Very deep footprint — measure your worktop and cupboards first',
+      'No viewing window',
+    ],
+    verdict:
+      'The EU pick for big families and whole-chicken cooks. If you never cook anything larger than two separate portions, the AF400EU does the same job for less.',
+    summary:
+      'Our EU Best Large Capacity pick. A 10.4L FlexDrawer MegaZone that splits in two, €231.99 on Amazon.de in Dec 2026.',
+    reviewBody: [
+      'The FlexDrawer solves the one problem dual drawers cannot: a whole chicken or a big joint that will not fit in a 4.75L drawer. Take the divider out and you have one 10.4L MegaZone. Put it back and you have two zones that cook at different settings and finish together with SYNC. For a family of five or more, or anyone who roasts whole birds, that flexibility is worth real money.',
+      'The costs are price, size and washing up. It was €231.99 on Amazon.de in Dec 2026, the drawer is deep and heavy, and cleaning one giant drawer in a small EU sink is genuinely awkward — check your sink before you buy, not after. It is the AF500EU, the 220–240V European model with an EU plug; do not order the AF500UK by mistake. Buy it for capacity you will actually use every week, not for a Christmas bird once a year.',
+    ],
+    features: ['10.4L MegaZone with removable divider', 'Dual Zone SYNC cooking', '7 cooking functions', 'EU 220–240V, 2,470W'],
+    specs: [
+      { label: 'Capacity', value: '10.4L (one MegaZone or 2 zones)' },
+      { label: 'Power', value: '2,470W' },
+      { label: 'Voltage / plug', value: '220–240V, EU plug — confirm on listing' },
+      { label: 'Max temperature', value: '240°C' },
+      { label: 'Weight', value: 'About 9.4 kg' },
+      { label: 'Dishwasher-safe parts', value: 'Drawer, divider & crisper plates' },
+    ],
+  },
+  {
+    slug: 'ninja-double-stack-xl-sl400eu',
+    image: '/images/best-air-fryers-uk/ninja-sl400uk.webp',
+    name: 'Ninja Double Stack XL SL400EU',
+    brand: 'Ninja',
+    region: 'eu',
+    tagline: 'Dual-zone cooking, stacked — 9.5L in a narrow footprint for small EU kitchens.',
+    badge: 'Best for Small Kitchens — EU',
+    bestFor: 'Narrow worktops, small flats, families short on counter width',
+    rating: 9.2,
+    stars: 0,
+    reviewCount: 0,
+    capacity: '9.5L (2 stacked 4.75L drawers)',
+    power: '2,470W',
+    priceLabel: '€169.99',
+    priceEu: '€169.99',
+    buyUrlEu: 'https://www.amazon.de/dp/B0CZPJ1HFP?tag=pcexplorers-20', // Verified Amazon.de ASIN B0CZPJ1HFP, tag pcexplorers-20
+    pros: [
+      'Full 9.5L dual-zone capacity in about 28cm of width',
+      'Two stacked drawers with SYNC and MATCH',
+      'Four cooking levels with the racks — more food per batch',
+      'EU 220–240V model, 2,470W',
+    ],
+    cons: [
+      'Tall: check the gap under your wall cupboards before buying',
+      'Stacked drawers are less easy to shake and check than side-by-side',
+      'Price swings widely: €169.99 in Dec 2026, often €190+',
+      'No viewing window',
+    ],
+    verdict:
+      'The same 9.5L dual-zone cooking as the AF400EU, stacked into a narrow tower. In a small EU flat kitchen, that shape is the difference between fitting a family fryer and not fitting one.',
+    summary:
+      'Our EU Best for Small Kitchens. A stacked 9.5L SL400EU dual-zone Ninja, €169.99 in Dec 2026.',
+    reviewBody: [
+      'This is the AF400EU idea rotated ninety degrees. Two 4.75L drawers stack one above the other, so you keep 9.5L and SYNC cooking but need only about 28cm of worktop width instead of 41.5cm. The included racks give four cooking levels, which helps with wings, nuggets and vegetables that need air around them.',
+      'Measure height, not just width: a stacked fryer is tall, and it must clear your wall cupboards with room for steam to escape. It was €169.99 on Amazon in Dec 2026 against a much higher RRP, and EU prices for this model move often, so the deal matters. SL400EU is the 220–240V European model — the SL400UK has a UK plug and the US SL401 is 110–120V. Buy it when counter width is your real limit; buy the AF400EU when it is not.',
+    ],
+    features: ['Stacked dual drawers, 4 cooking levels', 'SYNC & MATCH', '6 cooking functions', 'EU 220–240V, 2,470W'],
+    specs: [
+      { label: 'Capacity', value: '9.5L (2 × 4.75L stacked)' },
+      { label: 'Power', value: '2,470W' },
+      { label: 'Voltage / plug', value: '220–240V — confirm Type C/F plug on listing' },
+      { label: 'Max temperature', value: '240°C' },
+      { label: 'Width', value: 'About 28 cm — check cupboard height too' },
+      { label: 'Dishwasher-safe parts', value: 'Drawers, racks & crisper plates' },
+    ],
+  },
+  {
+    slug: 'cosori-dual-basket-8-5l-caf-r903',
+    image: '/images/best-air-fryers-eu/cosori-dual-basket-8-5l-caf-r903.webp',
+    name: 'Cosori Dual Basket 8.5L CAF-R903',
+    brand: 'Cosori',
+    region: 'eu',
+    tagline: 'Two windowed baskets and SYNC cooking for about €100 — the EU value dual.',
+    badge: 'Best Value Dual — EU',
+    bestFor: 'Families on a budget who want two baskets and windows',
+    rating: 9.1,
+    stars: 0,
+    reviewCount: 0,
+    capacity: '8.5L (2 × 4.25L baskets)',
+    power: '1,750W',
+    priceLabel: '€99.98',
+    priceEu: '€99.98',
+    buyUrlEu: 'https://www.amazon.de/s?k=Cosori+Dual+Basket+8.5L+CAF-R903&tag=pcexplorers-20', // Amazon.de search link, tag pcexplorers-20 — no verified ASIN
+    pros: [
+      'About €100 for a real dual-basket fryer — €99.98 on Amazon.de, 7 Dec 2026',
+      'Windows and lights in both baskets: check food without opening',
+      'SYNC finish and match cooking across both baskets',
+      'Lower 1,750W draw suits older EU wiring better than 2,470W Ninjas',
+    ],
+    cons: [
+      '1,750W is slower to recover heat than the 2,470W Ninja duals',
+      'Each basket is 4.25L — a whole large chicken will not fit',
+      'Check the exact suffix: CAF-R903-AEU is the EU model',
+      'Sale price — RRP is far higher, so check the current price',
+    ],
+    verdict:
+      'The most dual-basket cooking you can buy in Europe for about €100. If the AF400EU is out of budget, this is the honest alternative — windows included.',
+    summary:
+      'Our EU Best Value Dual. An 8.5L Cosori CAF-R903 with windows, lights and SYNC cooking, €99.98 on Amazon.de in Dec 2026.',
+    reviewBody: [
+      'At €99.98 on Amazon.de on 7 Dec 2026, this Cosori undercuts the Ninja duals by a wide margin and still gives you the things that matter: two independent 4.25L baskets, SYNC finishing so a main and a side land together, and — unlike the Ninjas — windows with lights in both baskets, so you can watch chips brown without pulling a drawer out and losing heat.',
+      'The compromise is power. At 1,750W it heats and recovers more slowly than the 2,470W Ninja AF400EU, so big frozen loads take longer and crisp a little less fiercely. For some older EU flats that lower draw is actually a plus. Order the CAF-R903-AEU, the European 220–240V version, and check the plug on the listing. Buy it for value and windows; buy the Ninja for raw power and bigger drawers.',
+    ],
+    features: ['2 × 4.25L baskets with windows & lights', 'SYNC finish / match cooking', '1,750W EU model', 'Touch controls for each basket'],
+    specs: [
+      { label: 'Capacity', value: '8.5L (2 × 4.25L)' },
+      { label: 'Power', value: '1,750W' },
+      { label: 'Voltage / plug', value: '220–240V (CAF-R903-AEU) — confirm plug on listing' },
+      { label: 'Max temperature', value: 'Up to 230°C class — check listing' },
+      { label: 'Dishwasher-safe parts', value: 'Baskets & crisper plates — check listing' },
+    ],
+  },
+  {
+    slug: 'cosori-turboblaze-6l-eu',
+    image: '/images/best-air-fryers-uk/cosori-turboblaze-6l.webp',
+    name: 'Cosori TurboBlaze 6L (EU)',
+    brand: 'Cosori',
+    region: 'eu',
+    tagline: 'The best single-drawer air fryer in Europe — quiet, fast and smart.',
+    badge: 'Best Single Drawer — EU',
+    bestFor: 'Couples and small families who want great results around €100',
+    rating: 9.1,
+    stars: 0,
+    reviewCount: 0,
+    capacity: '6L',
+    power: '1,725W',
+    priceLabel: '€107.99',
+    priceEu: '€107.99',
+    buyUrlEu: 'https://www.amazon.de/s?k=Cosori+TurboBlaze+6L&tag=pcexplorers-20', // Amazon.de search link, tag pcexplorers-20 — no verified ASIN
+    pros: [
+      'Quiet DC motor with 5 fan speeds — noticeably calmer than most rivals',
+      'Fast preheat and very even browning',
+      '9 functions, 30–230°C, including proofing for bakers',
+      '€107.99 on Amazon in Dec 2026',
+    ],
+    cons: [
+      'Single basket — no dual-zone cooking',
+      'No viewing window and no shake reminder',
+      'Deep footprint for a single drawer — measure your worktop',
+      'Cooks hot and fast: lower recipe temperatures 10–15°C at first',
+    ],
+    verdict:
+      'The sweet spot for most EU households who want one drawer. Quiet enough for an open-plan flat, fast enough for weeknights.',
+    summary:
+      'Our EU Best Single Drawer. A quiet, fast 6L Cosori TurboBlaze, €107.99 on Amazon in Dec 2026.',
+    reviewBody: [
+      'For one or two people, or a small family cooking one dish at a time, this is the EU single drawer to buy. The TurboBlaze DC motor runs five fan speeds and is noticeably quieter than standard air fryers — a real benefit in a small flat — while preheating in under three minutes and browning evenly across a wide, square 6L basket.',
+      'It cooks hotter and faster than oven recipes expect, so drop temperatures by 10–15°C for your first cooks and shake the basket even though the marketing says you do not need to. There is no window, and the body is deep for a single drawer. It was €107.99 on Amazon on 9 Dec 2026. Make sure the listing is the EU 220–240V version with a continental plug, not a UK import.',
+    ],
+    features: ['TurboBlaze DC motor, 5 fan speeds', '9 functions, 30–230°C', 'Preheat in under 3 minutes', 'EU 220–240V model'],
+    specs: [
+      { label: 'Capacity', value: '6L' },
+      { label: 'Power', value: '1,725W' },
+      { label: 'Voltage / plug', value: '220–240V — confirm Type C/F plug on listing' },
+      { label: 'Max temperature', value: '230°C' },
+      { label: 'Dimensions', value: 'About 40 × 30 × 30.1 cm' },
+      { label: 'Dishwasher-safe parts', value: 'Basket & crisper plate' },
+    ],
+  },
+  {
+    slug: 'ninja-air-fryer-max-pro-af180eu',
+    image: '/images/best-air-fryers-usa/ninja-af181.webp',
+    name: 'Ninja Air Fryer MAX PRO AF180EU',
+    brand: 'Ninja',
+    region: 'eu',
+    tagline: 'One big square 6.2L drawer and Max Crisp heat — the simple EU Ninja.',
+    badge: 'Best Simple Ninja — EU',
+    bestFor: '1–4 people who want one big drawer and simple controls',
+    rating: 9.0,
+    stars: 0,
+    reviewCount: 0,
+    capacity: '6.2L',
+    power: '2,000W',
+    priceLabel: '€104.99',
+    priceEu: '€104.99',
+    buyUrlEu: 'https://www.amazon.de/s?k=Ninja+Air+Fryer+MAX+PRO+AF180EU&tag=pcexplorers-20', // Amazon.de search link, tag pcexplorers-20 — no verified ASIN
+    pros: [
+      'Big square 6.2L drawer — food spreads out instead of stacking',
+      'Max Crisp up to 240°C for frozen food',
+      'Simple button controls, no app, no fuss',
+      '€104.99 on Amazon on 21 Dec 2026',
+    ],
+    cons: [
+      'Single drawer only — one dish at a time',
+      'No viewing window',
+      'Runs hot: check food a few minutes early',
+      'AF180EU is the EU model — avoid AF180UK / US AF181 imports',
+    ],
+    verdict:
+      'The straightforward EU Ninja: one big drawer, serious heat, honest price. Choose the TurboBlaze for quiet, choose this for Max Crisp power.',
+    summary:
+      'Our EU Best Simple Ninja. A 6.2L AF180EU with Max Crisp to 240°C, €104.99 on Amazon in Dec 2026.',
+    reviewBody: [
+      'Not everyone needs two drawers. The AF180EU gives you one big square 6.2L drawer — the square shape matters, because chips, wings and vegetables spread in a single layer instead of piling up and steaming — plus Max Crisp up to 240°C for frozen food and simple physical controls that anyone in the house can use.',
+      'It runs hot, so check food a few minutes before the timer ends, and there is no window to peek through. At €104.99 on Amazon on 21 Dec 2026 it sits right against the Cosori TurboBlaze: the Cosori is quieter and smarter, the Ninja is hotter and simpler. Order the AF180EU, the 220–240V European model with a continental plug.',
+    ],
+    features: ['6.2L square drawer', 'Max Crisp up to 240°C', '6 cooking functions', 'EU 220–240V, 2,000W'],
+    specs: [
+      { label: 'Capacity', value: '6.2L' },
+      { label: 'Power', value: '2,000W' },
+      { label: 'Voltage / plug', value: '220–240V — confirm Type C/F plug on listing' },
+      { label: 'Max temperature', value: '240°C' },
+      { label: 'Dishwasher-safe parts', value: 'Drawer & crisper plate' },
+    ],
+  },
+  {
+    slug: 'philips-5000-series-hd9280-70-eu',
+    image: '/images/best-air-fryers-uk/philips-hd9280.webp',
+    name: 'Philips 5000 Series Airfryer HD9280/70 (EU)',
+    brand: 'Philips',
+    region: 'eu',
+    tagline: 'Even Rapid Air browning and app recipes in one polished 6.2L drawer.',
+    badge: 'Best Even Browning — EU',
+    bestFor: '2–4 people who want one even, simple drawer and app recipes',
+    rating: 9.0,
+    stars: 0,
+    reviewCount: 0,
+    capacity: '6.2L pan / 1.2kg food',
+    power: '2,000W',
+    priceLabel: '€199',
+    priceEu: '€199',
+    buyUrlEu: 'https://www.amazon.de/s?k=Philips+HD9280%2F70+Airfryer&tag=pcexplorers-20', // Amazon.de search link, tag pcexplorers-20 — no verified ASIN
+    pros: [
+      'Rapid Air circulation gives remarkably even browning',
+      'Touch display plus app recipes that send settings to the fryer',
+      'Premium build and quiet running',
+      'Keeps food warm after cooking',
+    ],
+    cons: [
+      'Expensive in the EU: €199 at EU retailers in Dec 2026',
+      'Max 200°C — no 240°C Max Crisp finish',
+      'Wi-Fi/app setup is the main owner complaint',
+      'Check the suffix: HD9280/70 is an EU variant, others differ',
+    ],
+    verdict:
+      'The polished Philips choice for even results and guided recipes — but in Europe you pay a premium for it, so buy it on offer or choose the TurboBlaze.',
+    summary:
+      'Our EU Best Even Browning pick. A 6.2L Philips HD9280/70 with Rapid Air and app recipes, €199 at EU retailers in Dec 2026.',
+    reviewBody: [
+      'Philips invented the modern air fryer, and the HD9280/70 shows why the brand still matters: Rapid Air circulation browns food evenly with little oil, the touch display is clear, and the app can send recipe times and temperatures straight to the machine. For chicken breast, vegetables and chips in normal quantities, results are repeatable and calm.',
+      'In Europe the price is the problem: €199 at EU retailers in Dec 2026 is nearly double the Cosori TurboBlaze, for a fryer capped at 200°C with no Max Crisp finish. Buy it if you value the Philips build, the app and even browning, ideally on offer. Check the exact suffix and plug before ordering — HD9280 variants differ by country.',
+    ],
+    features: ['Rapid Air technology', 'Touch display + app recipes', '6.2L pan, 1.2kg food capacity', 'EU 220–240V, 2,000W'],
+    specs: [
+      { label: 'Capacity', value: '6.2L pan / 1.2kg food' },
+      { label: 'Power', value: '2,000W' },
+      { label: 'Voltage / plug', value: '220–240V — confirm plug on listing' },
+      { label: 'Max temperature', value: '200°C' },
+      { label: 'Dishwasher-safe parts', value: 'Pan & basket — check listing' },
+    ],
+  },
+  {
+    slug: 'instant-vortex-plus-dual-7-6l-eu',
+    image: '/images/best-air-fryers-uk/instant-vortex-plus-dual.webp',
+    name: 'Instant Vortex Plus Dual 7.6L (EU)',
+    brand: 'Instant',
+    region: 'eu',
+    tagline: 'Dual baskets with ClearCook windows — watch chips turn golden without opening.',
+    badge: 'Best Windows — EU',
+    bestFor: 'Chip lovers and households of 2–3 who want to watch food cook',
+    rating: 8.9,
+    stars: 0,
+    reviewCount: 0,
+    capacity: '7.6L (2 × 3.8L drawers)',
+    power: '1,700W',
+    priceLabel: '€199.99–€219.99',
+    priceEu: '€199.99–€219.99',
+    buyUrlEu: 'https://www.amazon.de/s?k=Instant+Vortex+Plus+Dual+7.6L+ClearCook&tag=pcexplorers-20', // Amazon.de search link, tag pcexplorers-20 — no verified ASIN
+    pros: [
+      'ClearCook windows and interior lights in both drawers',
+      'SyncCook and SyncFinish land a main and a side together',
+      'Excellent, even chips',
+      'Lower 1,700W draw for older EU wiring',
+    ],
+    cons: [
+      'EU price is high: €199.99–€219.99 at EU retailers in Dec 2026',
+      'Each basket is only 3.8L — families of 4+ may cook in rounds',
+      'Wide footprint despite the smaller baskets',
+      'Confirm it is the EU-plug version before ordering',
+    ],
+    verdict:
+      'The EU dual for people who hate guessing: windows, lights and sync cooking. At EU prices it must be on offer to beat the Cosori Dual Basket.',
+    summary:
+      'Our EU Best Windows pick. A 7.6L Instant Vortex Plus Dual with ClearCook windows, €199.99–€219.99 at EU retailers in Dec 2026.',
+    reviewBody: [
+      'Windows change air frying more than most features do. With ClearCook glass and interior lights in both drawers, you watch chips and chicken brown without pulling a basket out and dumping the heat, and SyncCook/SyncFinish still land two dishes at the same time. Chips are this machine\u2019s party trick: consistently golden and crunchy.',
+      'The EU problem is price and basket size. At €199.99–€219.99 from EU retailers in Dec 2026 it costs about double the Cosori Dual Basket, while each basket holds only 3.8L. Households of two or three who cook chips often will love it; families of four should buy the AF400EU or the Cosori. Confirm the listing is the 220–240V EU-plug version.',
+    ],
+    features: ['ClearCook windows & lights', 'SyncCook / SyncFinish', '2 × 3.8L drawers', 'EU 220–240V, 1,700W'],
+    specs: [
+      { label: 'Capacity', value: '7.6L (2 × 3.8L)' },
+      { label: 'Power', value: '1,700W' },
+      { label: 'Voltage / plug', value: '220–240V — confirm EU plug on listing' },
+      { label: 'Max temperature', value: '205°C class — check listing' },
+      { label: 'Dishwasher-safe parts', value: 'Drawers & grill plates' },
+    ],
+  },
+
 ];
 
 export const ukPicks = airfryers.filter((p) => p.region === 'uk');
 export const usPicks = airfryers.filter((p) => p.region === 'us');
+export const euPicks = airfryers.filter((p) => p.region === 'eu');
 
 export function getProduct(slug: string): AirFryer | undefined {
   return airfryers.find((p) => p.slug === slug);
 }
 
 export function getBuyUrl(product: AirFryer, region: Region): string {
+  if (region === 'eu') return product.buyUrlEu ?? product.buyUrlUk ?? product.buyUrlUs ?? '#';
   if (region === 'uk') return product.buyUrlUk ?? product.buyUrlUs ?? '#';
   return product.buyUrlUs ?? product.buyUrlUk ?? '#';
 }
 
 export function getPrice(product: AirFryer, region: Region): string {
+  if (region === 'eu') return product.priceEu ?? product.priceLabel;
   if (region === 'uk') return product.priceUk ?? product.priceLabel;
   return product.priceUs ?? product.priceLabel;
 }
+
+export const REGION_LABEL: Record<Region, string> = { uk: 'UK', us: 'USA', eu: 'EU' };
 
 export function formatRating(rating: number): string {
   return `${rating.toFixed(1)}/10`;

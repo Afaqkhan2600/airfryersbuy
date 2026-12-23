@@ -87,7 +87,7 @@ export function RegionToggle() {
   const { region, setRegion } = useRegion();
   return (
     <div className="inline-flex border-2 border-ink" role="group" aria-label="Choose region">
-      {(['uk', 'us'] as const).map((r) => (
+      {(['uk', 'us', 'eu'] as const).map((r) => (
         <button
           key={r}
           type="button"
@@ -97,7 +97,7 @@ export function RegionToggle() {
             region === r ? 'bg-ink text-white' : 'bg-white text-ink hover:bg-smoke'
           }`}
         >
-          {r === 'uk' ? '🇬🇧 UK' : '🇺🇸 USA'}
+          {r === 'uk' ? '🇬🇧 UK' : r === 'eu' ? '🇪🇺 EU' : '🇺🇸 USA'}
         </button>
       ))}
     </div>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { AirFryer, Region } from '@/data/airfryers';
-import { getBuyUrl, getPrice } from '@/data/airfryers';
+import { getBuyUrl, getPrice, REGION_LABEL } from '@/data/airfryers';
 import { AffiliateNote, BuyButton, RatingStars, ScoreBar } from './ui';
 
 export function ProductPhoto({ product, size }: { product: AirFryer; size: 'card' | 'thumb' }) {
@@ -64,8 +64,10 @@ export function ProductCard({
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-neutral-600">{product.tagline}</p>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <RatingStars stars={product.stars} />
-          <span className="text-neutral-500">{product.reviewCount.toLocaleString()} ratings</span>
+          {product.stars > 0 && <RatingStars stars={product.stars} />}
+          {product.reviewCount > 0 && (
+            <span className="text-neutral-500">{product.reviewCount.toLocaleString()} ratings</span>
+          )}
           <span className="font-bold">{product.capacity}</span>
           <span className="text-neutral-500">{product.power}</span>
         </div>
@@ -79,7 +81,7 @@ export function ProductCard({
       </div>
 
       <div className="flex min-w-0 flex-col items-start gap-2 border-t-2 border-ink pt-4 md:w-56 md:border-l-2 md:border-t-0 md:pl-6 md:pt-0">
-        <span className="eyebrow text-neutral-500">Price · {region === 'uk' ? 'UK' : 'USA'}</span>
+        <span className="eyebrow text-neutral-500">Price · {REGION_LABEL[region]}</span>
         <span className="display text-3xl">{getPrice(product, region)}</span>
         <BuyButton href={getBuyUrl(product, region)} />
         <Link href={`/reviews/${product.slug}`} className="text-sm font-extrabold uppercase tracking-wide underline underline-offset-4 hover:text-accent">

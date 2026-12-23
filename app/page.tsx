@@ -5,7 +5,9 @@ import { useState } from 'react';
 import {
   ukPicks,
   usPicks,
+  euPicks,
   PRICE_NOTE,
+  EU_PRICE_NOTE,
   getProduct,
   getBuyUrl,
   getPrice,
@@ -21,7 +23,7 @@ import { AffiliateNote, BuyButton } from '@/components/ui';
 const FAQS = [
   {
     q: 'What is the best air fryer to buy in 2026?',
-    a: 'In the UK, our #1 is the Ninja Foodi Max Dual Zone AF400UK (9.4/10) for families. In the USA, it is the Cosori TurboBlaze 6-Qt (9.3/10) for most households. Both score highest for even crisping, capacity and value.',
+    a: 'In the UK, our #1 is the Ninja Foodi Max Dual Zone AF400UK (9.4/10) for families. In the USA, it is the Cosori TurboBlaze 6-Qt (9.3/10) for most households. In the EU, it is the Ninja Foodi MAX Dual Zone AF400EU (9.4/10), the 220–240V European model. All three score highest for even crisping, capacity and value.',
   },
   {
     q: 'Is a dual-basket air fryer worth it?',
@@ -167,6 +169,65 @@ const MATCH: Record<Region, Record<Size, Record<Budget, Match>>> = {
       },
     },
   },
+  eu: {
+    single: {
+      under50: {
+        slug: 'cosori-dual-basket-8-5l-caf-r903',
+        why: 'Nothing good costs under €50 — this is the cheapest fryer we would actually buy in the EU. Two windowed baskets and SYNC cooking for about €100.',
+        note: 'About €50 over your budget — but the cheapest EU fryer we recommend.',
+      },
+      under100: {
+        slug: 'cosori-dual-basket-8-5l-caf-r903',
+        why: 'Best EU value at €99.98 (Dec 2026). Two 4.25L baskets with windows and lights, SYNC finish, and a lower 1,750W draw for older wiring.',
+      },
+      under200: {
+        slug: 'cosori-turboblaze-6l-eu',
+        why: 'Best single drawer in the EU. Quiet DC motor, even browning, and a wide square 6L basket for one dish at a time.',
+      },
+      any: {
+        slug: 'cosori-turboblaze-6l-eu',
+        why: 'Best single drawer full stop in the EU. Quiet, fast and even — and around €108, not premium money.',
+      },
+    },
+    family: {
+      under50: {
+        slug: 'cosori-dual-basket-8-5l-caf-r903',
+        why: 'Under €50 will not feed a family of 4 — the cheapest EU dual that will is this one. Two baskets, windows, SYNC cooking.',
+        note: 'About €50 over your budget — but the cheapest EU dual that feeds 4.',
+      },
+      under100: {
+        slug: 'cosori-dual-basket-8-5l-caf-r903',
+        why: 'Best EU dual under €100. Two baskets with windows and lights, SYNC finish, €99.98 in Dec 2026.',
+      },
+      under200: {
+        slug: 'ninja-foodi-max-dual-af400eu',
+        why: 'Best overall in the EU. Two 4.75L drawers, 2,470W, cook a main and a side together and finish at the same time.',
+      },
+      any: {
+        slug: 'ninja-foodi-flexdrawer-af500eu',
+        why: 'Biggest EU drawer: one 10.4L MegaZone for a whole chicken, or split it into two zones for a main and a side.',
+      },
+    },
+    five: {
+      under50: {
+        slug: 'cosori-dual-basket-8-5l-caf-r903',
+        why: 'Under €50 will not feed 5 or more — the cheapest EU dual that comes close is this one. Two baskets, windows, SYNC cooking.',
+        note: 'About €50 over your budget — but the cheapest EU dual for a big household.',
+      },
+      under100: {
+        slug: 'cosori-dual-basket-8-5l-caf-r903',
+        why: 'Best EU dual under €100. 8.5L across two windowed baskets with SYNC finish.',
+      },
+      under200: {
+        slug: 'ninja-foodi-max-dual-af400eu',
+        why: 'Best overall in the EU. 9.5L across two drawers — comfortably feeds 5 or more.',
+      },
+      any: {
+        slug: 'ninja-foodi-flexdrawer-af500eu',
+        why: 'The 10.4L MegaZone is the biggest EU drawer here — whole chicken, big joints, or two zones when you split it.',
+      },
+    },
+  },
 };
 
 /* Ranked order for "All the air fryers" — matches the UK/USA articles
@@ -180,6 +241,16 @@ const UK_ORDER = [
   'ninja-af160uk',
   'cosori-5-5l-cp158-af',
   'tower-t17102-vortex-11l',
+];
+const EU_ORDER = [
+  'ninja-foodi-max-dual-af400eu',
+  'ninja-foodi-flexdrawer-af500eu',
+  'ninja-double-stack-xl-sl400eu',
+  'cosori-dual-basket-8-5l-caf-r903',
+  'cosori-turboblaze-6l-eu',
+  'ninja-air-fryer-max-pro-af180eu',
+  'philips-5000-series-hd9280-70-eu',
+  'instant-vortex-plus-dual-7-6l-eu',
 ];
 const US_ORDER = [
   'cosori-turboblaze-6qt-caf-dc601',
@@ -245,25 +316,39 @@ const SIZE_OPTIONS: { value: Size; label: string }[] = [
   { value: 'family', label: 'Family of 4' },
   { value: 'five', label: 'Feeding 5 or more' },
 ];
-const BUDGET_OPTIONS: { value: Budget; label: string }[] = [
-  { value: 'under50', label: 'Under £50 / $50' },
-  { value: 'under100', label: 'Under £100' },
-  { value: 'under200', label: 'Under £200' },
-  { value: 'any', label: 'Best, any price' },
-];
+const BUDGET_OPTIONS: Record<Region, { value: Budget; label: string }[]> = {
+  uk: [
+    { value: 'under50', label: 'Under £50' },
+    { value: 'under100', label: 'Under £100' },
+    { value: 'under200', label: 'Under £200' },
+    { value: 'any', label: 'Best, any price' },
+  ],
+  us: [
+    { value: 'under50', label: 'Under $50' },
+    { value: 'under100', label: 'Under $100' },
+    { value: 'under200', label: 'Under $200' },
+    { value: 'any', label: 'Best, any price' },
+  ],
+  eu: [
+    { value: 'under50', label: 'Under €50' },
+    { value: 'under100', label: 'Under €100' },
+    { value: 'under200', label: 'Under €200' },
+    { value: 'any', label: 'Best, any price' },
+  ],
+};
 
 export default function HomePage() {
   const { region, setRegion } = useRegion();
   const [size, setSize] = useState<Size>('family');
   const [budget, setBudget] = useState<Budget>('under200');
 
-  const picks = region === 'uk' ? ukPicks : usPicks;
+  const picks = region === 'uk' ? ukPicks : region === 'eu' ? euPicks : usPicks;
   const top = [...picks].sort((a, b) => b.rating - a.rating);
   const top5 = top.slice(0, 5);
 
   const matchEntry = MATCH[region][size][budget];
   const match: AirFryer | undefined = getProduct(matchEntry.slug);
-  const orderedSlugs = region === 'uk' ? UK_ORDER : US_ORDER;
+  const orderedSlugs = region === 'uk' ? UK_ORDER : region === 'eu' ? EU_ORDER : US_ORDER;
   const ranked: AirFryer[] = orderedSlugs
     .map((slug) => getProduct(slug))
     .filter((p): p is AirFryer => Boolean(p));
@@ -303,7 +388,7 @@ export default function HomePage() {
               </div>
               <p className="eyebrow mt-6 text-accent">Step 2 — What is your budget?</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {BUDGET_OPTIONS.map((o) => (
+                {BUDGET_OPTIONS[region].map((o) => (
                   <button
                     key={o.value}
                     type="button"
@@ -356,8 +441,8 @@ export default function HomePage() {
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-neutral-300">{matchEntry.why}</p>
                   <p className="mt-5 text-sm font-bold">
-                    <span className="text-accent">★★★★★</span> {match.rating.toFixed(1)}/10 ·{' '}
-                    {match.reviewCount.toLocaleString()} owner ratings
+                    <span className="text-accent">★★★★★</span> {match.rating.toFixed(1)}/10
+                    {match.reviewCount > 0 && <> · {match.reviewCount.toLocaleString()} owner ratings</>}
                   </p>
                   <div className="mt-2 h-2.5 w-full border border-neutral-600 bg-neutral-800">
                     <div className="h-full bg-accent" style={{ width: `${match.rating * 10}%` }} />
@@ -411,7 +496,28 @@ export default function HomePage() {
           >
             USA — 11 fryers
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={region === 'eu'}
+            onClick={() => setRegion('eu')}
+            className={`px-5 py-3 text-sm font-extrabold uppercase tracking-wide ${region === 'eu' ? 'bg-ink text-white' : 'bg-white hover:text-accent'}`}
+          >
+            EU — 8 fryers
+          </button>
         </div>
+        {region === 'eu' && (
+          <p className="mt-4 max-w-2xl leading-relaxed text-neutral-600">
+            EU picks are the 220–240V European models with EUR prices.{' '}
+            <Link href="/eu" className="font-bold underline underline-offset-4 hover:text-accent">
+              Open the EU homepage →
+            </Link>{' '}
+            or read the full{' '}
+            <Link href="/best-air-fryers-eu" className="font-bold underline underline-offset-4 hover:text-accent">
+              Best Air Fryers EU guide →
+            </Link>
+          </p>
+        )}
         <ol className="mt-8 space-y-6">
           {ranked.map((p, i) => (
             <li key={p.slug} className="min-w-0">
@@ -419,7 +525,7 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
-        <p className="mt-4 text-xs text-neutral-500">{PRICE_NOTE}</p>
+        <p className="mt-4 text-xs text-neutral-500">{region === 'eu' ? EU_PRICE_NOTE : PRICE_NOTE}</p>
       </section>
 
       {/* BEST BRANDS TO CONSIDER */}

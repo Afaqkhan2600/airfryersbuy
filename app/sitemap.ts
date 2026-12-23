@@ -12,6 +12,8 @@ export default function sitemap() {
   const base = SITE_URL;
   const staticPages = [
     '',
+    '/eu',
+    '/best-air-fryers-eu',
     '/best-air-fryers-uk',
     '/best-air-fryers-usa',
     '/best-budget-air-fryer',

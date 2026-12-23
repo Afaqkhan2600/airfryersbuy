@@ -26,6 +26,7 @@ export interface SiteLink {
 export const mainNav: SiteLink[] = [
   { label: 'Best UK', href: '/best-air-fryers-uk' },
   { label: 'Best USA', href: '/best-air-fryers-usa' },
+  { label: 'Best EU', href: '/best-air-fryers-eu' },
   { label: 'Best Budget', href: '/best-budget-air-fryer' },
   { label: 'Compare', href: '/compare' },
   { label: 'Buying Guide', href: '/buying-guide' },
@@ -36,6 +37,7 @@ export const mainNav: SiteLink[] = [
 export const bestByCountry: SiteLink[] = [
   { label: 'Best Air Fryers USA', href: '/best-air-fryers-usa', note: 'Top picks, US prices in $' },
   { label: 'Best Air Fryers UK', href: '/best-air-fryers-uk', note: 'Top picks, UK prices in £' },
+  { label: 'Best Air Fryers EU', href: '/best-air-fryers-eu', note: 'EU models, prices in €' },
   { label: 'Best Budget Air Fryer', href: '/best-budget-air-fryer', note: 'Best value under $100 / £80' },
 ];
 
@@ -61,6 +63,7 @@ export const guidesNav: SiteLink[] = [
 export const footerRankings: SiteLink[] = [
   { label: 'Best Air Fryers UK', href: '/best-air-fryers-uk' },
   { label: 'Best Air Fryers USA', href: '/best-air-fryers-usa' },
+  { label: 'Best Air Fryers EU', href: '/best-air-fryers-eu' },
   { label: 'Best Budget Air Fryer', href: '/best-budget-air-fryer' },
   { label: 'Best Ninja Air Fryer', href: '/best-ninja-air-fryer' },
   { label: 'Best Air Fryer for Family of 4', href: '/best-air-fryer-for-family-of-4' },
