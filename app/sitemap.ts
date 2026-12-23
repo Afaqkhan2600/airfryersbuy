@@ -20,6 +20,7 @@ export default function sitemap() {
     '/best-ninja-air-fryer',
     '/best-air-fryer-for-family-of-4',
     '/best-dual-basket-air-fryer',
+    '/best-glass-air-fryer',
     '/how-to-use-an-air-fryer',
     '/compare',
     '/buying-guide',

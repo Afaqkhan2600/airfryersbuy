@@ -43,15 +43,16 @@ export const bestByCountry: SiteLink[] = [
 
 export const bestByNeed: SiteLink[] = [
   { label: 'Best Dual Basket', href: '/best-dual-basket-air-fryer', note: 'Two baskets, sync cooking' },
+  { label: 'Best Glass Air Fryer', href: '/best-glass-air-fryer', note: 'Non-toxic, no PFAS coating' },
   { label: 'Best Ninja Air Fryer', href: '/best-ninja-air-fryer', note: 'Every Ninja ranked' },
   { label: 'Best for Family of 4', href: '/best-air-fryer-for-family-of-4', note: 'Big enough for dinner' },
 ];
 
 export const featuredGuide = {
   eyebrow: 'New Guide',
-  title: 'Best Dual Basket Air Fryer 2027',
-  text: '10 models compared — DZ901 vs TwinFry vs DoubleStack, per-basket size and whole-chicken truth.',
-  href: '/best-dual-basket-air-fryer',
+  title: 'Best Glass Air Fryer 2027',
+  text: '10 models compared — true glass vs window traps, PFAS plate truth, cooking times and electricity cost.',
+  href: '/best-glass-air-fryer',
   cta: 'Read the ranking',
 };
 
@@ -68,6 +69,7 @@ export const footerRankings: SiteLink[] = [
   { label: 'Best Ninja Air Fryer', href: '/best-ninja-air-fryer' },
   { label: 'Best Air Fryer for Family of 4', href: '/best-air-fryer-for-family-of-4' },
   { label: 'Best Dual Basket Air Fryer', href: '/best-dual-basket-air-fryer' },
+  { label: 'Best Glass Air Fryer', href: '/best-glass-air-fryer' },
 ];
 
 export const footerGuides: SiteLink[] = [
