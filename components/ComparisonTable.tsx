@@ -29,7 +29,7 @@ export function ComparisonTable({ products, region }: { products: AirFryer[]; re
                 <ProductPhoto product={p} size="thumb" />
               </td>
               <td className="px-4 py-3">
-                <Link href={`/reviews/${p.slug}`} className="font-extrabold hover:text-accent">{p.name}</Link>
+                <Link href={`/reviews/${p.slug}`} title={`Read our full ${p.name} review — score, pros, cons and price`} className="font-extrabold hover:text-accent">{p.name}</Link>
                 <span className="block text-xs text-neutral-500">{p.bestFor}</span>
               </td>
               <td className="px-4 py-3">
@@ -40,7 +40,7 @@ export function ComparisonTable({ products, region }: { products: AirFryer[]; re
               <td className="px-4 py-3">{p.power}</td>
               <td className="px-4 py-3 font-black">{getPrice(p, region)}</td>
               <td className="px-4 py-3">
-                <BuyButton href={getBuyUrl(p, region)} label="Check Price" />
+                <BuyButton href={getBuyUrl(p, region)} label="Check Price" title={`Check the current Amazon price for ${p.name} — opens Amazon in a new tab (affiliate link)`} />
               </td>
             </tr>
           ))}

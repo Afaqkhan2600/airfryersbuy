@@ -20,6 +20,8 @@ export interface SiteLink {
   label: string;
   href: string;
   note?: string;
+  /** Hover tooltip for the link (title attribute). */
+  title?: string;
 }
 
 // Kept for compatibility — flat list of the main pages.
@@ -29,23 +31,23 @@ export const mainNav: SiteLink[] = [
   { label: 'Best EU', href: '/best-air-fryers-eu' },
   { label: 'Best Budget', href: '/best-budget-air-fryer' },
   { label: 'Compare', href: '/compare' },
-  { label: 'Buying Guide', href: '/buying-guide' },
+  { label: 'Buying Guide', href: '/buying-guide', title: 'Air fryer buying guide — size, watts and coating explained' },
   { label: 'How to Use', href: '/how-to-use-an-air-fryer' },
-  { label: 'How We Test', href: '/how-we-test' },
+  { label: 'How We Test', href: '/how-we-test', title: 'How we test and rank air fryers' },
 ];
 
 export const bestByCountry: SiteLink[] = [
-  { label: 'Best Air Fryers USA', href: '/best-air-fryers-usa', note: 'Top picks, US prices in $' },
-  { label: 'Best Air Fryers UK', href: '/best-air-fryers-uk', note: 'Top picks, UK prices in £' },
-  { label: 'Best Air Fryers EU', href: '/best-air-fryers-eu', note: 'EU models, prices in €' },
-  { label: 'Best Budget Air Fryer', href: '/best-budget-air-fryer', note: 'Best value under $100 / £80' },
+  { label: 'Best Air Fryers USA', href: '/best-air-fryers-usa', note: 'Top picks, US prices in $', title: 'Best air fryers USA 2027 — top picks with US prices in dollars' },
+  { label: 'Best Air Fryers UK', href: '/best-air-fryers-uk', note: 'Top picks, UK prices in £', title: 'Best air fryers UK 2027 — top picks with UK prices in pounds' },
+  { label: 'Best Air Fryers EU', href: '/best-air-fryers-eu', note: 'EU models, prices in €', title: 'Best air fryers EU 2027 — EU models, EUR prices, 220–240V' },
+  { label: 'Best Budget Air Fryer', href: '/best-budget-air-fryer', note: 'Best value under $100 / £80', title: 'Best budget air fryer — best value picks under $100 / £80' },
 ];
 
 export const bestByNeed: SiteLink[] = [
-  { label: 'Best Dual Basket', href: '/best-dual-basket-air-fryer', note: 'Two baskets, sync cooking' },
-  { label: 'Best Glass Air Fryer', href: '/best-glass-air-fryer', note: 'Non-toxic, no PFAS coating' },
-  { label: 'Best Ninja Air Fryer', href: '/best-ninja-air-fryer', note: 'Every Ninja ranked' },
-  { label: 'Best for Family of 4', href: '/best-air-fryer-for-family-of-4', note: 'Big enough for dinner' },
+  { label: 'Best Dual Basket', href: '/best-dual-basket-air-fryer', note: 'Two baskets, sync cooking', title: 'Best dual basket air fryer — two baskets with sync cooking' },
+  { label: 'Best Glass Air Fryer', href: '/best-glass-air-fryer', note: 'Non-toxic, no PFAS coating', title: 'Best glass air fryer 2027 — non-toxic picks without PFAS coating' },
+  { label: 'Best Ninja Air Fryer', href: '/best-ninja-air-fryer', note: 'Every Ninja ranked', title: 'Best Ninja air fryer — every Ninja model ranked' },
+  { label: 'Best for Family of 4', href: '/best-air-fryer-for-family-of-4', note: 'Big enough for dinner', title: 'Best air fryer for a family of 4 — big enough for dinner' },
 ];
 
 export const featuredGuide = {
@@ -54,34 +56,35 @@ export const featuredGuide = {
   text: '10 models compared — true glass vs window traps, PFAS plate truth, cooking times and electricity cost.',
   href: '/best-glass-air-fryer',
   cta: 'Read the ranking',
+  linkTitle: 'Best glass air fryer 2027 — non-toxic picks without PFAS coating',
 };
 
 export const guidesNav: SiteLink[] = [
-  { label: 'Buying Guide', href: '/buying-guide', note: 'Size, watts, coating' },
-  { label: 'How to Use an Air Fryer', href: '/how-to-use-an-air-fryer', note: 'Beginner steps' },
+  { label: 'Buying Guide', href: '/buying-guide', note: 'Size, watts, coating', title: 'Air fryer buying guide — size, watts and coating explained' },
+  { label: 'How to Use an Air Fryer', href: '/how-to-use-an-air-fryer', note: 'Beginner steps', title: 'How to use an air fryer — beginner steps, cooking times and temperatures' },
 ];
 
 export const footerRankings: SiteLink[] = [
-  { label: 'Best Air Fryers UK', href: '/best-air-fryers-uk' },
-  { label: 'Best Air Fryers USA', href: '/best-air-fryers-usa' },
-  { label: 'Best Air Fryers EU', href: '/best-air-fryers-eu' },
-  { label: 'Best Budget Air Fryer', href: '/best-budget-air-fryer' },
-  { label: 'Best Ninja Air Fryer', href: '/best-ninja-air-fryer' },
-  { label: 'Best Air Fryer for Family of 4', href: '/best-air-fryer-for-family-of-4' },
-  { label: 'Best Dual Basket Air Fryer', href: '/best-dual-basket-air-fryer' },
-  { label: 'Best Glass Air Fryer', href: '/best-glass-air-fryer' },
+  { label: 'Best Air Fryers UK', href: '/best-air-fryers-uk', title: 'Best air fryers UK 2027 — top picks with UK prices in pounds' },
+  { label: 'Best Air Fryers USA', href: '/best-air-fryers-usa', title: 'Best air fryers USA 2027 — top picks with US prices in dollars' },
+  { label: 'Best Air Fryers EU', href: '/best-air-fryers-eu', title: 'Best air fryers EU 2027 — EU models, EUR prices, 220–240V' },
+  { label: 'Best Budget Air Fryer', href: '/best-budget-air-fryer', title: 'Best budget air fryer — best value picks under $100 / £80' },
+  { label: 'Best Ninja Air Fryer', href: '/best-ninja-air-fryer', title: 'Best Ninja air fryer — every Ninja model ranked' },
+  { label: 'Best Air Fryer for Family of 4', href: '/best-air-fryer-for-family-of-4', title: 'Best air fryer for a family of 4 — big enough for dinner' },
+  { label: 'Best Dual Basket Air Fryer', href: '/best-dual-basket-air-fryer', title: 'Best dual basket air fryer — two baskets with sync cooking' },
+  { label: 'Best Glass Air Fryer', href: '/best-glass-air-fryer', title: 'Best glass air fryer 2027 — non-toxic picks without PFAS coating' },
 ];
 
 export const footerGuides: SiteLink[] = [
-  { label: 'Compare All', href: '/compare' },
-  { label: 'Buying Guide', href: '/buying-guide' },
-  { label: 'How to Use an Air Fryer', href: '/how-to-use-an-air-fryer' },
+  { label: 'Compare All', href: '/compare', title: 'Compare all air fryers side by side — scores, size and price' },
+  { label: 'Buying Guide', href: '/buying-guide', title: 'Air fryer buying guide — size, watts and coating explained' },
+  { label: 'How to Use an Air Fryer', href: '/how-to-use-an-air-fryer', title: 'How to use an air fryer — beginner steps, cooking times and temperatures' },
 ];
 
 export const footerAbout: SiteLink[] = [
-  { label: 'How We Test', href: '/how-we-test' },
-  { label: 'About Us', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'Affiliate Disclosure', href: '/affiliate-disclosure' },
-  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'How We Test', href: '/how-we-test', title: 'How we test and rank air fryers' },
+  { label: 'About Us', href: '/about', title: 'About AirFryersBuy — who we are and how we rank' },
+  { label: 'Contact', href: '/contact', title: 'Contact AirFryersBuy' },
+  { label: 'Affiliate Disclosure', href: '/affiliate-disclosure', title: 'Affiliate disclosure — how we earn from Amazon links' },
+  { label: 'Privacy Policy', href: '/privacy-policy', title: 'AirFryersBuy privacy policy' },
 ];

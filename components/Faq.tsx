@@ -25,6 +25,7 @@ export function Faq({ items, withJsonLd = false }: { items: FaqItem[]; withJsonL
               type="button"
               onClick={() => setOpen(open === i ? null : i)}
               aria-expanded={open === i}
+              title={open === i ? 'Hide this answer' : 'Show the answer'}
               className="flex w-full items-center justify-between gap-4 py-4 text-left"
             >
               <span className="text-base font-extrabold sm:text-lg">{item.q}</span>

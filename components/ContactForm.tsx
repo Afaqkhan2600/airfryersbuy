@@ -85,6 +85,7 @@ export function ContactForm() {
       </label>
       <button
         type="submit"
+        title="Open your email app to send this message to AirFryersBuy"
         className="mt-6 bg-accent px-8 py-4 font-extrabold uppercase tracking-wide text-white hover:bg-ink"
       >
         Open my email to send →

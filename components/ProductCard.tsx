@@ -22,9 +22,9 @@ export function ProductPhoto({ product, size }: { product: AirFryer; size: 'card
     );
   }
   return (
-    <Link href={`/reviews/${product.slug}`} aria-label={`${product.name} — read the full review`}>
+    <Link href={`/reviews/${product.slug}`} title={`Read our full ${product.name} review — score, pros, cons and price`} aria-label={`${product.name} — read the full review`}>
       {/* Plain <img> (not next/image): local files, no optimiser config needed, works offline */}
-      <img src={product.image} alt={product.name} title={product.name} loading="lazy" className={cls} />
+      <img src={product.image} alt={`${product.name} air fryer`} title={`${product.name} air fryer`} loading="lazy" className={cls} />
     </Link>
   );
 }
@@ -58,7 +58,7 @@ export function ProductCard({
 
       <div className="min-w-0">
         <h3 className="display text-xl leading-tight sm:text-2xl">
-          <Link href={`/reviews/${product.slug}`} className="hover:text-accent">
+          <Link href={`/reviews/${product.slug}`} title={`Read our full ${product.name} review — score, pros, cons and price`} className="hover:text-accent">
             {product.name}
           </Link>
         </h3>
@@ -81,8 +81,8 @@ export function ProductCard({
       <div className="flex min-w-0 flex-col items-start gap-2 border-t-2 border-ink pt-4 md:w-56 md:border-l-2 md:border-t-0 md:pl-6 md:pt-0">
         <span className="eyebrow text-neutral-500">Price · {region === 'uk' ? 'UK' : 'USA'}</span>
         <span className="display text-3xl">{getPrice(product, region)}</span>
-        <BuyButton href={getBuyUrl(product, region)} />
-        <Link href={`/reviews/${product.slug}`} className="text-sm font-extrabold uppercase tracking-wide underline underline-offset-4 hover:text-accent">
+        <BuyButton href={getBuyUrl(product, region)} title={`Check the current Amazon price for ${product.name} — opens Amazon in a new tab (affiliate link)`} />
+        <Link href={`/reviews/${product.slug}`} title={`Read our full ${product.name} review — score, pros, cons and price`} className="text-sm font-extrabold uppercase tracking-wide underline underline-offset-4 hover:text-accent">
           Read full review →
         </Link>
         <AffiliateNote compact />

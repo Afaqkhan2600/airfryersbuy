@@ -70,13 +70,13 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
     <nav aria-label="Breadcrumb" className="eyebrow text-neutral-500">
       <ol className="flex flex-wrap items-center gap-2">
         <li>
-          <Link href="/" className="hover:text-ink">Home</Link>
+          <Link href="/" title="AirFryersBuy homepage — best air fryers ranked for the UK, USA and EU" className="hover:text-ink">Home</Link>
         </li>
         {items.map((item, i) => (
           <li key={i} className="flex items-center gap-2">
             <span aria-hidden>/</span>
             {item.href ? (
-              <Link href={item.href} className="hover:text-ink">{item.label}</Link>
+              <Link href={item.href} title={item.label} className="hover:text-ink">{item.label}</Link>
             ) : (
               <span className="text-ink">{item.label}</span>
             )}
@@ -97,6 +97,7 @@ export function RegionToggle() {
           type="button"
           onClick={() => setRegion(r)}
           aria-pressed={region === r}
+          title={r === 'eu' ? 'EU prices in euros' : r === 'uk' ? 'UK prices in pounds' : 'USA prices in dollars'}
           className={`px-2 py-1.5 text-[11px] font-extrabold uppercase tracking-widest transition sm:px-3 sm:text-xs ${
             region === r ? 'bg-ink text-white' : 'bg-white text-ink hover:bg-smoke'
           }`}

@@ -72,6 +72,7 @@ function MegaLink({ link, onNavigate }: { link: SiteLink; onNavigate: () => void
   return (
     <Link
       href={link.href}
+      title={link.title ?? link.label}
       onClick={onNavigate}
       className="block rounded-lg px-2.5 py-2 text-[15px] font-bold leading-snug text-white transition hover:bg-[#2A241E] hover:text-[#FDBA74] focus-visible:bg-[#2A241E] focus-visible:text-[#FDBA74] focus-visible:outline-none"
     >
@@ -178,7 +179,7 @@ export function Header() {
   return (
     <header ref={headerRef} className="relative z-50 border-b-[3px] border-accent bg-ink text-white">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:gap-4">
-        <Link href={region === 'eu' ? '/eu' : '/' } onClick={closeAll} className="display min-w-0 shrink-0 text-sm text-white sm:text-xl">
+        <Link href={region === 'eu' ? '/eu' : '/' } title={region === 'eu' ? 'AirFryersBuy EU homepage — EUR prices and EU models' : 'AirFryersBuy homepage — best air fryers ranked for the UK, USA and EU'} onClick={closeAll} className="display min-w-0 shrink-0 text-sm text-white sm:text-xl">
           AirFryers<span className="text-accent">Buy</span>
           <span className="ml-1 hidden text-[10px] font-bold tracking-[0.25em] text-neutral-400 sm:inline">.COM</span>
         </Link>
@@ -197,6 +198,7 @@ export function Header() {
               ref={bestButtonRef}
               type="button"
               className={navButtonClass}
+              title="Best air fryers by country and by need"
               aria-expanded={openMenu === 'best'}
               aria-haspopup="true"
               aria-controls="mega-best"
@@ -234,6 +236,7 @@ export function Header() {
                   <p className="mt-2 text-sm leading-relaxed text-[#FFF3E8]">{featuredGuide.text}</p>
                   <Link
                     href={featuredGuide.href}
+                    title={featuredGuide.linkTitle}
                     onClick={closeAll}
                     className="mt-4 inline-block rounded-lg bg-white px-4 py-2.5 text-sm font-extrabold text-accent transition hover:bg-[#FFF3E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
@@ -259,6 +262,7 @@ export function Header() {
               ref={guidesButtonRef}
               type="button"
               className={navButtonClass}
+              title="Air fryer guides — buying guide and how to use"
               aria-expanded={openMenu === 'guides'}
               aria-haspopup="true"
               aria-controls="menu-guides"
@@ -283,10 +287,10 @@ export function Header() {
             )}
           </div>
 
-          <Link href="/compare" onClick={closeAll} className="py-2 uppercase tracking-wide transition hover:text-[#FDBA74]">
+          <Link href="/compare" title="Compare all air fryers side by side — scores, size and price" onClick={closeAll} className="py-2 uppercase tracking-wide transition hover:text-[#FDBA74]">
             Compare
           </Link>
-          <Link href="/how-we-test" onClick={closeAll} className="py-2 uppercase tracking-wide transition hover:text-[#FDBA74]">
+          <Link href="/how-we-test" title="How we test and rank air fryers" onClick={closeAll} className="py-2 uppercase tracking-wide transition hover:text-[#FDBA74]">
             How We Test
           </Link>
         </nav>
@@ -300,6 +304,7 @@ export function Header() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label="Toggle menu"
+            title="Open or close the menu"
           >
             Menu
           </button>
@@ -326,13 +331,13 @@ export function Header() {
           </ul>
           <ul className="mt-4 space-y-1 border-t border-[#3A332B] pt-3 text-sm font-extrabold uppercase tracking-wide">
             <li>
-              <Link href="/compare" onClick={closeAll} className="block py-1.5 hover:text-[#FDBA74]">Compare</Link>
+              <Link href="/compare" title="Compare all air fryers side by side — scores, size and price" onClick={closeAll} className="block py-1.5 hover:text-[#FDBA74]">Compare</Link>
             </li>
             <li>
-              <Link href="/how-we-test" onClick={closeAll} className="block py-1.5 hover:text-[#FDBA74]">How We Test</Link>
+              <Link href="/how-we-test" title="How we test and rank air fryers" onClick={closeAll} className="block py-1.5 hover:text-[#FDBA74]">How We Test</Link>
             </li>
             <li>
-              <Link href="/about" onClick={closeAll} className="block py-1.5 hover:text-[#FDBA74]">About</Link>
+              <Link href="/about" title="About AirFryersBuy — who we are and how we rank" onClick={closeAll} className="block py-1.5 hover:text-[#FDBA74]">About</Link>
             </li>
           </ul>
         </nav>
@@ -362,7 +367,7 @@ export function Footer() {
           <p className="eyebrow text-neutral-400">Rankings</p>
           <ul className="mt-3 space-y-2 text-sm font-bold">
             {footerRankings.map((n) => (
-              <li key={n.href}><Link href={n.href} className="hover:text-accent">{n.label}</Link></li>
+              <li key={n.href}><Link href={n.href} title={n.title ?? n.label} className="hover:text-accent">{n.label}</Link></li>
             ))}
           </ul>
         </div>
@@ -370,7 +375,7 @@ export function Footer() {
           <p className="eyebrow text-neutral-400">Guides</p>
           <ul className="mt-3 space-y-2 text-sm font-bold">
             {footerGuides.map((n) => (
-              <li key={n.href}><Link href={n.href} className="hover:text-accent">{n.label}</Link></li>
+              <li key={n.href}><Link href={n.href} title={n.title ?? n.label} className="hover:text-accent">{n.label}</Link></li>
             ))}
           </ul>
         </div>
@@ -378,7 +383,7 @@ export function Footer() {
           <p className="eyebrow text-neutral-400">About</p>
           <ul className="mt-3 space-y-2 text-sm font-bold">
             {footerAbout.map((n) => (
-              <li key={n.href}><Link href={n.href} className="hover:text-accent">{n.label}</Link></li>
+              <li key={n.href}><Link href={n.href} title={n.title ?? n.label} className="hover:text-accent">{n.label}</Link></li>
             ))}
           </ul>
         </div>
