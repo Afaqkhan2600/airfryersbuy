@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProduct, getBuyUrl, getPrice, PRICE_NOTE, type AirFryer } from '@/data/airfryers';
 import { siteMetadata, faqJsonLd } from '@/lib/seo';
-import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton } from '@/components/ui';
+import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton, AwardBuyBox } from '@/components/ui';
 import './article.css';
 
 export const metadata: Metadata = siteMetadata({
@@ -105,30 +105,24 @@ function ArticleImage({ alt, title, src, priority }: { alt: string; title: strin
 
 function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
   return (
-    <div className="pros-cons" aria-label="Pros and cons">
-      <div className="pros-box">
-        <h4>Pros</h4>
-        <ul>
-          {pros.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="cons-box">
-        <h4>Cons</h4>
-        <ul>
-          {cons.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      </div>
+    <div className="pros-cons pc-d3" aria-label="Pros and cons" title="Pros and cons" style={{ display: 'grid', gap: '1.125rem', alignItems: 'start' }}>
+      <section className="pros-box pc-d3-box" title="Pros — the good stuff" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✓</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#15803d', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Pros</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The good stuff</p></div><span title={`${pros.length} ${pros.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#16a34a', border: '1.5px solid #16a34a', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{pros.length} {pros.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#16a34a', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{pros.map((p) => <li key={p} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span style={{ minWidth: 0 }}>{p}</span></li>)}</ul>
+      </section>
+      <section className="cons-box pc-d3-box" title="Cons — the trade-offs" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✕</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#b91c1c', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Cons</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The trade-offs</p></div><span title={`${cons.length} ${cons.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#dc2626', border: '1.5px solid #dc2626', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{cons.length} {cons.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#dc2626', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{cons.map((c) => <li key={c} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span style={{ minWidth: 0 }}>{c}</span></li>)}</ul>
+      </section>
     </div>
   );
 }
 
 function SpecTable({ specs }: { specs: { label: string; value: string }[] }) {
   return (
-    <table className="article-table" aria-label="Specifications">
+    <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Specifications">
       <tbody>
         {specs.map((s) => (
           <tr key={s.label}>
@@ -145,17 +139,18 @@ function BuyBox({ slug, price }: { slug: string; price: string }) {
   const p = getProduct(slug);
   if (!p) return null;
   return (
-    <>
-    <div className="buy-box" aria-label={`Buy ${p.name}`}>
-      <span className="buy-price" aria-label={`Price ${price}`}>
-        {price}
-      </span>
-      <BuyButton href={getBuyUrl(p, 'uk')} big label="Check Price on Amazon" />
-    </div>
-    <p className="buy-note">
-      As an Amazon Associate, we earn from qualifying purchases. Checked Dec 2026 — check current price on Amazon.
-    </p>
-  </>
+    <AwardBuyBox
+      name={p.name}
+      badge={p.badge ?? p.bestFor}
+      score={p.rating}
+      summary={p.summary}
+      price={price}
+      priceLabel={`Price · ${'UK'} · checked Dec 2026`}
+      href={getBuyUrl(p, 'uk')}
+      note="As an Amazon Associate, we earn from qualifying purchases. Checked Dec 2026 — check current price on Amazon. Prices are Dec 2026 snapshots, not live checkout prices."
+      reviewHref={`/reviews/${p.slug}`}
+      reviewLabel={`Read the full ${p.name} review`}
+    />
   );
 }
 
@@ -181,25 +176,27 @@ function TopPickCard({
   winner?: boolean;
 }) {
   return (
-    <div className={`top3-card${winner ? ' winner' : ''}`} aria-label={`${rank} ${product.name}`}>
-      {winner && <span className="top3-ribbon">Best Overall — No. 1 Pick</span>}
-      <span className="top3-rank" aria-label={`Rank ${rank}`}>
-        {rank}
-      </span>
+    <div className={`top3-card${winner ? ' winner' : ''}`} aria-label={`${rank} ${product.name}`} title="Top 3 pick — hover the photo, score and price for details">
+      <div className="top3-head">
+        <span className="top3-rank" title={`Ranked #${rank} in this guide — our score is on the right`} aria-label={`Ranked #${rank}`}>Ranked #{rank}</span>
+        <span className="top3-head-score" aria-label={`Our score ${product.rating.toFixed(1)} out of 10`}>{product.rating.toFixed(1)}/10</span>
+      </div>
       <img className="top3-image" src={image} alt={alt} title={title} width={1200} height={800} loading="lazy" />
       <p className="top3-badge">{badge}</p>
       <h3 className="top3-title">{product.name}</h3>
-      <div className="top3-score">
-        <ScoreBar score={product.rating} label="Our score" />
+      <div className="top3-chips">
+        <span>{product.capacity}</span>
+        <span>{product.power}</span>
+        <span>Checked Dec 2026</span>
       </div>
-      <p className="top3-price" aria-label={`Price ${product.priceLabel}`}>
-        {product.priceLabel}
-      </p>
       <p className="top3-why">{why}</p>
-      <div className="top3-buy">
-        <BuyButton href={getBuyUrl(product, 'uk')} big label="Check Price on Amazon" />
+      <div className="top3-foot">
+        <p className="top3-price" aria-label={`Price ${product.priceLabel}`}>{product.priceLabel}</p>
+        <div className="top3-buy">
+          <BuyButton href={getBuyUrl(product, 'uk')} label="Check Price on Amazon" title={`Check the current Amazon price for ${product.name} — opens Amazon in a new tab (affiliate link)`} />
+        </div>
       </div>
-      <Link className="top3-review-link" href={anchor}>
+      <Link className="top3-review-link" href={anchor} title="Read the full detailed review of this air fryer below">
         Read the full review →
       </Link>
     </div>
@@ -333,7 +330,7 @@ export default function BestUkArticlePage() {
       />
 
       <div className="verdict-box" aria-label="Verdict">
-        <h2 className="article-h3" style={{ marginTop: 0 }}>
+        <h2 className="article-h3" style={{ marginTop: 0 }} title="The verdict — in 100 words">
           The verdict — in 100 words
         </h2>
         <p>
@@ -349,7 +346,7 @@ export default function BestUkArticlePage() {
       </div>
 
       <nav className="toc" aria-label="In this article">
-        <h2 className="article-h4" style={{ marginTop: 0 }}>
+        <h2 className="article-h4" style={{ marginTop: 0 }} title="In this article">
           In this article
         </h2>
         <ol>
@@ -399,7 +396,7 @@ export default function BestUkArticlePage() {
         </ol>
       </nav>
 
-      <h2 className="article-h2" id="how-we-ranked">
+      <h2 className="article-h2" id="how-we-ranked" title="How we ranked them — and what we did not test">
         How we ranked them — and what we did not test
       </h2>
       <p>
@@ -429,7 +426,7 @@ export default function BestUkArticlePage() {
       </p>
 
       <div className="honesty-box" aria-label="What we did not test">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="What we did not test — and what we could not verify">
           What we did not test — and what we could not verify
         </h3>
         <p>
@@ -444,7 +441,7 @@ export default function BestUkArticlePage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="split-winners">
+      <h2 className="article-h2" id="split-winners" title="The split: who actually won in 2026">
         The split: who actually won in 2026
       </h2>
       <p>
@@ -454,7 +451,7 @@ export default function BestUkArticlePage() {
         values family cooking. Expert Reviews values steam and dual baskets.
       </p>
       <div className="split-box">
-        <table className="article-table" aria-label="Which expert named which air fryer best overall in 2026">
+        <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Which expert named which air fryer best overall in 2026">
           <thead>
             <tr>
               <th>Expert</th>
@@ -498,14 +495,14 @@ export default function BestUkArticlePage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="quick-picks">
+      <h2 className="article-h2" id="quick-picks" title="Quick picks — the top 7 at a glance">
         Quick picks — the top 7 at a glance
       </h2>
       <p>
         If you are in a hurry, this table is enough. Pick the row that matches your household, check
         the price, and buy it. If you want to be sure, read the review for your top two below.
       </p>
-      <table className="article-table" aria-label="Top 7 best air fryers UK 2027 at a glance">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Top 7 best air fryers UK 2027 at a glance">
         <thead>
           <tr>
             <th>Rank</th>
@@ -592,14 +589,14 @@ export default function BestUkArticlePage() {
       <p className="text-sm text-neutral-500">{PRICE_NOTE}</p>
 
       {/* ── Top 3 Picks ── */}
-      <h2 className="article-h2" id="top-3-picks">
+      <h2 className="article-h2" id="top-3-picks" title="Top 3 Picks From This Article">
         Top 3 Picks From This Article
       </h2>
       <p className="top3-sub">Our three favourites — if you only read one section, read this one.</p>
       <div className="top3-grid" aria-label="Top 3 air fryer picks">
         <TopPickCard
           product={af400}
-          rank="01"
+          rank="1"
           badge="Best Overall"
           why="Best for most families — two drawers, Sync cooking, crispiest chips"
           image="/images/best-air-fryers-uk/ninja-af400uk.webp"
@@ -610,7 +607,7 @@ export default function BestUkArticlePage() {
         />
         <TopPickCard
           product={sl400}
-          rank="02"
+          rank="2"
           badge="Best for Narrow Kitchens"
           why="Same 9.5L in 28cm wide — best if worktop width is tight"
           image="/images/best-air-fryers-uk/ninja-sl400uk.webp"
@@ -620,7 +617,7 @@ export default function BestUkArticlePage() {
         />
         <TopPickCard
           product={cosori6}
-          rank="03"
+          rank="3"
           badge="Best Single Drawer"
           why="Best single drawer under £100 — quiet, fast, even"
           image="/images/best-air-fryers-uk/cosori-turboblaze-6l.webp"
@@ -637,7 +634,7 @@ export default function BestUkArticlePage() {
             <span className="rank-big" aria-label="Rank 01">01</span>
             <div>
               <p className="eyebrow text-accent">Best Overall — UK · For most families</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Foodi Max Dual Zone AF400UK">
                 Ninja Foodi Max Dual Zone AF400UK
               </h2>
               <p className="text-neutral-600">
@@ -707,9 +704,6 @@ export default function BestUkArticlePage() {
             AF400UK stock or price looks odd.
           </p>
           <BuyBox slug="ninja-foodi-max-dual-af400uk" price="£156.79 – £159.99" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-foodi-max-dual-af400uk">Read the full Ninja AF400UK review →</Link>
-          </p>
         </div>
       </section>
 
@@ -720,7 +714,7 @@ export default function BestUkArticlePage() {
             <span className="rank-big" aria-label="Rank 02">02</span>
             <div>
               <p className="eyebrow text-accent">Best Overall — BBC Good Food · Best if worktop width is tight</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Double Stack XL SL400UK">
                 Ninja Double Stack XL SL400UK
               </h2>
               <p className="text-neutral-600">
@@ -790,9 +784,6 @@ export default function BestUkArticlePage() {
             dislikes shaking food and fiddly racks.
           </p>
           <BuyBox slug="ninja-double-stack-xl-sl400uk" price="£179 – £179.99" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-double-stack-xl-sl400uk">Read the full Ninja SL400UK review →</Link>
-          </p>
         </div>
       </section>
 
@@ -803,7 +794,7 @@ export default function BestUkArticlePage() {
             <span className="rank-big" aria-label="Rank 03">03</span>
             <div>
               <p className="eyebrow text-accent">Best Single-Drawer — UK · Best value single drawer</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Cosori TurboBlaze 6L">
                 Cosori TurboBlaze 6L
               </h2>
               <p className="text-neutral-600">
@@ -854,7 +845,7 @@ export default function BestUkArticlePage() {
             as settled.
           </p>
           <div className="callout" aria-label="Cosori model warning">
-            <h3 className="article-h4" style={{ marginTop: 0 }}>
+            <h3 className="article-h4" style={{ marginTop: 0 }} title="Warning: the TurboBlaze 6L and the Cosori 5.5L are different fryers">
               Warning: the TurboBlaze 6L and the Cosori 5.5L are different fryers
             </h3>
             <h4 className="article-h4">Specs — 6L vs 5.5L</h4>
@@ -882,9 +873,6 @@ export default function BestUkArticlePage() {
             buyers who want a window or a shake reminder, or anyone who wants zero learning curve.
           </p>
           <BuyBox slug="cosori-turboblaze-6l" price="£94.98" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/cosori-turboblaze-6l">Read the full Cosori TurboBlaze 6L review →</Link>
-          </p>
         </div>
       </section>
 
@@ -895,7 +883,7 @@ export default function BestUkArticlePage() {
             <span className="rank-big" aria-label="Rank 04">04</span>
             <div>
               <p className="eyebrow text-accent">Best Even Browning — UK · Most polished single drawer</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Philips 5000 Series HD9280">
                 Philips 5000 Series HD9280
               </h2>
               <p className="text-neutral-600">
@@ -955,9 +943,6 @@ export default function BestUkArticlePage() {
             from the rear.
           </p>
           <BuyBox slug="philips-5000-series-hd9280" price="£130 – £150 typical" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/philips-5000-series-hd9280">Read the full Philips HD9280 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -968,7 +953,7 @@ export default function BestUkArticlePage() {
             <span className="rank-big" aria-label="Rank 05">05</span>
             <div>
               <p className="eyebrow text-accent">Best for Chips — UK · Mumsnet Best for Chips</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Instant Vortex Plus Dual 7.6L">
                 Instant Vortex Plus Dual 7.6L
               </h2>
               <p className="text-neutral-600">
@@ -1025,9 +1010,6 @@ export default function BestUkArticlePage() {
             budget pick.
           </p>
           <BuyBox slug="instant-vortex-plus-dual-7-6l" price="£93 – £150" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/instant-vortex-plus-dual-7-6l">Read the full Instant Vortex Plus Dual review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1038,7 +1020,7 @@ export default function BestUkArticlePage() {
             <span className="rank-big" aria-label="Rank 06">06</span>
             <div>
               <p className="eyebrow text-accent">Best Budget Ninja — UK · Best small air fryer for baking</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Air Fryer AF160UK">
                 Ninja Air Fryer AF160UK
               </h2>
               <p className="text-neutral-600">
@@ -1094,9 +1076,6 @@ export default function BestUkArticlePage() {
             this fryer has none of those.
           </p>
           <BuyBox slug="ninja-af160uk" price="~£99" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-af160uk">Read the full Ninja AF160UK review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1107,7 +1086,7 @@ export default function BestUkArticlePage() {
             <span className="rank-big" aria-label="Rank 07">07</span>
             <div>
               <p className="eyebrow text-accent">Best Large Capacity — UK · Cheapest 11L, with real trade-offs</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Tower T17102 Vortx Vizion 11L">
                 Tower T17102 Vortx Vizion 11L
               </h2>
               <p className="text-neutral-600">
@@ -1177,13 +1156,10 @@ export default function BestUkArticlePage() {
             who hates scrubbing mesh baskets.
           </p>
           <BuyBox slug="tower-t17102-vortex-11l" price="£79 – £90" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/tower-t17102-vortex-11l">Read the full Tower T17102 review →</Link>
-          </p>
         </div>
       </section>
 
-      <h2 className="article-h2" id="size-guide">
+      <h2 className="article-h2" id="size-guide" title="What size air fryer do I need?">
         What size air fryer do I need?
       </h2>
       <p>
@@ -1192,7 +1168,7 @@ export default function BestUkArticlePage() {
         starting point, buy for the meal you cook most often, in a single layer. A bigger drawer
         means fewer batches, and batches are where air fryers lose to ovens.
       </p>
-      <table className="article-table" aria-label="What size air fryer do I need by household size">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="What size air fryer do I need by household size">
         <thead>
           <tr>
             <th>Household</th>
@@ -1234,7 +1210,7 @@ export default function BestUkArticlePage() {
         escape. Check width, depth and height, and remember the cupboards above.
       </p>
 
-      <h2 className="article-h2" id="single-vs-dual">
+      <h2 className="article-h2" id="single-vs-dual" title="Single vs dual drawer — which is better?">
         Single vs dual drawer — which is better?
       </h2>
       <p>
@@ -1243,7 +1219,7 @@ export default function BestUkArticlePage() {
         main and a side together most nights, feed 3 or more, or want two temperatures and times
         finishing together with Sync.
       </p>
-      <table className="article-table" aria-label="Single drawer versus dual drawer air fryer">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Single drawer versus dual drawer air fryer">
         <thead>
           <tr>
             <th></th>
@@ -1280,7 +1256,7 @@ export default function BestUkArticlePage() {
         a 5 to 7 litre single wins.
       </p>
 
-      <h2 className="article-h2" id="running-cost">
+      <h2 className="article-h2" id="running-cost" title="How much does an air fryer cost to run in the UK?">
         How much does an air fryer cost to run in the UK?
       </h2>
       <p>
@@ -1291,7 +1267,7 @@ export default function BestUkArticlePage() {
         meal costs less. Note that Which? uses 32.69p per kWh from 1 January 2027, so costs rise
         about 24% after that date.
       </p>
-      <table className="article-table" aria-label="Air fryer running cost at 26.32p per kWh">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Air fryer running cost at 26.32p per kWh">
         <thead>
           <tr>
             <th>Model (wattage)</th>
@@ -1342,7 +1318,7 @@ export default function BestUkArticlePage() {
         with both drawers at 200°C and 0.55kWh with a single drawer.
       </p>
 
-      <h2 className="article-h2" id="worth-it">
+      <h2 className="article-h2" id="worth-it" title="Are air fryers worth it?">
         Are air fryers worth it?
       </h2>
       <p>
@@ -1361,7 +1337,7 @@ export default function BestUkArticlePage() {
         such.
       </p>
 
-      <h2 className="article-h2" id="best-chips">
+      <h2 className="article-h2" id="best-chips" title="Best air fryer for chips">
         Best air fryer for chips
       </h2>
       <p>
@@ -1377,7 +1353,7 @@ export default function BestUkArticlePage() {
         number one cause of soggy chips.
       </p>
 
-      <h2 className="article-h2" id="best-budget">
+      <h2 className="article-h2" id="best-budget" title="Best budget air fryer under £100">
         Best budget air fryer under £100
       </h2>
       <p>
@@ -1394,7 +1370,7 @@ export default function BestUkArticlePage() {
         tests.
       </p>
 
-      <h2 className="article-h2" id="how-to-buy">
+      <h2 className="article-h2" id="how-to-buy" title="How to buy — in 4 steps">
         How to buy — in 4 steps
       </h2>
       <ol>
@@ -1423,7 +1399,7 @@ export default function BestUkArticlePage() {
       </ol>
 
       <div className="callout" aria-label="Check the model number before you buy">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="Check the model number — three easy mix-ups">
           Check the model number — three easy mix-ups
         </h3>
         <p>
@@ -1453,7 +1429,7 @@ export default function BestUkArticlePage() {
       </div>
 
       <div className="mistakes-box" aria-label="3 mistakes buyers make">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="3 mistakes buyers make">
           3 mistakes buyers make
         </h3>
         <ol>
@@ -1475,7 +1451,7 @@ export default function BestUkArticlePage() {
         </ol>
       </div>
 
-      <h2 className="article-h2" id="faq">
+      <h2 className="article-h2" id="faq" title="Frequently asked questions">
         Frequently asked questions
       </h2>
       {faqs.map((f) => (
@@ -1485,7 +1461,7 @@ export default function BestUkArticlePage() {
         </div>
       ))}
 
-      <h2 className="article-h2" id="final-verdict">
+      <h2 className="article-h2" id="final-verdict" title="Final verdict">
         Final verdict
       </h2>
       <p>
@@ -1507,7 +1483,7 @@ export default function BestUkArticlePage() {
       </p>
 
       <div className="honesty-box" aria-label="About this review">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="About this review">
           About this review
         </h3>
         <p>
@@ -1522,7 +1498,7 @@ export default function BestUkArticlePage() {
       <AffiliateNote />
       <p className="text-sm text-neutral-500">{PRICE_NOTE}</p>
 
-      <h2 className="article-h2" id="sources">
+      <h2 className="article-h2" id="sources" title="Sources">
         Sources
       </h2>
       <p className="text-sm leading-relaxed text-neutral-600">

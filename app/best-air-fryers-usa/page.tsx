@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProduct, getBuyUrl, PRICE_NOTE, type AirFryer } from '@/data/airfryers';
 import { siteMetadata, faqJsonLd } from '@/lib/seo';
-import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton } from '@/components/ui';
+import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton, AwardBuyBox } from '@/components/ui';
 import './article.css';
 
 export const metadata: Metadata = siteMetadata({
@@ -130,30 +130,24 @@ function ArticleImage({ alt, title, src, priority }: { alt: string; title: strin
 
 function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
   return (
-    <div className="pros-cons" aria-label="Pros and cons">
-      <div className="pros-box">
-        <h4>Pros</h4>
-        <ul>
-          {pros.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="cons-box">
-        <h4>Cons</h4>
-        <ul>
-          {cons.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      </div>
+    <div className="pros-cons pc-d3" aria-label="Pros and cons" title="Pros and cons" style={{ display: 'grid', gap: '1.125rem', alignItems: 'start' }}>
+      <section className="pros-box pc-d3-box" title="Pros — the good stuff" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✓</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#15803d', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Pros</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The good stuff</p></div><span title={`${pros.length} ${pros.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#16a34a', border: '1.5px solid #16a34a', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{pros.length} {pros.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#16a34a', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{pros.map((p) => <li key={p} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span style={{ minWidth: 0 }}>{p}</span></li>)}</ul>
+      </section>
+      <section className="cons-box pc-d3-box" title="Cons — the trade-offs" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✕</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#b91c1c', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Cons</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The trade-offs</p></div><span title={`${cons.length} ${cons.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#dc2626', border: '1.5px solid #dc2626', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{cons.length} {cons.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#dc2626', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{cons.map((c) => <li key={c} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span style={{ minWidth: 0 }}>{c}</span></li>)}</ul>
+      </section>
     </div>
   );
 }
 
 function SpecTable({ specs }: { specs: { label: string; value: string }[] }) {
   return (
-    <table className="article-table" aria-label="Specifications">
+    <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Specifications">
       <tbody>
         {specs.map((s) => (
           <tr key={s.label}>
@@ -170,17 +164,18 @@ function BuyBox({ slug, price }: { slug: string; price: string }) {
   const p = getProduct(slug);
   if (!p) return null;
   return (
-    <>
-    <div className="buy-box" aria-label={`Buy ${p.name}`}>
-      <span className="buy-price" aria-label={`Price ${price}`}>
-        {price}
-      </span>
-      <BuyButton href={getBuyUrl(p, 'us')} big label="Check Price on Amazon" />
-    </div>
-    <p className="buy-note">
-      Checked Dec 2026 — check current price on Amazon. Prices are Dec 2026 snapshots, not live checkout prices.
-    </p>
-    </>
+    <AwardBuyBox
+      name={p.name}
+      badge={p.badge ?? p.bestFor}
+      score={p.rating}
+      summary={p.summary}
+      price={price}
+      priceLabel={`Price · ${'USA'} · checked Dec 2026`}
+      href={getBuyUrl(p, 'us')}
+      note="As an Amazon Associate, we earn from qualifying purchases. Checked Dec 2026 — check current price on Amazon. Prices are Dec 2026 snapshots, not live checkout prices."
+      reviewHref={`/reviews/${p.slug}`}
+      reviewLabel={`Read the full ${p.name} review`}
+    />
   );
 }
 
@@ -206,11 +201,11 @@ function TopPickCard({
   winner?: boolean;
 }) {
   return (
-    <div className={`top3-card${winner ? ' winner' : ''}`} aria-label={`${rank} ${product.name}`}>
-      {winner && <span className="top3-ribbon">Best Overall — No. 1 Pick</span>}
-      <span className="top3-rank" aria-label={`Rank ${rank}`}>
-        {rank}
-      </span>
+    <div className={`top3-card${winner ? ' winner' : ''}`} aria-label={`${rank} ${product.name}`} title="Top 3 pick — hover the photo, score and price for details">
+      <div className="top3-head">
+        <span className="top3-rank" title={`Ranked #${rank} in this guide — our score is on the right`} aria-label={`Ranked #${rank}`}>Ranked #{rank}</span>
+        <span className="top3-head-score" aria-label={`Our score ${product.rating.toFixed(1)} out of 10`}>{product.rating.toFixed(1)}/10</span>
+      </div>
       {image ? (
         <img className="top3-image" src={image} alt={alt} title={title} width={1200} height={800} loading="lazy" />
       ) : (
@@ -220,17 +215,19 @@ function TopPickCard({
       )}
       <p className="top3-badge">{badge}</p>
       <h3 className="top3-title">{product.name}</h3>
-      <div className="top3-score">
-        <ScoreBar score={product.rating} label="Our score" />
+      <div className="top3-chips">
+        <span>{product.capacity}</span>
+        <span>{product.power}</span>
+        <span>Checked Dec 2026</span>
       </div>
-      <p className="top3-price" aria-label={`Price ${product.priceLabel}`}>
-        {product.priceLabel}
-      </p>
       <p className="top3-why">{why}</p>
-      <div className="top3-buy">
-        <BuyButton href={getBuyUrl(product, 'us')} big label="Check Price on Amazon" />
+      <div className="top3-foot">
+        <p className="top3-price" aria-label={`Price ${product.priceLabel}`}>{product.priceLabel}</p>
+        <div className="top3-buy">
+          <BuyButton href={getBuyUrl(product, 'us')} label="Check Price on Amazon" title={`Check the current Amazon price for ${product.name} — opens Amazon in a new tab (affiliate link)`} />
+        </div>
       </div>
-      <Link className="top3-review-link" href={anchor}>
+      <Link className="top3-review-link" href={anchor} title="Read the full detailed review of this air fryer below">
         Read the full review →
       </Link>
     </div>
@@ -378,7 +375,7 @@ export default function BestUsaArticlePage() {
       </p>
 
       <div className="verdict-box" aria-label="Verdict">
-        <h2 className="article-h3" style={{ marginTop: 0 }}>
+        <h2 className="article-h3" style={{ marginTop: 0 }} title="The verdict — in 100 words">
           The verdict — in 100 words
         </h2>
         <p>
@@ -396,7 +393,7 @@ export default function BestUsaArticlePage() {
       </div>
 
       <nav className="toc" aria-label="In this article">
-        <h2 className="article-h4" style={{ marginTop: 0 }}>
+        <h2 className="article-h4" style={{ marginTop: 0 }} title="In this article">
           In this article
         </h2>
         <ol>
@@ -454,7 +451,7 @@ export default function BestUsaArticlePage() {
         </ol>
       </nav>
 
-      <h2 className="article-h2" id="how-we-ranked">
+      <h2 className="article-h2" id="how-we-ranked" title="How we ranked them — and what we did not test">
         How we ranked them — and what we did not test
       </h2>
       <p>
@@ -497,7 +494,7 @@ export default function BestUsaArticlePage() {
       </p>
 
       <div className="honesty-box" aria-label="What we did not test">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="What we did not test — and what we could not verify">
           What we did not test — and what we could not verify
         </h3>
         <p>
@@ -523,7 +520,7 @@ export default function BestUsaArticlePage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="split-winners">
+      <h2 className="article-h2" id="split-winners" title="The split: who actually won in 2026">
         The split: who actually won in 2026
       </h2>
       <p>
@@ -531,7 +528,7 @@ export default function BestUsaArticlePage() {
         testing is unusually clear, and the disagreement is about which strength matters most.
         Here is who won what, so you can buy to the test that matches your kitchen.
       </p>
-      <table className="article-table" aria-label="Who won what in 2026 expert tests">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Who won what in 2026 expert tests">
         <thead>
           <tr>
             <th>Lab / outlet</th>
@@ -591,7 +588,7 @@ export default function BestUsaArticlePage() {
         genuinely close; the labs disagree at the margins, on different test foods.
       </p>
 
-      <h2 className="article-h2" id="quick-picks">
+      <h2 className="article-h2" id="quick-picks" title="Quick picks — the top 10 at a glance">
         Quick picks — the top 10 at a glance
       </h2>
       <p>
@@ -599,7 +596,7 @@ export default function BestUsaArticlePage() {
         check the price, and buy it. If you want to be sure, read the review for your top two
         below.
       </p>
-      <table className="article-table" aria-label="Top 10 best air fryers USA 2027 at a glance">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Top 10 best air fryers USA 2027 at a glance">
         <thead>
           <tr>
             <th>Rank</th>
@@ -716,7 +713,7 @@ export default function BestUsaArticlePage() {
       </table>
       <p className="text-sm text-neutral-500">{PRICE_NOTE}</p>
 
-      <h2 className="article-h2" id="top-3-picks">
+      <h2 className="article-h2" id="top-3-picks" title="Top 3 Picks From This Article">
         Top 3 Picks From This Article
       </h2>
       <p className="top3-sub">Our three favourites — if you only read one section, read this one.</p>
@@ -761,7 +758,7 @@ export default function BestUsaArticlePage() {
             <span className="rank-big" aria-label="Rank 01">01</span>
             <div>
               <p className="eyebrow text-accent">Best Overall — USA · For most homes</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Cosori TurboBlaze 6-Qt CAF-DC601">
                 Cosori TurboBlaze 6-Qt CAF-DC601
               </h2>
               <p className="text-neutral-600">
@@ -839,7 +836,7 @@ export default function BestUsaArticlePage() {
             a new food, and shake the basket even though no shake reminder tells you to.
           </p>
           <div className="callout" aria-label="Cosori model warning">
-            <h3 className="article-h4" style={{ marginTop: 0 }}>
+            <h3 className="article-h4" style={{ marginTop: 0 }} title="Warning: buy the dark-gray model — and know the coating is disputed">
               Warning: buy the dark-gray model — and know the coating is disputed
             </h3>
             <h4 className="article-h4">Which model to buy</h4>
@@ -866,9 +863,6 @@ export default function BestUsaArticlePage() {
             app control or a window, or very large families cooking in one batch.
           </p>
           <BuyBox slug="cosori-turboblaze-6qt-caf-dc601" price="$89.98" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/cosori-turboblaze-6qt-caf-dc601">Read the full Cosori TurboBlaze 6-Qt review →</Link>
-          </p>
         </div>
       </section>
 
@@ -879,7 +873,7 @@ export default function BestUsaArticlePage() {
             <span className="rank-big" aria-label="Rank 02">02</span>
             <div>
               <p className="eyebrow text-accent">Best for Crispness — USA · Wirecutter top pick</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Air Fryer Pro AF141">
                 Ninja Air Fryer Pro AF141
               </h2>
               <p className="text-neutral-600">
@@ -928,7 +922,7 @@ export default function BestUsaArticlePage() {
             listing before you buy.
           </p>
           <div className="callout" aria-label="Ninja Air Fryer Pro model warning">
-            <h3 className="article-h4" style={{ marginTop: 0 }}>
+            <h3 className="article-h4" style={{ marginTop: 0 }} title="Warning: AF140 is the same fryer under an older code">
               Warning: AF140 is the same fryer under an older code
             </h3>
             <h4 className="article-h4">Don’t confuse the models</h4>
@@ -950,9 +944,6 @@ export default function BestUsaArticlePage() {
             need a window or a two-year warranty.
           </p>
           <BuyBox slug="ninja-air-fryer-pro-af141" price="$78.99" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-air-fryer-pro-af141">Read the full Ninja AF141 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -963,7 +954,7 @@ export default function BestUsaArticlePage() {
             <span className="rank-big" aria-label="Rank 03">03</span>
             <div>
               <p className="eyebrow text-accent">Best Value — USA · Best with a window</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Instant Vortex Plus 6-Qt ClearCook">
                 Instant Vortex Plus 6-Qt ClearCook
               </h2>
               <p className="text-neutral-600">
@@ -1046,7 +1037,7 @@ export default function BestUsaArticlePage() {
             year on some units, according to buyer syntheses.
           </p>
           <div className="callout" aria-label="Instant Vortex Plus model warning">
-            <h3 className="article-h4" style={{ marginTop: 0 }}>
+            <h3 className="article-h4" style={{ marginTop: 0 }} title="Warning: the name “Vortex Plus” covers six different fryers">
               Warning: the name “Vortex Plus” covers six different fryers
             </h3>
             <p>
@@ -1070,9 +1061,6 @@ export default function BestUsaArticlePage() {
             kitchens — a 6-qt basket is bulky for one — and cooks who want exact-temperature dials.
           </p>
           <BuyBox slug="instant-vortex-plus-6qt-clearcook" price="$79.99 – $89.99" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/instant-vortex-plus-6qt-clearcook">Read the full Instant Vortex Plus ClearCook review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1083,7 +1071,7 @@ export default function BestUsaArticlePage() {
             <span className="rank-big" aria-label="Rank 04">04</span>
             <div>
               <p className="eyebrow text-accent">Best for Bigger Batches — USA · Good Housekeeping best overall</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Air Fryer Pro XL AF181">
                 Ninja Air Fryer Pro XL AF181
               </h2>
               <p className="text-neutral-600">
@@ -1159,7 +1147,7 @@ export default function BestUsaArticlePage() {
             create areas that are harder to clean.
           </p>
           <div className="callout" aria-label="Ninja Air Fryer Pro model warning">
-            <h3 className="article-h4" style={{ marginTop: 0 }}>
+            <h3 className="article-h4" style={{ marginTop: 0 }} title="Warning: three generations share the name “Ninja Air Fryer Pro”">
               Warning: three generations share the name “Ninja Air Fryer Pro”
             </h3>
             <h4 className="article-h4">Don’t confuse the models</h4>
@@ -1184,9 +1172,6 @@ export default function BestUsaArticlePage() {
             needs shaking and headroom.
           </p>
           <BuyBox slug="ninja-air-fryer-pro-xl-af181" price="$98.99" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-air-fryer-pro-xl-af181">Read the full Ninja AF181 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1197,7 +1182,7 @@ export default function BestUsaArticlePage() {
             <span className="rank-big" aria-label="Rank 05">05</span>
             <div>
               <p className="eyebrow text-accent">Best Dual Basket — USA · For families cooking two foods at once</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja DualZone DZ901">
                 Ninja DualZone DZ901
               </h2>
               <p className="text-neutral-600">
@@ -1249,7 +1234,7 @@ export default function BestUsaArticlePage() {
             19.4 lb — so measure your counter with an inch to spare either way.
           </p>
           <div className="callout" aria-label="DZ901 rating warning">
-            <h3 className="article-h4" style={{ marginTop: 0 }}>
+            <h3 className="article-h4" style={{ marginTop: 0 }} title="Do not be fooled by the star rating you see elsewhere">
               Do not be fooled by the star rating you see elsewhere
             </h3>
             <p>
@@ -1295,9 +1280,6 @@ export default function BestUsaArticlePage() {
             you want a thermometer, look at the DZ550 at $149.99 or the DZ950.
           </p>
           <BuyBox slug="ninja-dualzone-dz901" price="$139.99" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-dualzone-dz901">Read the full Ninja DualZone DZ901 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1308,7 +1290,7 @@ export default function BestUsaArticlePage() {
             <span className="rank-big" aria-label="Rank 06">06</span>
             <div>
               <p className="eyebrow text-accent">Best Glass / PFAS-Free Surface — USA · Best for meal prep and leftovers</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Crispi FN101">
                 Ninja Crispi FN101
               </h2>
               <p className="text-neutral-600">
@@ -1379,7 +1361,7 @@ export default function BestUsaArticlePage() {
             no decibel figure was found.
           </p>
           <div className="callout" aria-label="Ninja Crispi model warning">
-            <h3 className="article-h4" style={{ marginTop: 0 }}>
+            <h3 className="article-h4" style={{ marginTop: 0 }} title="Warning: Serious Eats’ favourite Crispi is not this one">
               Warning: Serious Eats’ favourite Crispi is not this one
             </h3>
             <h4 className="article-h4">Don’t confuse it with the Crispi Pro</h4>
@@ -1406,9 +1388,6 @@ export default function BestUsaArticlePage() {
             glass.
           </p>
           <BuyBox slug="ninja-crispi-fn101" price="$149.95" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-crispi-fn101">Read the full Ninja Crispi FN101 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1419,7 +1398,7 @@ export default function BestUsaArticlePage() {
             <span className="rank-big" aria-label="Rank 07">07</span>
             <div>
               <p className="eyebrow text-accent">Best Premium — USA · Biggest single-layer batches</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Typhur Dome 2">
                 Typhur Dome 2
               </h2>
               <p className="text-neutral-600">
@@ -1468,9 +1447,6 @@ export default function BestUsaArticlePage() {
             direct product link before they buy.
           </p>
           <BuyBox slug="typhur-dome-2" price="$386" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/typhur-dome-2">Read the full Typhur Dome 2 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1481,7 +1457,7 @@ export default function BestUsaArticlePage() {
             <span className="rank-big" aria-label="Rank 08">08</span>
             <div>
               <p className="eyebrow text-accent">Best Oven Replacement — USA · Not a basket fryer</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Breville Smart Oven Air Fryer Pro BOV900">
                 Breville Smart Oven Air Fryer Pro BOV900
               </h2>
               <p className="text-neutral-600">
@@ -1563,9 +1539,6 @@ export default function BestUsaArticlePage() {
             and an app.
           </p>
           <BuyBox slug="breville-smart-oven-air-fryer-pro" price="$399.95" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/breville-smart-oven-air-fryer-pro">Read the full Breville Smart Oven Air Fryer Pro review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1576,7 +1549,7 @@ export default function BestUsaArticlePage() {
             <span className="rank-big" aria-label="Rank 09">09</span>
             <div>
               <p className="eyebrow text-accent">Best Glass, Family Size — USA · Serious Eats’ Crispi favourite</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Crispi Pro AS101">
                 Ninja Crispi Pro AS101
               </h2>
               <p className="text-neutral-600">
@@ -1627,9 +1600,6 @@ export default function BestUsaArticlePage() {
             glass and tracking many parts.
           </p>
           <BuyBox slug="ninja-crispi-pro-as101" price="$249.90" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-crispi-pro-as101">Read the full Ninja Crispi Pro AS101 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1640,7 +1610,7 @@ export default function BestUsaArticlePage() {
             <span className="rank-big" aria-label="Rank 10">10</span>
             <div>
               <p className="eyebrow text-accent">Best Budget / Best Small — USA · Under $60</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Gourmia GAF486 &amp; Dash Tasti-Crisp DCAF260">
                 Gourmia GAF486 &amp; Dash Tasti-Crisp DCAF260
               </h2>
               <p className="text-neutral-600">
@@ -1711,7 +1681,7 @@ export default function BestUsaArticlePage() {
         </div>
       </section>
 
-      <h2 className="article-h2" id="size-guide">
+      <h2 className="article-h2" id="size-guide" title="What size air fryer do I need?">
         What size air fryer do I need?
       </h2>
       <p>
@@ -1726,7 +1696,7 @@ export default function BestUsaArticlePage() {
         most often, in a single layer — about 2 qt per person, but usable quarts, not claimed
         ones. A bigger basket means fewer batches, and batches are where air fryers lose to ovens.
       </p>
-      <table className="article-table" aria-label="What size air fryer do I need by household size">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="What size air fryer do I need by household size">
         <thead>
           <tr>
             <th>Household</th>
@@ -1770,7 +1740,7 @@ export default function BestUsaArticlePage() {
         cabinets, and the DZ901 needs about 17 inches of depth plus rear vent room.
       </p>
 
-      <h2 className="article-h2" id="single-vs-dual">
+      <h2 className="article-h2" id="single-vs-dual" title="Single vs dual basket — which is better?">
         Single vs dual basket — which is better?
       </h2>
       <p>
@@ -1779,7 +1749,7 @@ export default function BestUsaArticlePage() {
         cook a main and a side together most nights, feed 3 or more, or want two temperatures and
         times finishing together with Smart Finish.
       </p>
-      <table className="article-table" aria-label="Single basket versus dual basket air fryer">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Single basket versus dual basket air fryer">
         <thead>
           <tr>
             <th></th>
@@ -1823,7 +1793,7 @@ export default function BestUsaArticlePage() {
         If the second drawer would sit empty most nights, it is an expensive empty space.
       </p>
 
-      <h2 className="article-h2" id="basket-vs-oven">
+      <h2 className="article-h2" id="basket-vs-oven" title="Basket vs oven-style — which is better?">
         Basket vs oven-style — which is better?
       </h2>
       <p>
@@ -1831,7 +1801,7 @@ export default function BestUsaArticlePage() {
         Breville BOV900, is a countertop oven with an air-fry setting. They are different
         appliances that happen to share a name, and the right one depends on what you cook.
       </p>
-      <table className="article-table" aria-label="Basket air fryer versus oven-style air fryer">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Basket air fryer versus oven-style air fryer">
         <thead>
           <tr>
             <th></th>
@@ -1886,7 +1856,7 @@ export default function BestUsaArticlePage() {
         layer, with the speed of a basket and some of the capacity of an oven.
       </p>
 
-      <h2 className="article-h2" id="running-cost">
+      <h2 className="article-h2" id="running-cost" title="How much does an air fryer cost to run in the US?">
         How much does an air fryer cost to run in the US?
       </h2>
       <p>
@@ -1897,7 +1867,7 @@ export default function BestUsaArticlePage() {
         year</strong> at 20 minutes a day. At 75% duty the same cook is about 7 cents. The
         figures below are at 60% duty, the realistic case.
       </p>
-      <table className="article-table" aria-label="Air fryer running cost at 18.16 cents per kWh">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Air fryer running cost at 18.16 cents per kWh">
         <thead>
           <tr>
             <th>Model (wattage)</th>
@@ -1953,10 +1923,10 @@ export default function BestUsaArticlePage() {
         air fryer to save money on electricity. Buy it because it is faster and crispier.
       </p>
 
-      <h2 className="article-h2" id="safety-recalls">
+      <h2 className="article-h2" id="safety-recalls" title="Safety, recalls and coatings — read this before you buy">
         Safety, recalls and coatings — read this before you buy
       </h2>
-      <h3 className="article-h3">Recalls — checked against CPSC data to 19 November 2026</h3>
+      <h3 className="article-h3" title="Recalls — checked against CPSC data to 19 November 2026">Recalls — checked against CPSC data to 19 November 2026</h3>
       <p>
         Seven US air-fryer recalls since 2020. The ones that matter for the models on this page:
       </p>
@@ -1999,7 +1969,7 @@ export default function BestUsaArticlePage() {
         Check the model and date code on the bottom or back label at cpsc.gov/Recalls before
         buying, especially second-hand.
       </p>
-      <h3 className="article-h3">Coating concerns — PTFE, ceramic and glass</h3>
+      <h3 className="article-h3" title="Coating concerns — PTFE, ceramic and glass">Coating concerns — PTFE, ceramic and glass</h3>
       <p>
         The honest disagreement first: Cosori’s current TurboBlaze listing says “PFAS-free
         ceramic-coated” basket and crisper plate. TechGearLab’s bought unit listed PTFE in the
@@ -2022,7 +1992,7 @@ export default function BestUsaArticlePage() {
         tells you nothing in 2026 — PTFE is itself a PFAS.
       </p>
 
-      <h2 className="article-h2" id="best-fries">
+      <h2 className="article-h2" id="best-fries" title="Best air fryer for fries">
         Best air fryer for fries
       </h2>
       <p>
@@ -2048,7 +2018,7 @@ export default function BestUsaArticlePage() {
         cooked in one layer.
       </p>
 
-      <h2 className="article-h2" id="best-chicken">
+      <h2 className="article-h2" id="best-chicken" title="Best air fryer for chicken and wings">
         Best air fryer for chicken and wings
       </h2>
       <p>
@@ -2064,7 +2034,7 @@ export default function BestUsaArticlePage() {
         never really crisped.
       </p>
 
-      <h2 className="article-h2" id="best-budget">
+      <h2 className="article-h2" id="best-budget" title="Best budget air fryer under $100">
         Best budget air fryer under $100
       </h2>
       <p>
@@ -2087,7 +2057,7 @@ export default function BestUsaArticlePage() {
         at $149.95, the Crispi Pro at $249.90, the Typhur at $386, or the Breville at $399.95.
       </p>
 
-      <h2 className="article-h2" id="best-premium">
+      <h2 className="article-h2" id="best-premium" title="Best premium air fryer">
         Best premium air fryer
       </h2>
       <p>
@@ -2101,7 +2071,7 @@ export default function BestUsaArticlePage() {
         three on value, and the $78.99 AF141 beats all three on crispness.
       </p>
 
-      <h2 className="article-h2" id="how-to-buy">
+      <h2 className="article-h2" id="how-to-buy" title="How to buy — in 4 steps">
         How to buy — in 4 steps
       </h2>
       <ol>
@@ -2137,7 +2107,7 @@ export default function BestUsaArticlePage() {
       </ol>
 
       <div className="callout" aria-label="Model number mix-ups">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="Model-number mix-ups — match the number, not the name">
           Model-number mix-ups — match the number, not the name
         </h3>
         <p>
@@ -2153,7 +2123,7 @@ export default function BestUsaArticlePage() {
       </div>
 
       <div className="callout" aria-label="Seller and fake reviews">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="Seller, price traps and fake reviews">
           Seller, price traps and fake reviews
         </h3>
         <p>
@@ -2174,7 +2144,7 @@ export default function BestUsaArticlePage() {
       </div>
 
       <div className="mistakes-box" aria-label="3 mistakes buyers make">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="3 mistakes buyers make">
           3 mistakes buyers make
         </h3>
         <ol>
@@ -2198,7 +2168,7 @@ export default function BestUsaArticlePage() {
         </ol>
       </div>
 
-      <h2 className="article-h2" id="faq">
+      <h2 className="article-h2" id="faq" title="Frequently asked questions">
         Frequently asked questions
       </h2>
       {faqs.map((f) => (
@@ -2208,7 +2178,7 @@ export default function BestUsaArticlePage() {
         </div>
       ))}
 
-      <h2 className="article-h2" id="final-verdict">
+      <h2 className="article-h2" id="final-verdict" title="Final verdict">
         Final verdict
       </h2>
       <p>
@@ -2241,7 +2211,7 @@ export default function BestUsaArticlePage() {
       <p className="text-sm text-neutral-500">{PRICE_NOTE}</p>
 
       <div className="honesty-box" aria-label="About this review">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="About this review">
           About this review
         </h3>
         <p>
@@ -2256,7 +2226,7 @@ export default function BestUsaArticlePage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="sources">
+      <h2 className="article-h2" id="sources" title="Sources">
         Sources
       </h2>
       <p className="text-sm leading-relaxed text-neutral-600">

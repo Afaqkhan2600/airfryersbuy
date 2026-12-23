@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProduct, getBuyUrl, PRICE_NOTE, type AirFryer, type Region } from '@/data/airfryers';
 import { siteMetadata, faqJsonLd } from '@/lib/seo';
-import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton } from '@/components/ui';
+import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton, AwardBuyBox } from '@/components/ui';
 import { Faq } from '@/components/Faq';
 import './article.css';
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = siteMetadata({
   description:
     'Best budget air fryer 2027: the cheapest air fryers that are actually good in the UK (under £100) and the USA (under $100) — Cosori 5.5L, Tower T17102, Ninja AF160UK, Cosori TurboBlaze, Ninja AF141, Instant ClearCook, Gourmia GAF486 and Dash Tasti-Crisp, ranked with real pros and cons and prices checked Dec 2026. Plus a decision helper, cooking-times chart and running-cost table.',
   path: '/best-budget-air-fryer',
-  ogImage: 'images\best-air-fryers-uk\best-budget-air-fryer-featured.webp',
+  ogImage: 'https://airfryersbuy.com/images/best-budget-air-fryer-featured.webp',
   keywords: [
     'best budget air fryer',
     'best budget air fryer 2027',
@@ -119,30 +119,24 @@ function ArticleImage({ alt, title, src, priority }: { alt: string; title: strin
 
 function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
   return (
-    <div className="pros-cons" aria-label="Pros and cons">
-      <div className="pros-box">
-        <h4>Pros</h4>
-        <ul>
-          {pros.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="cons-box">
-        <h4>Cons</h4>
-        <ul>
-          {cons.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      </div>
+    <div className="pros-cons pc-d3" aria-label="Pros and cons" title="Pros and cons" style={{ display: 'grid', gap: '1.125rem', alignItems: 'start' }}>
+      <section className="pros-box pc-d3-box" title="Pros — the good stuff" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✓</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#15803d', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Pros</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The good stuff</p></div><span title={`${pros.length} ${pros.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#16a34a', border: '1.5px solid #16a34a', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{pros.length} {pros.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#16a34a', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{pros.map((p) => <li key={p} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span style={{ minWidth: 0 }}>{p}</span></li>)}</ul>
+      </section>
+      <section className="cons-box pc-d3-box" title="Cons — the trade-offs" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✕</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#b91c1c', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Cons</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The trade-offs</p></div><span title={`${cons.length} ${cons.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#dc2626', border: '1.5px solid #dc2626', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{cons.length} {cons.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#dc2626', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{cons.map((c) => <li key={c} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span style={{ minWidth: 0 }}>{c}</span></li>)}</ul>
+      </section>
     </div>
   );
 }
 
 function SpecTable({ specs }: { specs: { label: string; value: string }[] }) {
   return (
-    <table className="article-table" aria-label="Specifications">
+    <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Specifications">
       <tbody>
         {specs.map((s) => (
           <tr key={s.label}>
@@ -159,17 +153,18 @@ function BuyBox({ slug, price, region }: { slug: string; price: string; region: 
   const p = getProduct(slug);
   if (!p) return null;
   return (
-    <>
-    <div className="buy-box" aria-label={`Buy ${p.name}`}>
-      <span className="buy-price" aria-label={`Price ${price}`}>
-        {price}
-      </span>
-      <BuyButton href={getBuyUrl(p, region)} big label="Check Price on Amazon" />
-    </div>
-    <p className="buy-note">
-      Checked Dec 2026 — check current price on Amazon. Prices are Dec 2026 snapshots, not live checkout prices.
-    </p>
-    </>
+    <AwardBuyBox
+      name={p.name}
+      badge={p.badge ?? p.bestFor}
+      score={p.rating}
+      summary={p.summary}
+      price={price}
+      priceLabel={`Price · ${region === 'uk' ? 'UK' : 'USA'} · checked Dec 2026`}
+      href={getBuyUrl(p, region)}
+      note="As an Amazon Associate, we earn from qualifying purchases. Checked Dec 2026 — check current price on Amazon. Prices are Dec 2026 snapshots, not live checkout prices."
+      reviewHref={`/reviews/${p.slug}`}
+      reviewLabel={`Read the full ${p.name} review`}
+    />
   );
 }
 
@@ -197,11 +192,11 @@ function TopPickCard({
   winner?: boolean;
 }) {
   return (
-    <div className={`top3-card${winner ? ' winner' : ''}`} aria-label={`${rank} ${product.name}`}>
-      {winner && <span className="top3-ribbon">Best Overall — No. 1 Pick</span>}
-      <span className="top3-rank" aria-label={`Rank ${rank}`}>
-        {rank}
-      </span>
+    <div className={`top3-card${winner ? ' winner' : ''}`} aria-label={`${rank} ${product.name}`} title="Top 3 pick — hover the photo, score and price for details">
+      <div className="top3-head">
+        <span className="top3-rank" title={`Ranked #${rank} in this guide — our score is on the right`} aria-label={`Ranked #${rank}`}>Ranked #{rank}</span>
+        <span className="top3-head-score" aria-label={`Our score ${product.rating.toFixed(1)} out of 10`}>{product.rating.toFixed(1)}/10</span>
+      </div>
       {image ? (
         <img className="top3-image" src={image} alt={alt} title={title} width={1200} height={800} loading="lazy" />
       ) : (
@@ -211,17 +206,19 @@ function TopPickCard({
       )}
       <p className="top3-badge">{badge}</p>
       <h3 className="top3-title">{product.name}</h3>
-      <div className="top3-score">
-        <ScoreBar score={product.rating} label="Our score" />
+      <div className="top3-chips">
+        <span>{product.capacity}</span>
+        <span>{product.power}</span>
+        <span>Checked Dec 2026</span>
       </div>
-      <p className="top3-price" aria-label={`Price ${product.priceLabel}`}>
-        {product.priceLabel}
-      </p>
       <p className="top3-why">{why}</p>
-      <div className="top3-buy">
-        <BuyButton href={getBuyUrl(product, region)} big label="Check Price on Amazon" />
+      <div className="top3-foot">
+        <p className="top3-price" aria-label={`Price ${product.priceLabel}`}>{product.priceLabel}</p>
+        <div className="top3-buy">
+          <BuyButton href={getBuyUrl(product, region)} label="Check Price on Amazon" title={`Check the current Amazon price for ${product.name} — opens Amazon in a new tab (affiliate link)`} />
+        </div>
       </div>
-      <Link className="top3-review-link" href={anchor}>
+      <Link className="top3-review-link" href={anchor} title="Read the full detailed review of this air fryer below">
         Read the full review →
       </Link>
     </div>
@@ -364,7 +361,7 @@ export default function BestBudgetArticlePage() {
 
       <ArticleImage
         priority
-        src="images\best-air-fryers-uk\best-budget-air-fryer-featured.webp"
+        src="/images/best-budget-air-fryer-featured.webp"
         alt="Best budget air fryers 2027 — top 5 cheapest good air fryers, UK and USA"
         title="Best Budget Air Fryer 2027 — Top 5 Cheapest Good Air Fryers"
       />
@@ -373,7 +370,7 @@ export default function BestBudgetArticlePage() {
       </p>
 
       <div className="verdict-box" aria-label="Verdict">
-        <h2 className="article-h3" style={{ marginTop: 0 }}>
+        <h2 className="article-h3" style={{ marginTop: 0 }} title="The verdict — in 100 words">
           The verdict — in 100 words
         </h2>
         <p>
@@ -389,7 +386,7 @@ export default function BestBudgetArticlePage() {
       </div>
 
       <nav className="toc" aria-label="In this article">
-        <h2 className="article-h4" style={{ marginTop: 0 }}>
+        <h2 className="article-h4" style={{ marginTop: 0 }} title="In this article">
           In this article
         </h2>
         <ol>
@@ -473,7 +470,7 @@ export default function BestBudgetArticlePage() {
         </ol>
       </nav>
 
-      <h2 className="article-h2" id="how-we-ranked">
+      <h2 className="article-h2" id="how-we-ranked" title="How we ranked them — and what we did not test">
         How we ranked them — and what we did not test
       </h2>
       <p>
@@ -511,7 +508,7 @@ export default function BestBudgetArticlePage() {
       </p>
 
       <div className="honesty-box" aria-label="What we did not test">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="What we did not test — and what we could not verify">
           What we did not test — and what we could not verify
         </h3>
         <p>
@@ -529,7 +526,7 @@ export default function BestBudgetArticlePage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="what-counts">
+      <h2 className="article-h2" id="what-counts" title="What counts as “budget” — under £100 / under $100">
         What counts as “budget” — under £100 / under $100
       </h2>
       <p>
@@ -540,7 +537,7 @@ export default function BestBudgetArticlePage() {
         controls; $60 to $100 gets you a full-size 4 to 6 qt fryer; over $100 you start paying
         for windows, apps, glass and dual zones rather than better cooking.
       </p>
-      <table className="article-table" aria-label="Budget price bands">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Budget price bands">
         <thead>
           <tr>
             <th>Price band</th>
@@ -584,10 +581,10 @@ export default function BestBudgetArticlePage() {
         costs £40 and no expert has ever named it, that is not a bargain. That is a gamble.
       </p>
 
-      <h2 className="article-h2" id="quick-picks-uk">
+      <h2 className="article-h2" id="quick-picks-uk" title="Quick picks — UK under £100">
         Quick picks — UK under £100
       </h2>
-      <table className="article-table" aria-label="Quick picks UK">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Quick picks UK">
         <thead>
           <tr>
             <th>#</th>
@@ -642,10 +639,10 @@ export default function BestBudgetArticlePage() {
         </tbody>
       </table>
 
-      <h2 className="article-h2" id="quick-picks-usa">
+      <h2 className="article-h2" id="quick-picks-usa" title="Quick picks — USA under $100">
         Quick picks — USA under $100
       </h2>
-      <table className="article-table" aria-label="Quick picks USA">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Quick picks USA">
         <thead>
           <tr>
             <th>#</th>
@@ -700,7 +697,7 @@ export default function BestBudgetArticlePage() {
         </tbody>
       </table>
 
-      <h2 className="article-h2" id="top-3-picks">
+      <h2 className="article-h2" id="top-3-picks" title="Top 3 Picks — our favourites at a glance">
         Top 3 Picks — our favourites at a glance
       </h2>
       <div className="top3-grid">
@@ -740,7 +737,7 @@ export default function BestBudgetArticlePage() {
         />
       </div>
 
-      <h2 className="article-h2">UK reviews — under £100</h2>
+      <h2 className="article-h2" title="UK reviews — under £100">UK reviews — under £100</h2>
 
       {/* ── UK 01 Cosori 5.5L ── */}
       <section id="cosori-55l" aria-label="UK 01 Cosori 5.5L review" title="Cosori 5.5L review — Best Budget Air Fryer UK 2027">
@@ -749,7 +746,7 @@ export default function BestBudgetArticlePage() {
             <span className="rank-big" aria-label="Rank 01">01</span>
             <div>
               <p className="eyebrow text-accent">Best Budget — UK · Mumsnet’s pick</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Cosori 5.5L CP158-AF">
                 Cosori 5.5L CP158-AF
               </h2>
               <p className="text-neutral-600">
@@ -798,9 +795,6 @@ export default function BestBudgetArticlePage() {
             6L.
           </p>
           <BuyBox slug="cosori-5-5l-cp158-af" price="£79.98–£90" region="uk" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/cosori-5-5l-cp158-af">Read the full Cosori 5.5L review →</Link>
-          </p>
         </div>
       </section>
 
@@ -811,7 +805,7 @@ export default function BestBudgetArticlePage() {
             <span className="rank-big" aria-label="Rank 02">02</span>
             <div>
               <p className="eyebrow text-accent">Best Capacity — UK · 11 litres for under £90</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Tower T17102 Vortx Vizion 11L">
                 Tower T17102 Vortx Vizion 11L
               </h2>
               <p className="text-neutral-600">
@@ -858,9 +852,6 @@ export default function BestBudgetArticlePage() {
             who wants the most even cooking — buy the Cosori 5.5L or the TurboBlaze 6L instead.
           </p>
           <BuyBox slug="tower-t17102-vortex-11l" price="£79–£90" region="uk" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/tower-t17102-vortex-11l">Read the full Tower T17102 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -871,7 +862,7 @@ export default function BestBudgetArticlePage() {
             <span className="rank-big" aria-label="Rank 03">03</span>
             <div>
               <p className="eyebrow text-accent">Best Small Ninja — UK · First air fryer</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Air Fryer AF160UK">
                 Ninja Air Fryer AF160UK
               </h2>
               <p className="text-neutral-600">
@@ -918,9 +909,6 @@ export default function BestBudgetArticlePage() {
             Dual below is the budget dual.
           </p>
           <BuyBox slug="ninja-af160uk" price="~£99" region="uk" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-af160uk">Read the full Ninja AF160UK review →</Link>
-          </p>
         </div>
       </section>
 
@@ -931,7 +919,7 @@ export default function BestBudgetArticlePage() {
             <span className="rank-big" aria-label="Rank 04">04</span>
             <div>
               <p className="eyebrow text-accent">Best Cooking — UK · BBC Good Food’s best single-drawer</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Cosori TurboBlaze 6L">
                 Cosori TurboBlaze 6L
               </h2>
               <p className="text-neutral-600">
@@ -980,9 +968,6 @@ export default function BestBudgetArticlePage() {
             buy the Instant Dual — or anyone who wants a window or a shake reminder.
           </p>
           <BuyBox slug="cosori-turboblaze-6l" price="~£99.99" region="uk" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/cosori-turboblaze-6l">Read the full Cosori TurboBlaze 6L review →</Link>
-          </p>
         </div>
       </section>
 
@@ -993,7 +978,7 @@ export default function BestBudgetArticlePage() {
             <span className="rank-big" aria-label="Rank 05">05</span>
             <div>
               <p className="eyebrow text-accent">Best Dual — UK · Cheapest dual-zone, when it is on sale</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Instant Vortex Plus Dual 7.6L">
                 Instant Vortex Plus Dual 7.6L
               </h2>
               <p className="text-neutral-600">
@@ -1040,13 +1025,10 @@ export default function BestBudgetArticlePage() {
             TurboBlaze 6L.
           </p>
           <BuyBox slug="instant-vortex-plus-dual-7-6l" price="£93–£150" region="uk" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/instant-vortex-plus-dual-7-6l">Read the full Instant Vortex Plus Dual review →</Link>
-          </p>
         </div>
       </section>
 
-      <h2 className="article-h2">USA reviews — under $100</h2>
+      <h2 className="article-h2" title="USA reviews — under $100">USA reviews — under $100</h2>
 
       {/* ── USA 06 Ninja AF141 ── */}
       <section id="ninja-af141" aria-label="USA 06 Ninja Air Fryer Pro AF141 review" title="Ninja AF141 review — Best Budget Air Fryer USA 2027">
@@ -1055,7 +1037,7 @@ export default function BestBudgetArticlePage() {
             <span className="rank-big" aria-label="Rank 06">06</span>
             <div>
               <p className="eyebrow text-accent">Crispiest — USA · Wirecutter’s top pick overall</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Air Fryer Pro AF141">
                 Ninja Air Fryer Pro AF141
               </h2>
               <p className="text-neutral-600">
@@ -1103,9 +1085,6 @@ export default function BestBudgetArticlePage() {
             AF181 or the Cosori TurboBlaze — or families of 5+ who need a bigger basket.
           </p>
           <BuyBox slug="ninja-air-fryer-pro-af141" price="$78.99" region="us" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-air-fryer-pro-af141">Read the full Ninja AF141 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1116,7 +1095,7 @@ export default function BestBudgetArticlePage() {
             <span className="rank-big" aria-label="Rank 07">07</span>
             <div>
               <p className="eyebrow text-accent">Best All-Rounder — USA · RTINGS’ best for most people</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Cosori TurboBlaze 6-Qt CAF-DC601">
                 Cosori TurboBlaze 6-Qt CAF-DC601
               </h2>
               <p className="text-neutral-600">
@@ -1171,9 +1150,6 @@ export default function BestBudgetArticlePage() {
             large families cooking in one batch.
           </p>
           <BuyBox slug="cosori-turboblaze-6qt-caf-dc601" price="$89.98" region="us" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/cosori-turboblaze-6qt-caf-dc601">Read the full Cosori TurboBlaze 6-Qt review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1184,7 +1160,7 @@ export default function BestBudgetArticlePage() {
             <span className="rank-big" aria-label="Rank 08">08</span>
             <div>
               <p className="eyebrow text-accent">Best Value With a Window — USA · Serious Eats’ favourite line</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Instant Vortex Plus 6-Qt ClearCook">
                 Instant Vortex Plus 6-Qt ClearCook
               </h2>
               <p className="text-neutral-600">
@@ -1238,9 +1214,6 @@ export default function BestBudgetArticlePage() {
             AF141 has the better owner record — or anyone who needs 450°F searing.
           </p>
           <BuyBox slug="instant-vortex-plus-6qt-clearcook" price="$79.99–$89.99" region="us" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/instant-vortex-plus-6qt-clearcook">Read the full Instant ClearCook review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1251,7 +1224,7 @@ export default function BestBudgetArticlePage() {
             <span className="rank-big" aria-label="Rank 09">09</span>
             <div>
               <p className="eyebrow text-accent">Cheapest Good Fryer — USA · Wirecutter’s budget pick</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Gourmia GAF486">
                 Gourmia GAF486
               </h2>
               <p className="text-neutral-600">
@@ -1302,9 +1275,6 @@ export default function BestBudgetArticlePage() {
             more on the AF141.
           </p>
           <BuyBox slug="gourmia-gaf486" price="~$45" region="us" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/gourmia-gaf486">Read the full Gourmia GAF486 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1315,7 +1285,7 @@ export default function BestBudgetArticlePage() {
             <span className="rank-big" aria-label="Rank 10">10</span>
             <div>
               <p className="eyebrow text-accent">Best for One Person — USA · Consumer Reports’ top-rated</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Dash Tasti-Crisp DCAF260">
                 Dash Tasti-Crisp DCAF260
               </h2>
               <p className="text-neutral-600">
@@ -1360,13 +1330,10 @@ export default function BestBudgetArticlePage() {
             not:</strong> two people cooking together, or families — the basket is too small.
           </p>
           <BuyBox slug="dash-tasti-crisp-dcaf260" price="~$60" region="us" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/dash-tasti-crisp-dcaf260">Read the full Dash Tasti-Crisp review →</Link>
-          </p>
         </div>
       </section>
 
-      <h2 className="article-h2" id="also-worth-a-look">
+      <h2 className="article-h2" id="also-worth-a-look" title="Also worth a look — Lakeland and Chefman">
         Also worth a look — Lakeland and Chefman
       </h2>
       <p>
@@ -1393,7 +1360,7 @@ export default function BestBudgetArticlePage() {
       </p>
 
 
-      <h2 className="article-h2" id="which-should-you-buy">
+      <h2 className="article-h2" id="which-should-you-buy" title="Which budget air fryer should YOU buy?">
         Which budget air fryer should YOU buy?
       </h2>
       <p>
@@ -1401,7 +1368,7 @@ export default function BestBudgetArticlePage() {
         one narrows the list, and each answer ends in a Check Price button, so you can buy the
         moment you know.
       </p>
-      <h3 className="article-h3">1. How many people do you cook for?</h3>
+      <h3 className="article-h3" title="1. How many people do you cook for?">1. How many people do you cook for?</h3>
       <p>
         <strong>One or two people:</strong> you need 2 to 5 litres, not 11. In the USA, the
         Dash Tasti-Crisp at about $60 is the right size — a 2.6-qt basket, 6 lb, and Consumer
@@ -1426,7 +1393,7 @@ export default function BestBudgetArticlePage() {
         found is the Chefman Crispinator 8-qt at $99.99, in “Also worth a look” above.
       </p>
       <BuyBox slug="tower-t17102-vortex-11l" price="£79–£90" region="uk" />
-      <h3 className="article-h3">2. How much can you spend?</h3>
+      <h3 className="article-h3" title="2. How much can you spend?">2. How much can you spend?</h3>
       <p>
         <strong>Under £50 in the UK:</strong> none of our picks. The cheapest good UK fryer we
         found is the Cosori 5.5L at £79.98–£90 — and Mumsnet’s staging list has shown it at
@@ -1446,7 +1413,7 @@ export default function BestBudgetArticlePage() {
         in the USA — Wirecutter’s top pick overall, not just its budget pick.
       </p>
       <BuyBox slug="ninja-air-fryer-pro-af141" price="$78.99" region="us" />
-      <h3 className="article-h3">3. Do you cook a main and a side together?</h3>
+      <h3 className="article-h3" title="3. Do you cook a main and a side together?">3. Do you cook a main and a side together?</h3>
       <p>
         <strong>Most nights:</strong> you need two zones. In the UK, the Instant Vortex Plus
         Dual at £93–£150 is the cheapest dual-zone — buy it on sale under £100, and at £150
@@ -1462,7 +1429,7 @@ export default function BestBudgetArticlePage() {
         Cosori TurboBlaze 6L at about £99.99 in the UK, or the 6-Qt at $89.98 in the USA, is
         the single-basket answer — read the full review above.
       </p>
-      <h3 className="article-h3">4. Do you want a window, quiet cooking, or easy cleaning?</h3>
+      <h3 className="article-h3" title="4. Do you want a window, quiet cooking, or easy cleaning?">4. Do you want a window, quiet cooking, or easy cleaning?</h3>
       <p>
         <strong>A window:</strong> the Instant Vortex Plus ClearCook at $79.99–$89.99 in the
         USA has a window and an interior light, and it is Quiet Mark certified. In the UK, the
@@ -1482,7 +1449,7 @@ export default function BestBudgetArticlePage() {
         plates — read the full reviews above for the details.
       </p>
 
-      <h2 className="article-h2" id="best-for-each-need">
+      <h2 className="article-h2" id="best-for-each-need" title="Best budget air fryer for each need">
         Best budget air fryer for each need
       </h2>
       <p>
@@ -1490,7 +1457,7 @@ export default function BestBudgetArticlePage() {
         One pick per need, with the price and a Check Price button — and a link to the full
         review so you can check the trade-offs before you buy.
       </p>
-      <h3 className="article-h3">One person</h3>
+      <h3 className="article-h3" title="One person">One person</h3>
       <p>
         <strong>Dash Tasti-Crisp DCAF260, about $60 (USA).</strong> A 2.6-qt basket, 6 lb, and
         Consumer Reports’ highest-rated air fryer ever tested — the quietest approach here. It
@@ -1500,7 +1467,7 @@ export default function BestBudgetArticlePage() {
         narrowest Ninja at 25cm wide.
       </p>
       <BuyBox slug="dash-tasti-crisp-dcaf260" price="~$60" region="us" />
-      <h3 className="article-h3">A couple</h3>
+      <h3 className="article-h3" title="A couple">A couple</h3>
       <p>
         <strong>Cosori 5.5L CP158-AF, £79.98–£90 (UK).</strong> Mumsnet’s Best Budget air fryer,
         with 11 presets and a dishwasher-safe basket — simple, roomy enough for two, and the
@@ -1509,7 +1476,7 @@ export default function BestBudgetArticlePage() {
         Wirecutter’s top pick overall, with the crispiest fries in its test.
       </p>
       <BuyBox slug="cosori-5-5l-cp158-af" price="£79.98–£90" region="uk" />
-      <h3 className="article-h3">Family of 4</h3>
+      <h3 className="article-h3" title="Family of 4">Family of 4</h3>
       <p>
         <strong>Cosori TurboBlaze 6-Qt, $89.98 (USA).</strong> RTINGS’ best air fryer for most
         people, with a 6-qt basket that covers a family cooking one food at a time. In the UK,
@@ -1521,7 +1488,7 @@ export default function BestBudgetArticlePage() {
         11 litres — but read its cleaning warning first.
       </p>
       <BuyBox slug="cosori-turboblaze-6qt-caf-dc601" price="$89.98" region="us" />
-      <h3 className="article-h3">Students and small kitchens</h3>
+      <h3 className="article-h3" title="Students and small kitchens">Students and small kitchens</h3>
       <p>
         <strong>Ninja AF160UK, about £99 (UK).</strong> 25cm wide — the narrowest Ninja in our
         UK guide — with a clear digital display and Max Crisp at 240°C for frozen food. In the
@@ -1530,7 +1497,7 @@ export default function BestBudgetArticlePage() {
         the smallest footprint here at 6 lb, and it stores anywhere.
       </p>
       <BuyBox slug="ninja-af160uk" price="~£99" region="uk" />
-      <h3 className="article-h3">Chips lovers</h3>
+      <h3 className="article-h3" title="Chips lovers">Chips lovers</h3>
       <p>
         <strong>Instant Vortex Plus Dual 7.6L, £93–£150 (UK).</strong> Mumsnet names it Best
         for Chips, cooking 500g of raw chips in 25–30 minutes, with a window so you can watch
@@ -1540,7 +1507,7 @@ export default function BestBudgetArticlePage() {
         baskets, the Ninja for the crisp.
       </p>
       <BuyBox slug="instant-vortex-plus-dual-7-6l" price="£93–£150" region="uk" />
-      <h3 className="article-h3">First-time buyers</h3>
+      <h3 className="article-h3" title="First-time buyers">First-time buyers</h3>
       <p>
         <strong>Instant Vortex Plus ClearCook 6-Qt, $79.99–$89.99 (USA).</strong> The window
         and interior light let you see what is happening without opening the drawer — the
@@ -1551,14 +1518,14 @@ export default function BestBudgetArticlePage() {
       </p>
       <BuyBox slug="instant-vortex-plus-6qt-clearcook" price="$79.99–$89.99" region="us" />
 
-      <h2 className="article-h2" id="what-you-give-up">
+      <h2 className="article-h2" id="what-you-give-up" title="What you give up under £100 / $100">
         What you give up under £100 / $100
       </h2>
       <p>
         A budget air fryer is not a worse fryer — it is a narrower one. Here is what the money
         usually takes away, in order of how much it matters.
       </p>
-      <table className="article-table" aria-label="What you give up">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="What you give up">
         <thead>
           <tr>
             <th>What you give up</th>
@@ -1606,7 +1573,7 @@ export default function BestBudgetArticlePage() {
         Wirecutter’s test, ahead of fryers costing twice as much.
       </p>
 
-      <h2 className="article-h2" id="budget-vs-premium">
+      <h2 className="article-h2" id="budget-vs-premium" title="Budget vs premium — is it worth spending more?">
         Budget vs premium — is it worth spending more?
       </h2>
       <p>
@@ -1626,7 +1593,7 @@ export default function BestBudgetArticlePage() {
       </p>
       <div className="split-box" aria-label="Budget vs premium">
         <div>
-          <h3 className="article-h4" style={{ marginTop: 0 }}>Buy budget if…</h3>
+          <h3 className="article-h4" style={{ marginTop: 0 }} title="Buy budget if…">Buy budget if…</h3>
           <p>
             You cook for 1–3 people, one food at a time, and you want the best cooking for the
             least money. The Cosori 5.5L, the Ninja AF141 and the Cosori TurboBlaze are all
@@ -1634,7 +1601,7 @@ export default function BestBudgetArticlePage() {
           </p>
         </div>
         <div>
-          <h3 className="article-h4" style={{ marginTop: 0 }}>Spend more if…</h3>
+          <h3 className="article-h4" style={{ marginTop: 0 }} title="Spend more if…">Spend more if…</h3>
           <p>
             You cook for 4+, you need two dishes to finish together, or you want a window, a
             glass body or an oven-style. Read our{' '}
@@ -1645,7 +1612,7 @@ export default function BestBudgetArticlePage() {
         </div>
       </div>
 
-      <h2 className="article-h2" id="size-guide">
+      <h2 className="article-h2" id="size-guide" title="What size budget air fryer do I need?">
         What size budget air fryer do I need?
       </h2>
       <p>
@@ -1666,7 +1633,7 @@ export default function BestBudgetArticlePage() {
         2.6-qt Dash.
       </p>
 
-      <h2 className="article-h2" id="running-cost">
+      <h2 className="article-h2" id="running-cost" title="Electricity cost — per cook, per model">
         Electricity cost — per cook, per model
       </h2>
       <p>
@@ -1678,7 +1645,7 @@ export default function BestBudgetArticlePage() {
         done for all ten picks, for a 20-minute cook — and what it adds up to in a month at 4
         cooks a week.
       </p>
-      <table className="article-table" aria-label="Electricity cost per cook for each budget air fryer">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Electricity cost per cook for each budget air fryer">
         <thead>
           <tr>
             <th>Air fryer</th>
@@ -1728,7 +1695,7 @@ export default function BestBudgetArticlePage() {
         replaces the oven, not when it runs alongside it.
       </p>
 
-      <h2 className="article-h2" id="how-to-buy">
+      <h2 className="article-h2" id="how-to-buy" title="How to buy — and the 3 mistakes buyers make">
         How to buy — and the 3 mistakes buyers make
       </h2>
       <p>
@@ -1751,7 +1718,7 @@ export default function BestBudgetArticlePage() {
       </p>
 
 
-      <h2 className="article-h2" id="fake-bargain">
+      <h2 className="article-h2" id="fake-bargain" title="How to spot a fake bargain">
         How to spot a fake bargain
       </h2>
       <p>
@@ -1801,7 +1768,7 @@ export default function BestBudgetArticlePage() {
         but only when the model number, the seller and the returns all check out.
       </p>
 
-      <h2 className="article-h2" id="how-to-use">
+      <h2 className="article-h2" id="how-to-use" title="How to use a budget air fryer — first time, step by step">
         How to use a budget air fryer — first time, step by step
       </h2>
       <p>
@@ -1885,7 +1852,7 @@ export default function BestBudgetArticlePage() {
         .
       </p>
 
-      <h2 className="article-h2" id="what-you-can-cook">
+      <h2 className="article-h2" id="what-you-can-cook" title="What you can cook in a budget air fryer">
         What you can cook in a budget air fryer
       </h2>
       <p>
@@ -1894,7 +1861,7 @@ export default function BestBudgetArticlePage() {
         one best, and the honest limit for each. The rule behind all of it: a budget fryer
         crisps as well as a premium one. The gap is capacity and extras, not cooking.
       </p>
-      <table className="article-table" aria-label="What you can cook in a budget air fryer">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="What you can cook in a budget air fryer">
         <thead>
           <tr>
             <th>Food</th>
@@ -1929,7 +1896,7 @@ export default function BestBudgetArticlePage() {
         and a family cooks in batches.
       </p>
 
-      <h2 className="article-h2" id="cooking-times">
+      <h2 className="article-h2" id="cooking-times" title="How long does it take to cook?">
         How long does it take to cook?
       </h2>
       <p>
@@ -1944,7 +1911,7 @@ export default function BestBudgetArticlePage() {
         </Link>{' '}
         guide. This is the short version: the 16 foods people search for most.
       </p>
-      <table className="article-table" aria-label="Cooking times for the most-searched foods">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Cooking times for the most-searched foods">
         <thead>
           <tr>
             <th>Food</th>
@@ -1982,7 +1949,7 @@ export default function BestBudgetArticlePage() {
         as long — which is why the size guide above matters more than any time on this chart.
       </p>
 
-      <h2 className="article-h2" id="how-to-clean">
+      <h2 className="article-h2" id="how-to-clean" title="How to clean a budget air fryer">
         How to clean a budget air fryer
       </h2>
       <p>
@@ -1991,7 +1958,7 @@ export default function BestBudgetArticlePage() {
         and gives the next meal a stale taste. Which? says: quick clean after every use, deep
         clean at least once a month or every 5 to 7 uses.
       </p>
-      <h3 className="article-h3">After every use — 3 minutes</h3>
+      <h3 className="article-h3" title="After every use — 3 minutes">After every use — 3 minutes</h3>
       <ol>
         <li><strong>Unplug and cool.</strong> Let the fryer cool for at least 15 to 30 minutes before you touch it. Never plunge a hot basket into cold water — coated baskets can warp.</li>
         <li><strong>Tip out grease and crumbs.</strong> Tip them into the bin, not the sink — grease clogs drains and dishwashers over time. Wipe pooled oil out of the drawer with kitchen paper first.</li>
@@ -1999,7 +1966,7 @@ export default function BestBudgetArticlePage() {
         <li><strong>Wipe the inside.</strong> A damp cloth around the walls and, once it is fully cool, around the heating element. Then wipe dry.</li>
         <li><strong>Dry everything completely</strong> before you put it back together. Moisture trapped in the basket can steam on the next cook and cause a brief burning smell.</li>
       </ol>
-      <h3 className="article-h3">Deep clean — once a month</h3>
+      <h3 className="article-h3" title="Deep clean — once a month">Deep clean — once a month</h3>
       <p>
         Do the quick clean first, then soak the basket and crisper plate in hot soapy water for
         15 to 30 minutes to soften baked-on grease. Clean the heating element with the unit
@@ -2011,8 +1978,8 @@ export default function BestBudgetArticlePage() {
         — they damage coatings and leave chemicals inside. Dry every part fully, reassemble,
         and run the fryer empty for 2 minutes to dry the element before the next cook.
       </p>
-      <h3 className="article-h3">Which of the 10 picks can go in the dishwasher?</h3>
-      <table className="article-table" aria-label="Dishwasher-safe parts for each budget air fryer">
+      <h3 className="article-h3" title="Which of the 10 picks can go in the dishwasher?">Which of the 10 picks can go in the dishwasher?</h3>
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Dishwasher-safe parts for each budget air fryer">
         <thead>
           <tr>
             <th>Air fryer</th>
@@ -2045,7 +2012,7 @@ export default function BestBudgetArticlePage() {
         under cold running water.
       </p>
 
-      <h2 className="article-h2" id="do-they-last">
+      <h2 className="article-h2" id="do-they-last" title="Do budget air fryers last?">
         Do budget air fryers last?
       </h2>
       <p>
@@ -2055,7 +2022,7 @@ export default function BestBudgetArticlePage() {
         in a £80 fryer as in a £230 one. What decides lifespan is the coating, the electronics,
         and how you treat them.
       </p>
-      <table className="article-table" aria-label="Warranty for each budget air fryer">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Warranty for each budget air fryer">
         <thead>
           <tr>
             <th>Air fryer</th>
@@ -2097,7 +2064,7 @@ export default function BestBudgetArticlePage() {
       </p>
       <BuyBox slug="ninja-air-fryer-pro-af141" price="$78.99" region="us" />
 
-      <h2 className="article-h2" id="accessories">
+      <h2 className="article-h2" id="accessories" title="Accessories worth buying">
         Accessories worth buying
       </h2>
       <p>
@@ -2129,12 +2096,12 @@ export default function BestBudgetArticlePage() {
         a job you actually cook.
       </p>
 
-      <h2 className="article-h2" id="faq">
+      <h2 className="article-h2" id="faq" title="Frequently asked questions">
         Frequently asked questions
       </h2>
       <Faq items={faqs} withJsonLd={false} />
 
-      <h2 className="article-h2" id="final-verdict">
+      <h2 className="article-h2" id="final-verdict" title="Final verdict">
         Final verdict
       </h2>
       <p>
@@ -2163,7 +2130,7 @@ export default function BestBudgetArticlePage() {
       <p className="text-sm text-neutral-500">{PRICE_NOTE}</p>
 
       <div className="honesty-box" aria-label="About this review">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="About this review">
           About this review
         </h3>
         <p>
@@ -2178,7 +2145,7 @@ export default function BestBudgetArticlePage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="sources">
+      <h2 className="article-h2" id="sources" title="Sources">
         Sources
       </h2>
       <p className="text-sm leading-relaxed text-neutral-600">

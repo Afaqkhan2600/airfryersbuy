@@ -144,3 +144,353 @@ a {
     font-size: 0.95rem;
   }
 }
+
+/* ── Buy button text lock (23 Dec 2026) ──────────────────────────────
+   Problem: every article.css has an unlayered `.article a { color: ink }`
+   rule, and unlayered CSS beats Tailwind's layered `text-white` utility —
+   so "Check Price on Amazon" rendered BLACK text on the orange button in
+   articles (Top 3 cards, buy boxes, Design 2 black buy box), while the
+   same button looked white elsewhere. Afaq's console fix only patched
+   the Glass article temporarily.
+   Fix: lock white text on orange #C2410C for every buy button sitewide,
+   in every state. Selectors cover the shared BuyButton component
+   (a.buy-btn), any orange anchor (a.bg-accent, e.g. EU hero), and the
+   article buy contexts (.buy-button / .buy-box / .top3-buy / .buybox2)
+   so no article or review can regress. Content/design otherwise unchanged. */
+a.buy-btn,
+a.buy-btn:link,
+a.buy-btn:visited,
+a.buy-btn:hover,
+a.buy-btn:focus,
+a.buy-btn:active,
+a.bg-accent,
+a.bg-accent:link,
+a.bg-accent:visited,
+a.bg-accent:hover,
+a.bg-accent:focus,
+a.bg-accent:active,
+.article .buy-button,
+.article .buy-button:link,
+.article .buy-button:visited,
+.article .buy-button:hover,
+.article .buy-button:focus,
+.article .buy-button:active,
+.article .buy-box > a,
+.article .buy-box > a:link,
+.article .buy-box > a:visited,
+.article .buy-box > a:hover,
+.article .buy-box > a:focus,
+.article .buy-box > a:active,
+.article .top3-buy a,
+.article .top3-buy a:link,
+.article .top3-buy a:visited,
+.article .top3-buy a:hover,
+.article .top3-buy a:focus,
+.article .top3-buy a:active,
+.article .buybox2 a,
+.article .buybox2 a:link,
+.article .buybox2 a:visited,
+.article .buybox2 a:hover,
+.article .buybox2 a:focus,
+.article .buybox2 a:active {
+  color: #fff !important;
+  background-color: #c2410c !important;
+  text-decoration: none !important;
+}
+a.buy-btn *,
+a.bg-accent *,
+.article .buy-button *,
+.article .buy-box > a *,
+.article .top3-buy a *,
+.article .buybox2 a * {
+  color: #fff !important;
+}
+a.buy-btn:focus-visible,
+a.bg-accent:focus-visible,
+.article .buy-button:focus-visible,
+.article .buy-box > a:focus-visible,
+.article .top3-buy a:focus-visible,
+.article .buybox2 a:focus-visible {
+  outline: 3px solid #0a0a0a;
+  outline-offset: 2px;
+}
+
+/* ── Top 3 Design 5 — Dark Glass Minimal (23 Dec 2026, Afaq picked
+   design 5 / "last design" from the 5 Top 3 demos) ───────────────────
+   Exact demo: luxury dark gradient card, thin #4a3a28 border, orange
+   #rank + score head row, white image box, orange badge, white
+   uppercase title, outline chips, Buy/Skip text, price + compact
+   white-text orange button footer. One shared block in globals.css so
+   every article Top 3 (Glass, Dual Basket, Family of 4, Ninja, USA,
+   UK, Budget, EU) matches; !important only where the per-article
+   article.css Top 3 rules (white card, outlined rank, ribbon) would
+   otherwise win. Buy-button white lock above still applies. */
+.top3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+@media (max-width: 900px) {
+  .top3-grid { grid-template-columns: 1fr; }
+}
+.top3-grid .top3-card {
+  background: linear-gradient(160deg, #221c15, #100d0a) !important;
+  color: #fff;
+  padding: 22px !important;
+  border: 1px solid #4a3a28 !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.top3-grid .top3-card.winner {
+  border: 1px solid #4a3a28 !important;
+  box-shadow: none !important;
+}
+.top3-grid .top3-card:hover,
+.top3-grid .top3-card.winner:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+.top3-grid .top3-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: #ff8a3d;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+.top3-grid .top3-rank {
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  line-height: 1.2 !important;
+  letter-spacing: 2px !important;
+  color: #ff8a3d !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
+.top3-grid .top3-head-score { color: #ff8a3d; }
+.top3-grid .top3-image {
+  background: #fff !important;
+  text-align: center;
+  padding: 14px !important;
+  width: 100%;
+  height: 220px !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  display: block;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+.top3-grid div.top3-image.article-image-placeholder {
+  color: #17130f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.top3-grid .top3-badge {
+  color: #ff8a3d !important;
+  font-size: 11px !important;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1.6;
+  margin: 16px 0 0 !important;
+}
+.top3-grid .top3-title {
+  color: #fff !important;
+  font-size: 21px !important;
+  line-height: 1.25 !important;
+  text-transform: uppercase;
+  margin: 8px 0 10px !important;
+}
+.top3-grid .top3-title a,
+.top3-grid .top3-title a:link,
+.top3-grid .top3-title a:visited {
+  color: #fff !important;
+  text-decoration: none;
+}
+.top3-grid .top3-title a:hover,
+.top3-grid .top3-title a:focus,
+.top3-grid .top3-title a:active {
+  color: #ff8a3d !important;
+}
+.top3-grid .top3-chips span {
+  display: inline-block;
+  border: 1px solid #6b543a;
+  color: #e8dccb;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+  margin: 0 6px 8px 0;
+  border-radius: 999px;
+}
+.top3-grid .top3-why {
+  color: #d8cfc4 !important;
+  line-height: 1.65;
+  margin: 0 0 0.75rem;
+}
+.top3-grid .top3-why strong { color: #fff; }
+.top3-grid .top3-skip {
+  color: #a99c8b !important;
+  line-height: 1.65;
+  margin: 0 0 0.75rem;
+}
+.top3-grid .top3-skip strong { color: #d8cfc4; }
+.top3-grid .top3-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.top3-grid .top3-price {
+  color: #fff !important;
+  font-size: 28px !important;
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 0 !important;
+}
+.top3-grid .top3-buy { margin-top: 0 !important; padding-top: 0 !important; }
+.top3-grid .top3-buy a {
+  width: auto !important;
+  padding: 14px 16px !important;
+  white-space: nowrap;
+  text-align: center;
+}
+.top3-grid .top3-review-link,
+.top3-grid .top3-review-link:link,
+.top3-grid .top3-review-link:visited {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 700;
+  color: #ff8a3d !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.top3-grid .top3-review-link:hover,
+.top3-grid .top3-review-link:focus,
+.top3-grid .top3-review-link:active {
+  color: #fff !important;
+}
+
+/* ── 23 Dec 2026 fix pack: Top3 button overflow, hover effects,
+   Design 2 Black Premium product buy box (ALL articles) ── */
+.top3-grid .top3-card { overflow: hidden; box-sizing: border-box; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.top3-grid .top3-card:hover { transform: translateY(-4px) !important; border-color: #c2410c !important; box-shadow: 0 14px 34px rgba(0,0,0,.35) !important; }
+.top3-grid .top3-head { gap: 12px; }
+.top3-grid .top3-rank { white-space: nowrap; }
+.top3-grid .top3-image { box-sizing: border-box; transition: transform .3s ease; }
+.top3-grid .top3-card:hover .top3-image { transform: scale(1.03); }
+.top3-grid .top3-foot { flex-direction: column; align-items: stretch; gap: 12px; }
+.top3-grid .top3-buy { width: 100%; box-sizing: border-box; }
+.top3-grid .top3-buy a { width: 100% !important; max-width: 100%; box-sizing: border-box; white-space: normal; }
+.top3-grid .top3-chips span { transition: border-color .2s ease, color .2s ease; }
+.top3-grid .top3-chips span:hover { border-color: #ff8a3d; color: #fff; }
+.top3-grid .top3-review-link { transition: color .2s ease, transform .2s ease; }
+.top3-grid .top3-review-link:hover { transform: translateX(4px); }
+
+/* Hover: every buy button, card, image, link */
+a.buy-btn, .article .buy-box > a, .article .top3-buy a, .article .buybox2 a {
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease !important;
+}
+a.buy-btn:hover, .article .buy-box > a:hover, .article .top3-buy a:hover, .article .buybox2 a:hover {
+  background-color: #9a3412 !important; color: #fff !important;
+  transform: translateY(-2px); box-shadow: 0 10px 22px rgba(194,65,12,.45);
+}
+a.buy-btn:active, .article .buy-box > a:active, .article .top3-buy a:active { transform: translateY(0); }
+.article img { transition: transform .3s ease, box-shadow .3s ease; }
+.article figure:hover img, .article .article-image:hover img { transform: scale(1.015); box-shadow: 8px 8px 0 0 #c2410c; }
+.article a:not(.buy-btn) { transition: color .2s ease, text-underline-offset .2s ease; }
+.article table tbody tr { transition: background-color .15s ease; }
+.article table tbody tr:hover { background-color: #fff3e8; }
+@media (prefers-reduced-motion: reduce) {
+  .top3-grid .top3-card, .top3-grid .top3-image, a.buy-btn, .article img { transition: none !important; }
+  .top3-grid .top3-card:hover, .top3-grid .top3-card:hover .top3-image,
+  a.buy-btn:hover, .article figure:hover img { transform: none !important; }
+}
+
+/* Product buy box = Design 2 Black Premium (matches review score box) */
+.article .buy-box {
+  background: #17130f !important; color: #fff !important;
+  border: 2px solid #17130f; box-shadow: 6px 6px 0 0 #c2410c;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+  padding: 20px; box-sizing: border-box; max-width: 100%;
+}
+.article .buy-box .buy-price { color: #fff !important; font-weight: 900; }
+.article .buy-box > a { flex: 1 1 260px; min-width: min(100%, 260px); box-sizing: border-box; text-align: center; }
+
+/* ── FINAL FIX 23 Dec 2026: Pros green tick / Cons red cross, white, no colored
+   backgrounds; ONE clean Design 2 black buy box, no nested price chip.
+   !important + shipped in globals AND every article.css so no layer can regress. ── */
+.article .pros-cons { display: grid !important; gap: 1rem !important; }
+@media (min-width: 640px) { .article .pros-cons { grid-template-columns: 1fr 1fr !important; } }
+.article .pros-box, .article .cons-box {
+  background: #ffffff !important; border: 2px solid #17130f !important;
+  padding: 1.25rem !important; overflow: visible !important;
+}
+.article .pros-box h4, .article .cons-box h4 {
+  background: #ffffff !important; margin: 0 0 1rem !important; padding: 0 !important;
+  font-size: 1rem !important; font-weight: 900 !important;
+  text-transform: uppercase !important; letter-spacing: 0.08em !important;
+}
+.article .pros-box h4 { color: #15803d !important; }
+.article .cons-box h4 { color: #b91c1c !important; }
+.article .pros-box h4::before, .article .cons-box h4::before,
+.article .pros-box li::before, .article .cons-box li::before {
+  content: none !important; display: none !important; background: none !important;
+}
+.article .pros-box ul, .article .cons-box ul { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.article .pros-box li, .article .cons-box li { list-style: none !important; background: #ffffff !important; }
+.article .buy-box {
+  background: #17130f !important; color: #ffffff !important;
+  border: 2px solid #17130f !important; box-shadow: 6px 6px 0 0 #c2410c !important;
+  display: flex !important; flex-wrap: wrap !important; align-items: center !important;
+  gap: 1rem !important; padding: 1.25rem !important; margin-top: 1.5rem !important;
+  box-sizing: border-box !important; max-width: 100% !important;
+}
+.article .buy-box .buy-price, .article .buybox2 .bb-price {
+  background: transparent !important; color: #ffffff !important;
+  border: none !important; box-shadow: none !important; padding: 0 !important;
+}
+.article .buy-box > a { flex: 1 1 260px !important; min-width: min(100%, 260px) !important; box-sizing: border-box !important; text-align: center !important; }
+a.buy-btn, a.buy-btn:link, a.buy-btn:visited, a.buy-btn:focus, a.buy-btn:active {
+  background-color: #c2410c !important; color: #ffffff !important; text-decoration: none !important;
+}
+a.buy-btn:hover { background-color: #9a3412 !important; color: #ffffff !important; }
+
+/* Pros/Cons Design 3 Soft Rounded Modern + Heading 5 Big Count (23 Dec 2026) */
+.pc-d3{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1.125rem!important;align-items:start!important}
+.pc-d3-box{background:#fff!important;border:1px solid #e7ded0!important;border-radius:20px!important;box-shadow:0 14px 34px rgba(23,19,15,.10)!important;padding:1.375rem!important;overflow:hidden!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.pc-d3-box:hover{transform:translateY(-2px)!important;box-shadow:0 18px 40px rgba(23,19,15,.14)!important}
+.pc-d3-box h2,.pc-d3-box h3,.pc-d3-box h4{background:transparent!important}
+.pc-d3-box h2::before,.pc-d3-box h3::before,.pc-d3-box h4::before,.pc-d3-box li::before{content:none!important;display:none!important}
+.pc-d3-box ul{list-style:none!important;margin:.875rem 0 0!important;padding:0!important}
+.pc-d3-box li{list-style:none!important}
+@media(max-width:760px){.pc-d3{grid-template-columns:1fr!important}.pc-d3-box{padding:1.125rem!important}}
+@media(prefers-reduced-motion:reduce){.pc-d3-box{transition:none!important}.pc-d3-box:hover{transform:none!important}}
+
+/* ── Award Ribbon buy box (Design 8 + round score ring + stars) ──
+   Kill rules: no article.css / Tailwind layer may restyle it. */
+.award-buybox { transition: transform .25s ease, box-shadow .25s ease; }
+.award-buybox:hover { transform: translateY(-2px); box-shadow: 0 24px 48px rgba(23,19,15,.28) !important; }
+.award-buybox a.buy-btn {
+  width: 100% !important; border-radius: 12px !important;
+  background: #c2410c !important; color: #ffffff !important;
+  box-sizing: border-box !important; text-align: center !important;
+}
+.award-buybox a.buy-btn:link, .award-buybox a.buy-btn:visited,
+.award-buybox a.buy-btn:hover, .award-buybox a.buy-btn:focus,
+.award-buybox a.buy-btn:active { color: #ffffff !important; }
+.award-buybox a.buy-btn:hover { background: #9a3412 !important; transform: translateY(-1px); }
+.award-buybox a.buy-btn:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .award-buybox, .award-buybox a.buy-btn { transition: none !important; }
+  .award-buybox:hover, .award-buybox a.buy-btn:hover { transform: none !important; }
+}

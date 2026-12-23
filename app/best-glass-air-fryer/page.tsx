@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { siteMetadata, faqJsonLd } from '@/lib/seo';
-import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton } from '@/components/ui';
+import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton, AwardBuyBox } from '@/components/ui';
 import { Faq } from '@/components/Faq';
 import './article.css';
 
@@ -843,7 +843,7 @@ function ElectricityTable({ pick }: { pick: Pick }) {
     <div>
       <h4 className="article-h4">Electricity cost table — {pick.name} ({pick.watts.toLocaleString()}W)</h4>
       <div style={{ overflowX: 'auto' }}>
-        <table className="article-table electricity-table" aria-label={`${pick.name} electricity cost table`}>
+        <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table electricity-table" aria-label={`${pick.name} electricity cost table`}>
           <thead><tr><th>Cooking time</th><th>Electricity used (est.)</th><th>Cost at 18.2¢/kWh</th></tr></thead>
           <tbody>
             {rows.map((r) => <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}</td><td><strong>{r[2]}</strong></td></tr>)}
@@ -857,15 +857,17 @@ function ElectricityTable({ pick }: { pick: Pick }) {
 
 function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
   return (
-    <div className="pros-cons" aria-label="Pros and cons">
-      <div className="pros-box" style={{ background: '#ffffff' }}>
-        <h4 style={{ color: '#15803d', background: '#ffffff' }}>Pros</h4>
-        <ul style={{ listStyle: 'none' }}>{pros.map((p) => <li key={p} style={{ listStyle: 'none' }}><span aria-hidden="true" style={{ color: '#16a34a', fontWeight: 900, fontSize: '1.2rem', marginRight: '0.55rem' }}>✓</span>{p}</li>)}</ul>
-      </div>
-      <div className="cons-box" style={{ background: '#ffffff' }}>
-        <h4 style={{ color: '#b91c1c', background: '#ffffff' }}>Cons</h4>
-        <ul style={{ listStyle: 'none' }}>{cons.map((c) => <li key={c} style={{ listStyle: 'none' }}><span aria-hidden="true" style={{ color: '#dc2626', fontWeight: 900, fontSize: '1.1rem', marginRight: '0.55rem' }}>✕</span>{c}</li>)}</ul>
-      </div>
+    <div className="pros-cons pc-d3" aria-label="Pros and cons" title="Pros and cons" style={{ display: 'grid', gap: '1.125rem', alignItems: 'start' }}>
+      <section className="pros-box pc-d3-box" title="Pros — the good stuff" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✓</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#15803d', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Pros</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The good stuff</p></div><span title={`${pros.length} ${pros.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#16a34a', border: '1.5px solid #16a34a', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{pros.length} {pros.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#16a34a', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{pros.map((p) => <li key={p} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span style={{ minWidth: 0 }}>{p}</span></li>)}</ul>
+      </section>
+      <section className="cons-box pc-d3-box" title="Cons — the trade-offs" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✕</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#b91c1c', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Cons</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The trade-offs</p></div><span title={`${cons.length} ${cons.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#dc2626', border: '1.5px solid #dc2626', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{cons.length} {cons.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#dc2626', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{cons.map((c) => <li key={c} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span style={{ minWidth: 0 }}>{c}</span></li>)}</ul>
+      </section>
     </div>
   );
 }
@@ -886,20 +888,17 @@ function PickSection({ pick }: { pick: Pick }) {
       <p><strong>Buy this if</strong> {pick.buyIf}</p>
       <p><strong>Skip this if</strong> {pick.skipIf}</p>
       <ProsCons pros={pick.pros} cons={pick.cons} />
-      <div className="buybox2" aria-label={`Buy ${pick.name}`}>
-        <div>
-          <p className="bb-eyebrow">Our score</p>
-          <div className="bb-score">{pick.score.toFixed(1)}<span>/10</span></div>
-          <div className="bb-bar" aria-hidden><i style={{ width: `${pick.score * 10}%` }} /></div>
-          <p className="bb-summary">{pick.summary}</p>
-        </div>
-        <div className="bb-right">
-          <p className="bb-eyebrow">Price · USA · checked Dec 2026</p>
-          <div className="bb-price">{pick.price}</div>
-          <BuyButton href={pick.href} big label={pick.buyLabel} />
-          <p className="bb-note">{pick.priceNote}</p>
-        </div>
-      </div>
+      <AwardBuyBox
+        name={pick.name}
+        badge={pick.badge}
+        score={pick.score}
+        summary={pick.summary}
+        price={pick.price}
+        priceLabel="Price · USA · checked Dec 2026"
+        href={pick.href}
+        buyLabel={pick.buyLabel}
+        note={pick.priceNote}
+      />
       <p className="buy-note">Affiliate link — we may earn a commission at no extra cost to you.</p>
       {pick.sections.map((sec) => (
         <div key={sec.h}>
@@ -913,7 +912,7 @@ function PickSection({ pick }: { pick: Pick }) {
       </ol>
       <ElectricityTable pick={pick} />
       <div style={{ overflowX: 'auto' }}>
-        <table className="article-table" aria-label={`${pick.name} specifications`}>
+        <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label={`${pick.name} specifications`}>
           <tbody>
             {pick.specs.map((s) => (
               <tr key={s.label}><th scope="row">{s.label}</th><td>{s.value}</td></tr>
@@ -1029,7 +1028,7 @@ export default function BestGlassAirFryerPage() {
       </p>
 
       <div className="verdict-box" aria-label="Verdict">
-        <h2 className="article-h3" style={{ marginTop: 0 }}>The verdict — buy by materials, not quarts</h2>
+        <h2 className="article-h3" style={{ marginTop: 0 }} title="The verdict — buy by materials, not quarts">The verdict — buy by materials, not quarts</h2>
         <p>
           <strong>Best glass controls:</strong> Crispi Pro. <strong>Zero coating:</strong>{' '}
           Magnifique, then Fritaire for rotisserie. <strong>Glass drawer + warranty:</strong>{' '}
@@ -1042,20 +1041,29 @@ export default function BestGlassAirFryerPage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="top-3-picks">Top 3 Shortlist — then all 10 detailed picks</h2>
+      <h2 className="article-h2" id="top-3-picks" title="Top 3 Shortlist — then all 10 detailed picks">Top 3 Shortlist — then all 10 detailed picks</h2>
       <p className="top3-sub">The three main USA answers: best controls, zero coating, best drawer. Eight true glass picks and two labelled ceramic alternatives follow in full.</p>
       <div className="top3-grid">
         {picks.slice(0, 3).map((pick, i) => (
           <div key={pick.id} className={`top3-card${i === 0 ? ' winner' : ''}`}>
-            {i === 0 ? <span className="top3-ribbon">Best Overall — No. 1 Pick</span> : null}
-            <span className="top3-rank">{pick.rank}</span>
+            <div className="top3-head">
+              <span className="top3-rank" title="Ranked pick — our score is on the right">Ranked #{i + 1}</span>
+              <span className="top3-head-score" aria-label={`Our score ${pick.score.toFixed(1)} out of 10`}>{pick.score.toFixed(1)}/10</span>
+            </div>
+            <img className="top3-image" src={pick.image} alt={pick.alt} title={pick.title} width={800} height={600} loading="eager" style={{ display: 'block', width: '100%', maxWidth: '100%', height: '220px', objectFit: 'contain', visibility: 'visible', opacity: 1, background: '#ffffff', border: '2px solid #17130f', padding: '0.5rem', margin: '0.25rem 0 1rem' }} />
             <p className="top3-badge">{pick.badge}</p>
             <h3 className="top3-title">{pick.name}</h3>
-            <img className="top3-image" src={pick.image} alt={pick.alt} title={pick.title} width={800} height={600} loading="eager" style={{ display: 'block', width: '100%', maxWidth: '100%', height: '220px', objectFit: 'contain', visibility: 'visible', opacity: 1, background: '#ffffff', border: '2px solid #17130f', padding: '0.5rem', margin: '0.25rem 0 1rem' }} />
-            <div className="top3-score"><ScoreBar score={pick.score} label="Our score" /></div>
-            <p className="top3-price">{pick.price}</p>
+            <div className="top3-chips">
+              <span>Glass</span>
+              <span>USA</span>
+              <span>Checked Dec 2026</span>
+            </div>
             <p className="top3-why"><strong>Buy this if</strong> {pick.buyIf}</p>
-            <div className="top3-buy"><BuyButton href={pick.href} big label={pick.buyLabel} /></div>
+            <p className="top3-skip"><strong>Skip this if</strong> {pick.skipIf}</p>
+            <div className="top3-foot">
+              <p className="top3-price">{pick.price}</p>
+              <div className="top3-buy"><BuyButton href={pick.href} label={pick.buyLabel} title={`Check the current Amazon price for ${pick.name} — opens Amazon in a new tab (affiliate link)`} /></div>
+            </div>
             <Link className="top3-review-link" href={`#${pick.id}`}>Read the full review →</Link>
           </div>
         ))}
@@ -1073,7 +1081,7 @@ export default function BestGlassAirFryerPage() {
       </p>
 
       <nav className="toc" aria-label="In this article">
-        <h2 className="article-h4" style={{ marginTop: 0 }}>In this article</h2>
+        <h2 className="article-h4" style={{ marginTop: 0 }} title="In this article">In this article</h2>
         <ol>
           <li><Link href="#glass-truth">Glass truth — true glass vs window vs ceramic</Link></li>
           <li><Link href="#how-we-ranked">How we ranked them — and what we did not test</Link></li>
@@ -1088,7 +1096,7 @@ export default function BestGlassAirFryerPage() {
         </ol>
       </nav>
 
-      <h2 className="article-h2" id="glass-truth">Glass truth — three products, one name</h2>
+      <h2 className="article-h2" id="glass-truth" title="Glass truth — three products, one name">Glass truth — three products, one name</h2>
       <p>
         <strong>True glass vessel:</strong> food cooks in a borosilicate or tempered glass
         container, basket or bowl. Still check the crisper plate inside. Magnifique and
@@ -1121,7 +1129,7 @@ export default function BestGlassAirFryerPage() {
         ceramic only, or glass at any price — is an informed one.
       </p>
 
-      <h2 className="article-h2" id="how-we-ranked">How we ranked them — and what we did not test</h2>
+      <h2 className="article-h2" id="how-we-ranked" title="How we ranked them — and what we did not test">How we ranked them — and what we did not test</h2>
       <div className="honesty-box">
         <p>
           <strong>Honest method:</strong> we did not lab-test these fryers and we do not claim
@@ -1144,14 +1152,14 @@ export default function BestGlassAirFryerPage() {
         bad buy, and so is the reverse.
       </p>
 
-      <h2 className="article-h2" id="comparison-table">Comparison table — materials, watts, electricity, price</h2>
+      <h2 className="article-h2" id="comparison-table" title="Comparison table — materials, watts, electricity, price">Comparison table — materials, watts, electricity, price</h2>
       <p>
         Read the materials column first. It is the column rival guides blur. Electricity is a
         30-minute cook at 18.2¢/kWh with a 75% duty-cycle planning estimate — formula and
         caveats in the electricity section below.
       </p>
       <div style={{ overflowX: 'auto' }}>
-        <table className="article-table" aria-label="Best glass air fryer comparison table">
+        <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Best glass air fryer comparison table">
           <thead>
             <tr><th>Model</th><th>Food-contact materials</th><th>Capacity</th><th>Watts</th><th>Electricity / 30 min</th><th>Price checked Dec 2026</th><th>Best for</th></tr>
           </thead>
@@ -1164,7 +1172,7 @@ export default function BestGlassAirFryerPage() {
       </div>
       <p>Quart size is bowl volume, not dinner size. A 5-qt Fritaire rotisserie bird is 1.5 lb; a 4-qt Crispi bird is 3–4 lb. Shape and surface decide dinner.</p>
 
-      <h2 className="article-h2" id="picks">All 10 picks in detail — 8 true glass, 2 ceramic alternatives</h2>
+      <h2 className="article-h2" id="picks" title="All 10 picks in detail — 8 true glass, 2 ceramic alternatives">All 10 picks in detail — 8 true glass, 2 ceramic alternatives</h2>
       <p>
         USA models, USA prices in dollars, checked 19–23 Dec 2026. Direct Amazon links use
         verified ASINs only with our affiliate tag; Magnifique and Typhur use tagged search
@@ -1174,7 +1182,7 @@ export default function BestGlassAirFryerPage() {
       </p>
       {picks.map((pick) => <PickSection key={pick.id} pick={pick} />)}
 
-      <h2 className="article-h2" id="electricity">Electricity cost — pennies per cook, batches decide</h2>
+      <h2 className="article-h2" id="electricity" title="Electricity cost — pennies per cook, batches decide">Electricity cost — pennies per cook, batches decide</h2>
       <p>
         Formula: kWh = (watts ÷ 1,000) × hours × duty cycle; cost = kWh × your price per kWh.
         We use 18.2¢/kWh, the rounded US residential average from EIA December 2026 data
@@ -1200,9 +1208,9 @@ export default function BestGlassAirFryerPage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="cooking-times">Cooking times — amount beats brand</h2>
+      <h2 className="article-h2" id="cooking-times" title="Cooking times — amount beats brand">Cooking times — amount beats brand</h2>
       <div style={{ overflowX: 'auto' }}>
-        <table className="article-table" aria-label="Glass air fryer cooking times by food and amount">
+        <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Glass air fryer cooking times by food and amount">
           <thead><tr><th>Food</th><th>Small load</th><th>Big load</th><th>Finish check</th></tr></thead>
           <tbody>
             <tr><th scope="row">Chicken breast</th><td>1 breast 15–20 min</td><td>5–6 breasts 20–25 min</td><td>165°F inside</td></tr>
@@ -1236,7 +1244,7 @@ export default function BestGlassAirFryerPage() {
         <Link href="/compare" className="font-bold text-ink underline underline-offset-4 hover:text-accent">Compare Air Fryers</Link>.
       </p>
 
-      <h2 className="article-h2" id="how-to-use">How to use a glass air fryer — safe guide for every pick</h2>
+      <h2 className="article-h2" id="how-to-use" title="How to use a glass air fryer — safe guide for every pick">How to use a glass air fryer — safe guide for every pick</h2>
       <p>
         Every pick above also carries its own step-by-step How to Use list in its review.
         These are the rules that apply to all of them, glass and the two ceramic alternatives
@@ -1262,7 +1270,7 @@ export default function BestGlassAirFryerPage() {
         chicken for guests.
       </p>
 
-      <h2 className="article-h2" id="glass-safety">Glass safety and cleaning checklist</h2>
+      <h2 className="article-h2" id="glass-safety" title="Glass safety and cleaning checklist">Glass safety and cleaning checklist</h2>
       <ol>
         <li><strong>Inspect rims and bases</strong> before cooking. Chips, deep scratches and cracks retire the container — do not cook in damaged glass.</li>
         <li><strong>Mitts, two hands, heatproof landing spot</strong> every time. Glass exteriors reach about 280°F and stay hot 5–10 minutes.</li>
@@ -1280,7 +1288,7 @@ export default function BestGlassAirFryerPage() {
         regulator before buying any used glass fryer, and never buy chipped glass second-hand.
       </p>
 
-      <h2 className="article-h2" id="what-not-to-buy">What not to buy — traps we excluded</h2>
+      <h2 className="article-h2" id="what-not-to-buy" title="What not to buy — traps we excluded">What not to buy — traps we excluded</h2>
       <ul>
         <li><strong>Instant Vortex Plus ClearCook:</strong> PTFE basket with a window, listed by rivals as PFAS-free glass. It is neither.</li>
         <li><strong>Philips window models (USA):</strong> mostly PTFE baskets, PFOA-free wording only. The ceramic Philips is an EU model.</li>
@@ -1294,7 +1302,7 @@ export default function BestGlassAirFryerPage() {
       <h2 className="article-h2" id="faq">FAQ</h2>
       <Faq items={faqs} />
 
-      <h2 className="article-h2" id="final-verdict">Final verdict</h2>
+      <h2 className="article-h2" id="final-verdict" title="Final verdict">Final verdict</h2>
       <div className="verdict-box">
         <p>
           Buy the <strong>Ninja Crispi Pro</strong> if you want the best glass cooking with real
@@ -1311,7 +1319,7 @@ export default function BestGlassAirFryerPage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="sources">Sources and method</h2>
+      <h2 className="article-h2" id="sources" title="Sources and method">Sources and method</h2>
       <p>
         Research checked 23 Dec 2026: competitor glass and non-toxic guides; official maker,
         support and manual sources for Ninja Crispi FN101, AS101 and DD101, Fritaire, Cuisinart

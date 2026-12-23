@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getProduct, getBuyUrl, PRICE_NOTE, type AirFryer, type Region } from '@/data/airfryers';
 import { siteMetadata, faqJsonLd } from '@/lib/seo';
-import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton } from '@/components/ui';
+import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton, AwardBuyBox } from '@/components/ui';
 import { Faq } from '@/components/Faq';
 import './article.css';
 
@@ -106,30 +106,24 @@ function ArticleImage({ alt, title, src, priority }: { alt: string; title: strin
 
 function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
   return (
-    <div className="pros-cons" aria-label="Pros and cons">
-      <div className="pros-box">
-        <h4>Pros</h4>
-        <ul>
-          {pros.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="cons-box">
-        <h4>Cons</h4>
-        <ul>
-          {cons.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      </div>
+    <div className="pros-cons pc-d3" aria-label="Pros and cons" title="Pros and cons" style={{ display: 'grid', gap: '1.125rem', alignItems: 'start' }}>
+      <section className="pros-box pc-d3-box" title="Pros — the good stuff" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✓</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#15803d', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Pros</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The good stuff</p></div><span title={`${pros.length} ${pros.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#16a34a', border: '1.5px solid #16a34a', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{pros.length} {pros.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#16a34a', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{pros.map((p) => <li key={p} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span style={{ minWidth: 0 }}>{p}</span></li>)}</ul>
+      </section>
+      <section className="cons-box pc-d3-box" title="Cons — the trade-offs" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✕</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#b91c1c', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Cons</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The trade-offs</p></div><span title={`${cons.length} ${cons.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#dc2626', border: '1.5px solid #dc2626', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{cons.length} {cons.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#dc2626', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{cons.map((c) => <li key={c} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span style={{ minWidth: 0 }}>{c}</span></li>)}</ul>
+      </section>
     </div>
   );
 }
 
 function SpecTable({ specs }: { specs: { label: string; value: string }[] }) {
   return (
-    <table className="article-table" aria-label="Specifications">
+    <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Specifications">
       <tbody>
         {specs.map((s) => (
           <tr key={s.label}>
@@ -167,17 +161,18 @@ function BuyBox({ slug, price, region }: { slug: string; price: string; region: 
   const p = getProduct(slug);
   if (!p) return null;
   return (
-    <>
-    <div className="buy-box" aria-label={`Buy ${p.name}`}>
-      <span className="buy-price" aria-label={`Price ${price}`}>
-        {price}
-      </span>
-      <BuyButton href={getBuyUrl(p, region)} big label="Check Price on Amazon" />
-    </div>
-    <p className="buy-note">
-      Checked Dec 2026 — check current price on Amazon. Prices are Dec 2026 snapshots, not live checkout prices.
-    </p>
-    </>
+    <AwardBuyBox
+      name={p.name}
+      badge={p.badge ?? p.bestFor}
+      score={p.rating}
+      summary={p.summary}
+      price={price}
+      priceLabel={`Price · ${region === 'uk' ? 'UK' : 'USA'} · checked Dec 2026`}
+      href={getBuyUrl(p, region)}
+      note="As an Amazon Associate, we earn from qualifying purchases. Checked Dec 2026 — check current price on Amazon. Prices are Dec 2026 snapshots, not live checkout prices."
+      reviewHref={`/reviews/${p.slug}`}
+      reviewLabel={`Read the full ${p.name} review`}
+    />
   );
 }
 
@@ -207,11 +202,11 @@ function TopPickCard({
   winner?: boolean;
 }) {
   return (
-    <div className={`top3-card${winner ? ' winner' : ''}`} aria-label={`${rank} ${product.name}`}>
-      {winner && <span className="top3-ribbon">Best Overall — No. 1 Pick</span>}
-      <span className="top3-rank" aria-label={`Rank ${rank}`}>
-        {rank}
-      </span>
+    <div className={`top3-card${winner ? ' winner' : ''}`} aria-label={`${rank} ${product.name}`} title="Top 3 pick — hover the photo, score and price for details">
+      <div className="top3-head">
+        <span className="top3-rank" title={`Ranked #${rank} in this guide — our score is on the right`} aria-label={`Ranked #${rank}`}>Ranked #{rank}</span>
+        <span className="top3-head-score" aria-label={`Our score ${product.rating.toFixed(1)} out of 10`}>{product.rating.toFixed(1)}/10</span>
+      </div>
       {image ? (
         <img className="top3-image" src={image} alt={alt} title={title} width={1200} height={800} loading="lazy" />
       ) : (
@@ -221,17 +216,19 @@ function TopPickCard({
       )}
       <p className="top3-badge">{badge}</p>
       <h3 className="top3-title">{product.name}</h3>
-      <div className="top3-score">
-        <ScoreBar score={product.rating} label="Our score" />
+      <div className="top3-chips">
+        <span>{product.capacity}</span>
+        <span>{product.power}</span>
+        <span>Checked Dec 2026</span>
       </div>
-      <p className="top3-price" aria-label={`Price ${price}`}>
-        {price}
-      </p>
       <p className="top3-why">{why}</p>
-      <div className="top3-buy">
-        <BuyButton href={getBuyUrl(product, region)} big label="Check Price on Amazon" />
+      <div className="top3-foot">
+        <p className="top3-price" aria-label={`Price ${price}`}>{price}</p>
+        <div className="top3-buy">
+          <BuyButton href={getBuyUrl(product, region)} label="Check Price on Amazon" title={`Check the current Amazon price for ${product.name} — opens Amazon in a new tab (affiliate link)`} />
+        </div>
       </div>
-      <Link className="top3-review-link" href={anchor}>
+      <Link className="top3-review-link" href={anchor} title="Read the full detailed review of this air fryer below">
         Read the full review →
       </Link>
     </div>
@@ -374,7 +371,7 @@ export default function BestNinjaArticlePage() {
       </p>
 
       <div className="verdict-box" aria-label="Verdict">
-        <h2 className="article-h3" style={{ marginTop: 0 }}>
+        <h2 className="article-h3" style={{ marginTop: 0 }} title="The verdict — in 100 words">
           The verdict — in 100 words
         </h2>
         <p>
@@ -391,7 +388,7 @@ export default function BestNinjaArticlePage() {
       </div>
 
       <nav className="toc" aria-label="In this article">
-        <h2 className="article-h4" style={{ marginTop: 0 }}>
+        <h2 className="article-h4" style={{ marginTop: 0 }} title="In this article">
           In this article
         </h2>
         <ol>
@@ -452,7 +449,7 @@ export default function BestNinjaArticlePage() {
         </ol>
       </nav>
 
-      <h2 className="article-h2" id="how-we-ranked">
+      <h2 className="article-h2" id="how-we-ranked" title="How we ranked them — and what we did not test">
         How we ranked them — and what we did not test
       </h2>
       <p>
@@ -491,7 +488,7 @@ export default function BestNinjaArticlePage() {
       </p>
 
       <div className="honesty-box" aria-label="What we did not test">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="What we did not test — and what we could not verify">
           What we did not test — and what we could not verify
         </h3>
         <p>
@@ -508,7 +505,7 @@ export default function BestNinjaArticlePage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="why-ninja">
+      <h2 className="article-h2" id="why-ninja" title="Why Ninja? What the brand gets right — and wrong">
         Why Ninja? What the brand gets right — and wrong
       </h2>
       <p>
@@ -538,10 +535,10 @@ export default function BestNinjaArticlePage() {
         should go into with your eyes open, which is what the rest of this article is for.
       </p>
 
-      <h2 className="article-h2" id="quick-picks">
+      <h2 className="article-h2" id="quick-picks" title="Quick picks — all 8 Ninja air fryers">
         Quick picks — all 8 Ninja air fryers
       </h2>
-      <table className="article-table" aria-label="Quick picks — all 8 Ninja air fryers">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Quick picks — all 8 Ninja air fryers">
         <thead>
           <tr>
             <th>#</th>
@@ -628,7 +625,7 @@ export default function BestNinjaArticlePage() {
         below before you read the reviews — it will save you reading eight of them.
       </p>
 
-      <h2 className="article-h2" id="top-3-picks">
+      <h2 className="article-h2" id="top-3-picks" title="Top 3 Picks — our favourites at a glance">
         Top 3 Picks — our favourites at a glance
       </h2>
       <div className="top3-grid">
@@ -671,14 +668,14 @@ export default function BestNinjaArticlePage() {
         />
       </div>
 
-      <h2 className="article-h2" id="which-should-you-buy">
+      <h2 className="article-h2" id="which-should-you-buy" title="Which Ninja is right for you?">
         Which Ninja is right for you?
       </h2>
       <p>
         Eight Ninjas is too many to choose between by staring at a list. Answer these five
         questions in order and you will land on one — usually in under a minute.
       </p>
-      <h3 className="article-h3">1. How many people do you cook for?</h3>
+      <h3 className="article-h3" title="1. How many people do you cook for?">1. How many people do you cook for?</h3>
       <p>
         One or two people: a single basket is enough, and a dual-zone is money and worktop
         spent on a second drawer you will rarely use — buy the AF141 in the USA ($89.99) or
@@ -687,7 +684,7 @@ export default function BestNinjaArticlePage() {
         USA. Five or more: dual-zone only. A single basket means cooking in shifts, and
         shifts mean the second batch is ready after the first has gone cold.
       </p>
-      <h3 className="article-h3">2. How much can you spend?</h3>
+      <h3 className="article-h3" title="2. How much can you spend?">2. How much can you spend?</h3>
       <p>
         Under £100 / $100: in the USA, the AF141 at $89.99 is the only top-tier Ninja at
         this price — it is also the best value on this page. In the UK there is no current
@@ -699,7 +696,7 @@ export default function BestNinjaArticlePage() {
         or wait for its next offer — and the Crispi Pro at $249.95 if glass matters.
       </p>
       <BuyBox slug="ninja-air-fryer-pro-af141" price="$89.99" region="us" />
-      <h3 className="article-h3">3. How wide is your worktop?</h3>
+      <h3 className="article-h3" title="3. How wide is your worktop?">3. How wide is your worktop?</h3>
       <p>
         Measure before you buy — this is the question most buyers skip, and the one that
         causes the most returns. The AF400UK is 41.5 cm wide and needs that much clear
@@ -711,7 +708,7 @@ export default function BestNinjaArticlePage() {
         If you cannot give a dual-zone its width, buy the SL400UK, not a smaller single
         basket you will outgrow.
       </p>
-      <h3 className="article-h3">4. Do you cook a main and a side together?</h3>
+      <h3 className="article-h3" title="4. Do you cook a main and a side together?">4. Do you cook a main and a side together?</h3>
       <p>
         If the answer is yes most nights, buy a dual-zone — the AF400UK, SL400UK or DZ901 —
         and do not let a single basket talk you out of it. Sync / Smart Finish is the
@@ -721,7 +718,7 @@ export default function BestNinjaArticlePage() {
         less. The AF141 and the AF181 are the single-basket answers on this page.
       </p>
       <BuyBox slug="ninja-foodi-max-dual-af400uk" price="£236.99" region="uk" />
-      <h3 className="article-h3">5. Basket or glass — do you care about nonstick coating?</h3>
+      <h3 className="article-h3" title="5. Basket or glass — do you care about nonstick coating?">5. Basket or glass — do you care about nonstick coating?</h3>
       <p>
         If you do not care, buy a basket model — they are cheaper, lighter, simpler, and
         they crisp better. If you want no coated cooking surface at all, the Crispi line is
@@ -732,7 +729,7 @@ export default function BestNinjaArticlePage() {
         and the FN101’s preset-only temperatures catch people out.
       </p>
 
-      <h2 className="article-h2">UK reviews</h2>
+      <h2 className="article-h2" title="UK reviews">UK reviews</h2>
 
       {/* ── UK 01 Ninja AF400UK ── */}
       <section id="ninja-af400uk" aria-label="UK 01 Ninja AF400UK review" title="Ninja AF400UK review — Best Ninja Air Fryer UK 2027">
@@ -741,7 +738,7 @@ export default function BestNinjaArticlePage() {
             <span className="rank-big" aria-label="Rank 01">01</span>
             <div>
               <p className="eyebrow text-accent">Best Overall — UK · Mumsnet’s pick</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Foodi Max Dual Zone AF400UK">
                 Ninja Foodi Max Dual Zone AF400UK
               </h2>
               <p className="text-neutral-600">
@@ -825,9 +822,6 @@ export default function BestNinjaArticlePage() {
             41.5 cm of clear worktop, who should buy the SL400UK below.
           </p>
           <BuyBox slug="ninja-foodi-max-dual-af400uk" price="£236.99" region="uk" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-foodi-max-dual-af400uk">Read the full AF400UK review →</Link>
-          </p>
         </div>
       </section>
 
@@ -838,7 +832,7 @@ export default function BestNinjaArticlePage() {
             <span className="rank-big" aria-label="Rank 02">02</span>
             <div>
               <p className="eyebrow text-accent">Best for Narrow Kitchens — UK · BBC Good Food’s pick</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Double Stack XL SL400UK">
                 Ninja Double Stack XL SL400UK
               </h2>
               <p className="text-neutral-600">
@@ -920,9 +914,6 @@ export default function BestNinjaArticlePage() {
             should buy the AF400UK above.
           </p>
           <BuyBox slug="ninja-double-stack-xl-sl400uk" price="£229" region="uk" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-double-stack-xl-sl400uk">Read the full SL400UK review →</Link>
-          </p>
         </div>
       </section>
 
@@ -933,7 +924,7 @@ export default function BestNinjaArticlePage() {
             <span className="rank-big" aria-label="Rank 03">03</span>
             <div>
               <p className="eyebrow text-accent">Best Small Ninja — UK · Looks discontinued</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Air Fryer AF160UK">
                 Ninja Air Fryer AF160UK
               </h2>
               <p className="text-neutral-600">
@@ -1003,13 +994,10 @@ export default function BestNinjaArticlePage() {
             anyone paying over £120 for it — buy the AF140UK instead.
           </p>
           <BuyBox slug="ninja-af160uk" price="~£99" region="uk" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-af160uk">Read the full AF160UK review →</Link>
-          </p>
         </div>
       </section>
 
-      <h2 className="article-h2">USA reviews</h2>
+      <h2 className="article-h2" title="USA reviews">USA reviews</h2>
 
       {/* ── USA 04 Ninja AF141 ── */}
       <section id="ninja-af141" aria-label="USA 04 Ninja AF141 review" title="Ninja AF141 review — Best Ninja Air Fryer USA 2027">
@@ -1018,7 +1006,7 @@ export default function BestNinjaArticlePage() {
             <span className="rank-big" aria-label="Rank 04">04</span>
             <div>
               <p className="eyebrow text-accent">Best Value — USA · Wirecutter’s top pick</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Air Fryer Pro AF141">
                 Ninja Air Fryer Pro AF141
               </h2>
               <p className="text-neutral-600">
@@ -1096,9 +1084,6 @@ export default function BestNinjaArticlePage() {
             anyone who needs 450°F Max Crisp, who should buy the AF181.
           </p>
           <BuyBox slug="ninja-air-fryer-pro-af141" price="$89.99" region="us" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-air-fryer-pro-af141">Read the full AF141 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1109,7 +1094,7 @@ export default function BestNinjaArticlePage() {
             <span className="rank-big" aria-label="Rank 05">05</span>
             <div>
               <p className="eyebrow text-accent">Best Big Single Basket — USA · Good Housekeeping’s pick</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Air Fryer Pro XL AF181">
                 Ninja Air Fryer Pro XL AF181
               </h2>
               <p className="text-neutral-600">
@@ -1183,9 +1168,6 @@ export default function BestNinjaArticlePage() {
             should buy the AF141.
           </p>
           <BuyBox slug="ninja-air-fryer-pro-xl-af181" price="$119.99" region="us" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-air-fryer-pro-xl-af181">Read the full AF181 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1196,7 +1178,7 @@ export default function BestNinjaArticlePage() {
             <span className="rank-big" aria-label="Rank 06">06</span>
             <div>
               <p className="eyebrow text-accent">Best Dual-Zone — USA · The family pick</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja DualZone DZ901">
                 Ninja DualZone DZ901
               </h2>
               <p className="text-neutral-600">
@@ -1270,9 +1252,6 @@ export default function BestNinjaArticlePage() {
             ratings, who should buy the AF141 and wait for the DZ901’s evidence to grow.
           </p>
           <BuyBox slug="ninja-dualzone-dz901" price="$199.99" region="us" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-dualzone-dz901">Read the full DZ901 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1283,7 +1262,7 @@ export default function BestNinjaArticlePage() {
             <span className="rank-big" aria-label="Rank 07">07</span>
             <div>
               <p className="eyebrow text-accent">Best Portable Glass — USA · PFAS/PTFE-free</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Crispi FN101">
                 Ninja Crispi FN101
               </h2>
               <p className="text-neutral-600">
@@ -1351,9 +1330,6 @@ export default function BestNinjaArticlePage() {
             follows recipes by temperature — buy the Crispi Pro below.
           </p>
           <BuyBox slug="ninja-crispi-fn101" price="$159.99" region="us" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-crispi-fn101">Read the full Crispi FN101 review →</Link>
-          </p>
         </div>
       </section>
 
@@ -1364,7 +1340,7 @@ export default function BestNinjaArticlePage() {
             <span className="rank-big" aria-label="Rank 08">08</span>
             <div>
               <p className="eyebrow text-accent">Best Glass, Family Size — USA · Serious Eats’ favourite</p>
-              <h2 className="article-h3" style={{ marginTop: '0.5rem' }}>
+              <h2 className="article-h3" style={{ marginTop: '0.5rem' }} title="Ninja Crispi Pro AS101">
                 Ninja Crispi Pro AS101
               </h2>
               <p className="text-neutral-600">
@@ -1439,13 +1415,10 @@ export default function BestNinjaArticlePage() {
             crispness per dollar, who should buy the AF141.
           </p>
           <BuyBox slug="ninja-crispi-pro-as101" price="$249.95" region="us" />
-          <p className="mt-3 text-sm">
-            <Link href="/reviews/ninja-crispi-pro-as101">Read the full Crispi Pro review →</Link>
-          </p>
         </div>
       </section>
 
-      <h2 className="article-h2" id="ninja-vs-cosori">
+      <h2 className="article-h2" id="ninja-vs-cosori" title="Ninja vs Cosori — which brand should you buy?">
         Ninja vs Cosori — which brand should you buy?
       </h2>
       <p>
@@ -1453,7 +1426,7 @@ export default function BestNinjaArticlePage() {
         that beats Ninja anywhere that matters. The short answer: buy Ninja for dual-zone
         and crispness, buy Cosori for a quiet single drawer under £100 / $100.
       </p>
-      <table className="article-table" aria-label="Ninja vs Cosori">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Ninja vs Cosori">
         <thead>
           <tr>
             <th></th>
@@ -1516,7 +1489,7 @@ export default function BestNinjaArticlePage() {
       </p>
       <BuyBox slug="ninja-air-fryer-pro-af141" price="$89.99" region="us" />
 
-      <h2 className="article-h2" id="ninja-vs-philips">
+      <h2 className="article-h2" id="ninja-vs-philips" title="Ninja vs Philips — which brand should you buy?">
         Ninja vs Philips — which brand should you buy?
       </h2>
       <p>
@@ -1538,14 +1511,14 @@ export default function BestNinjaArticlePage() {
         .
       </p>
 
-      <h2 className="article-h2" id="common-problems">
+      <h2 className="article-h2" id="common-problems" title="Common problems &amp; honest warnings">
         Common problems &amp; honest warnings
       </h2>
       <p>
         Every Ninja on this page has a real problem, and this is the section other roundups
         skip. Read it before you buy, not after.
       </p>
-      <h3 className="article-h3">Coating peeling — AF400UK and AF181</h3>
+      <h3 className="article-h3" title="Coating peeling — AF400UK and AF181">Coating peeling — AF400UK and AF181</h3>
       <p>
         Owner reports describe the AF400UK’s crisper-plate coating peeling after about 18
         months, and drawer coating scratches are the top critical-review theme for the
@@ -1555,7 +1528,7 @@ export default function BestNinjaArticlePage() {
         the basket. If the coating is already peeling or flaking into food, replace the
         plate — Ninja sells replacements — and do not keep cooking on it.
       </p>
-      <h3 className="article-h3">Runs hot — AF141 and AF181</h3>
+      <h3 className="article-h3" title="Runs hot — AF141 and AF181">Runs hot — AF141 and AF181</h3>
       <p>
         Wirecutter found the AF141 overshooting to about 430°F at max, and TechGearLab
         measured the AF181 at 410.3°F on a 400°F setpoint — salmon dried out in their test.
@@ -1563,7 +1536,7 @@ export default function BestNinjaArticlePage() {
         check food a few minutes early. This is not a defect. It is how these machines are
         calibrated, and once you know it, it stops being a problem.
       </p>
-      <h3 className="article-h3">Uneven cooking — SL400UK</h3>
+      <h3 className="article-h3" title="Uneven cooking — SL400UK">Uneven cooking — SL400UK</h3>
       <p>
         Uneven cooking is the recurring owner complaint for the SL400UK, and it is the
         reason it scores 9.2 and not 9.4. [Buyer reviews] Shake and rotate more than the
@@ -1571,7 +1544,7 @@ export default function BestNinjaArticlePage() {
         rack out. If you will not do that, buy the AF400UK. The experts’ 5/5 scores were
         earned by testers who shook and rotated; owners who do not, get uneven food.
       </p>
-      <h3 className="article-h3">The 400°F cap — DZ901</h3>
+      <h3 className="article-h3" title="The 400°F cap — DZ901">The 400°F cap — DZ901</h3>
       <p>
         Max 400°F per the Amazon listing, with the full temperature range not published by
         Ninja. [Manufacturer spec] That is fine for almost everything — chips, chicken,
@@ -1579,7 +1552,7 @@ export default function BestNinjaArticlePage() {
         thermometer, which the DZ550 and DZ950 have. If 450°F matters to you, buy the AF181
         instead and give up the second zone.
       </p>
-      <h3 className="article-h3">No window, no shake reminder — almost all of them</h3>
+      <h3 className="article-h3" title="No window, no shake reminder — almost all of them">No window, no shake reminder — almost all of them</h3>
       <p>
         No Ninja basket model on this page has a viewing window — you open the drawer to
         check — and most have no shake or turn reminder. The AF400UK, AF160UK, AF141, AF181
@@ -1587,7 +1560,7 @@ export default function BestNinjaArticlePage() {
         you watch food cook through glass. If a window matters to you, the Instant Vortex
         Plus line has one, and it is the honest alternative to a Ninja for that buyer.
       </p>
-      <h3 className="article-h3">Size, weight and noise</h3>
+      <h3 className="article-h3" title="Size, weight and noise">Size, weight and noise</h3>
       <p>
         The AF400UK is 41.5 cm wide and 8.8 kg. The SL400UK is 10.3 kg. The DZ901 is 19.4
         lb. The AF400UK measured 60.7dB in TechRadar’s test, and the AF141’s fan is
@@ -1596,7 +1569,7 @@ export default function BestNinjaArticlePage() {
         buy it. A Ninja you have to lift in and out of a cupboard is a Ninja you will stop
         using.
       </p>
-      <h3 className="article-h3">The AF160UK is going away</h3>
+      <h3 className="article-h3" title="The AF160UK is going away">The AF160UK is going away</h3>
       <p>
         Ninja UK no longer lists the AF160UK, retailers show it out of stock, and the model
         Ninja now sells in its place is the AF140UK (4.7L). Do not pay a premium for a
@@ -1605,10 +1578,10 @@ export default function BestNinjaArticlePage() {
         it was current. At about £99 it is fairly priced. Above £120, buy the AF140UK.
       </p>
 
-      <h2 className="article-h2" id="size-guide">
+      <h2 className="article-h2" id="size-guide" title="What size Ninja do I need?">
         What size Ninja do I need?
       </h2>
-      <table className="article-table" aria-label="Ninja size guide">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Ninja size guide">
         <thead>
           <tr>
             <th>Household</th>
@@ -1648,10 +1621,10 @@ export default function BestNinjaArticlePage() {
         kitchen is the wrong size whatever the table says.
       </p>
 
-      <h2 className="article-h2" id="dual-vs-single">
+      <h2 className="article-h2" id="dual-vs-single" title="Dual vs single — and basket vs glass">
         Dual vs single — and basket vs glass
       </h2>
-      <h3 className="article-h3">Dual vs single</h3>
+      <h3 className="article-h3" title="Dual vs single">Dual vs single</h3>
       <p>
         A dual-zone earns its money when you cook a main and a side together most nights.
         Sync / Smart Finish finishes both at the same time, which no single basket can do,
@@ -1663,7 +1636,7 @@ export default function BestNinjaArticlePage() {
         empty four nights out of five, buy the AF141 or the AF181 and spend the difference
         on food.
       </p>
-      <h3 className="article-h3">Basket vs glass — the Crispi decision</h3>
+      <h3 className="article-h3" title="Basket vs glass — the Crispi decision">Basket vs glass — the Crispi decision</h3>
       <p>
         Basket fryers crisp better, cost less, weigh less and have fewer parts. Glass
         fryers — the Crispi FN101 and Crispi Pro — do three things no basket fryer does:
@@ -1677,7 +1650,7 @@ export default function BestNinjaArticlePage() {
         Buy a basket because you want the crispiest food for the least money.
       </p>
 
-      <h2 className="article-h2" id="running-cost">
+      <h2 className="article-h2" id="running-cost" title="Electricity cost — per cook, per model">
         Electricity cost — per cook, per model
       </h2>
       <p>
@@ -1687,7 +1660,7 @@ export default function BestNinjaArticlePage() {
         prices use the Ofgem cap of 26.32p per kWh (Oct–Dec 2026). USA prices use the EIA
         average of 18.16 cents per kWh (Aug 2026).
       </p>
-      <table className="article-table" aria-label="Running cost per model">
+      <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Running cost per model">
         <thead>
           <tr>
             <th>Air fryer</th>
@@ -1718,7 +1691,7 @@ export default function BestNinjaArticlePage() {
         2,470W is a heavy load, and it should not share a socket with a kettle.
       </p>
 
-      <h2 className="article-h2" id="how-to-clean">
+      <h2 className="article-h2" id="how-to-clean" title="How to clean a Ninja">
         How to clean a Ninja
       </h2>
       <p>
@@ -1741,7 +1714,7 @@ export default function BestNinjaArticlePage() {
         .
       </p>
 
-      <h2 className="article-h2" id="how-to-buy">
+      <h2 className="article-h2" id="how-to-buy" title="How to buy — and the model-number traps">
         How to buy — and the model-number traps
       </h2>
       <p>
@@ -1771,12 +1744,12 @@ export default function BestNinjaArticlePage() {
       </p>
       <BuyBox slug="ninja-foodi-max-dual-af400uk" price="£236.99" region="uk" />
 
-      <h2 className="article-h2" id="faq">
+      <h2 className="article-h2" id="faq" title="Frequently asked questions">
         Frequently asked questions
       </h2>
       <Faq items={faqs} withJsonLd={false} />
 
-      <h2 className="article-h2" id="final-verdict">
+      <h2 className="article-h2" id="final-verdict" title="Final verdict">
         Final verdict
       </h2>
       <p>
@@ -1808,7 +1781,7 @@ export default function BestNinjaArticlePage() {
       <p className="text-sm text-neutral-500">{PRICE_NOTE}</p>
 
       <div className="honesty-box" aria-label="About this review">
-        <h3 className="article-h4" style={{ marginTop: 0 }}>
+        <h3 className="article-h4" style={{ marginTop: 0 }} title="About this review">
           About this review
         </h3>
         <p>
@@ -1824,7 +1797,7 @@ export default function BestNinjaArticlePage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="sources">
+      <h2 className="article-h2" id="sources" title="Sources">
         Sources
       </h2>
       <p className="text-sm leading-relaxed text-neutral-600">

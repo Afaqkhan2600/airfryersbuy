@@ -4,7 +4,7 @@ import { airfryers, getBuyUrl, getPrice, PRICE_NOTE, type AirFryer } from '@/dat
 import { faqJsonLd, productJsonLd, siteMetadata } from '@/lib/seo';
 import { ProsCons, VerdictBox } from '@/components/ComparisonTable';
 import { ProductPhoto } from '@/components/ProductCard';
-import { AffiliateNote, Breadcrumbs, BuyButton, RatingStars, ScoreBar } from '@/components/ui';
+import { AffiliateNote, AwardBuyBox, Breadcrumbs, BuyButton, RatingStars, ScoreBar } from '@/components/ui';
 import { Faq } from '@/components/Faq';
 
 // ADDITIVE-ONLY EXPANSION of the ranked DZ901 review (23 Dec 2026).
@@ -164,17 +164,17 @@ export default function Dz901ReviewPage() {
         )}
       </div>
 
-      <div className="mt-10 grid min-w-0 gap-8 border-2 border-ink bg-[#17130f] p-6 text-white shadow-[8px_8px_0_0_#c2410c] sm:p-8 md:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] md:items-center [&_.score-track]:bg-[#3a322b] [&_.eyebrow]:text-[#d8cfc4] [&_p]:text-[#d8cfc4]">
-        <div className="min-w-0 max-w-xl">
-          <ScoreBar score={product.rating} />
-          <p className="mt-4 text-base leading-relaxed text-[#d8cfc4]">{product.summary}</p>
-        </div>
-        <div className="flex w-full min-w-0 max-w-[420px] flex-col gap-2 md:justify-self-end">
-          <span className="eyebrow text-neutral-500">Price · {product.region === 'uk' ? 'UK' : 'USA'}</span>
-          <span className="display text-4xl text-white">{getPrice(product, product.region)}</span>
-          <BuyButton href={getBuyUrl(product, product.region)} big />
-          <AffiliateNote compact />
-        </div>
+      <div className="mt-4">
+        <AwardBuyBox
+          name={product.name}
+          badge={product.badge ?? product.bestFor}
+          score={product.rating}
+          summary={product.summary}
+          price={getPrice(product, product.region)}
+          priceLabel={`Price · ${product.region === 'uk' ? 'UK' : 'USA'} · checked Dec 2026`}
+          href={getBuyUrl(product, product.region)}
+          note="As an Amazon Associate, AirFryersBuy.com earns from qualifying purchases made through links on this page — at no extra cost to you. Prices checked Dec 2026 — check current price on Amazon."
+        />
       </div>
 
       <div className="mt-10">
@@ -202,15 +202,29 @@ export default function Dz901ReviewPage() {
       )}
 
       <h2 className="display mt-12 text-3xl">Pros &amp; Cons</h2>
-      <div className="mt-5 grid gap-8 md:grid-cols-2">
-        <div><h3 className="display text-2xl">Pros</h3><ul className="mt-4 space-y-3">{product.pros.map((x) => <li key={x} className="flex gap-3"><span className="font-black text-blue-600">✓</span><span>{x}</span></li>)}</ul></div>
-        <div><h3 className="display text-2xl">Cons</h3><ul className="mt-4 space-y-3">{product.cons.map((x) => <li key={x} className="flex gap-3"><span className="font-black text-red-600">✕</span><span>{x}</span></li>)}</ul></div>
-      </div>
-      <div className="mt-8 border-2 border-ink bg-[#17130f] p-6 text-center text-white shadow-[8px_8px_0_0_#c2410c]">
-        <p className="eyebrow text-[#d8cfc4]">Actual price checked 23 Dec 2026</p>
-        <p className="display mt-2 text-4xl text-white">$199.99</p>
-        <div className="mx-auto mt-4 max-w-md"><BuyButton href={getBuyUrl(product, product.region)} big /></div>
-        <div className="mt-3 [&_p]:text-[#d8cfc4]"><AffiliateNote compact /></div>
+      <div className="mt-5"><div className="pros-cons pc-d3" aria-label="Pros and cons" title="Pros and cons" style={{ display: 'grid', gap: '1.125rem', alignItems: 'start' }}>
+      <section className="pros-box pc-d3-box" title="Pros — the good stuff" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✓</span><div style={{ minWidth: 0 }}><h3 style={{ color: '#15803d', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Pros</h3><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The good stuff</p></div><span title={`${product.pros.length} ${product.pros.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#16a34a', border: '1.5px solid #16a34a', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{product.pros.length} {product.pros.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#16a34a', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{product.pros.map((p) => <li key={p} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span style={{ minWidth: 0 }}>{p}</span></li>)}</ul>
+      </section>
+      <section className="cons-box pc-d3-box" title="Cons — the trade-offs" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✕</span><div style={{ minWidth: 0 }}><h3 style={{ color: '#b91c1c', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Cons</h3><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The trade-offs</p></div><span title={`${product.cons.length} ${product.cons.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#dc2626', border: '1.5px solid #dc2626', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{product.cons.length} {product.cons.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#dc2626', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{product.cons.map((c) => <li key={c} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span style={{ minWidth: 0 }}>{c}</span></li>)}</ul>
+      </section>
+    </div></div>
+      <div className="mt-2">
+        <AwardBuyBox
+          name={product.name}
+          badge={product.badge ?? product.bestFor}
+          score={product.rating}
+          summary={product.summary}
+          price="$199.99"
+          priceLabel="Actual price checked 23 Dec 2026"
+          href={getBuyUrl(product, product.region)}
+          note="As an Amazon Associate, AirFryersBuy.com earns from qualifying purchases made through links on this page — at no extra cost to you. Prices checked Dec 2026 — check current price on Amazon."
+        />
       </div>
 
       <h2 className="display mt-12 text-3xl">Key Features</h2>
@@ -502,30 +516,30 @@ export default function Dz901ReviewPage() {
         price for it. Both of those you can decide before buying, which is exactly what this page is for.
       </P>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2">
-        <div className="border-2 border-ink bg-white p-6">
-          <h2 className="display text-2xl">Pros</h2>
-          <ul className="mt-4 space-y-3 leading-relaxed text-neutral-700">
-            <li>✓ Two sealed 5-qt baskets — main and side at different temperatures, finished together</li>
-            <li>✓ Smart Finish sync and Match Cook double batches, one press each</li>
-            <li>✓ Bigger baskets than the old DZ201 (2 × 5 qt vs 2 × 4 qt)</li>
-            <li>✓ Physical buttons and dial — no app, no menu-diving, greasy-hands friendly</li>
-            <li>✓ Low 12.6-inch height fits under wall cabinets</li>
-            <li>✓ Nonstick baskets and dishwasher-safe crisper plates</li>
+      <div className="pros-cons pc-d3 mt-12" aria-label="Pros and cons" title="Pros and cons" style={{ display: 'grid', gap: '1.125rem', alignItems: 'start' }}>
+        <section className="pros-box pc-d3-box" title="Pros — the good stuff" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✓</span><div style={{ minWidth: 0 }}><h2 style={{ color: '#15803d', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Pros</h2><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The good stuff</p></div><span title="6 points" style={{ marginLeft: 'auto', color: '#16a34a', border: '1.5px solid #16a34a', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>6 points</span></div><div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#16a34a', marginTop: '0.625rem' }} />
+          <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span>Two sealed 5-qt baskets — main and side at different temperatures, finished together</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span>Smart Finish sync and Match Cook double batches, one press each</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span>Bigger baskets than the old DZ201 (2 × 5 qt vs 2 × 4 qt)</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span>Physical buttons and dial — no app, no menu-diving, greasy-hands friendly</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span>Low 12.6-inch height fits under wall cabinets</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span>Nonstick baskets and dishwasher-safe crisper plates</span></li>
           </ul>
-        </div>
-        <div className="border-2 border-ink bg-white p-6">
-          <h2 className="display text-2xl">Cons</h2>
-          <ul className="mt-4 space-y-3 leading-relaxed text-neutral-700">
-            <li>✗ Wide, heavy, permanent counter resident — about 17 in across, 19 lb</li>
-            <li>✗ Each basket is narrow: no wide pizza, whole chicken is a squeeze</li>
-            <li>✗ 400°F ceiling on the listing; no thermometer, window or app</li>
-            <li>✗ Two fans are louder than one; no verified decibel figure</li>
-            <li>✗ Double the washing, and coating care decides year-two happiness</li>
-            <li>✗ New model: thin rating record, no independent lab test, 1-year warranty</li>
-            <li>✗ Price swings hard — $139.99 to $199.99 inside weeks</li>
+        </section>
+        <section className="cons-box pc-d3-box" title="Cons — the trade-offs" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✕</span><div style={{ minWidth: 0 }}><h2 style={{ color: '#b91c1c', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Cons</h2><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The trade-offs</p></div><span title="7 points" style={{ marginLeft: 'auto', color: '#dc2626', border: '1.5px solid #dc2626', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>7 points</span></div><div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#dc2626', marginTop: '0.625rem' }} />
+          <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span>Wide, heavy, permanent counter resident — about 17 in across, 19 lb</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span>Each basket is narrow: no wide pizza, whole chicken is a squeeze</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span>400°F ceiling on the listing; no thermometer, window or app</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span>Two fans are louder than one; no verified decibel figure</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span>Double the washing, and coating care decides year-two happiness</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span>New model: thin rating record, no independent lab test, 1-year warranty</span></li>
+            <li style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span>Price swings hard — $139.99 to $199.99 inside weeks</span></li>
           </ul>
-        </div>
+        </section>
       </div>
 
       <Photo

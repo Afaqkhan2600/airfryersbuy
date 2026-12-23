@@ -98,24 +98,34 @@ export default function BestAirFryersEuPage() {
       <AffiliateNote />
 
       {/* TOP 3 */}
-      <h2 className="display mt-12 text-3xl sm:text-5xl">Top 3 EU picks — then all 8 ranked</h2>
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
+      <h2 className="display mt-12 text-3xl sm:text-5xl" title="Top 3 EU picks — then all 8 ranked">Top 3 EU picks — then all 8 ranked</h2>
+      <div className="top3-grid mt-6">
         {top3.map((p, i) => (
-          <section key={p.slug} className="border-2 border-ink bg-white p-5 shadow-hard">
-            <p className="eyebrow text-accent">#{i + 1} · {p.badge}</p>
+          <section key={p.slug} className={`top3-card${i === 0 ? ' winner' : ''}`} aria-label={`${i + 1} ${p.name}`}>
+            <div className="top3-head">
+              <span className="top3-rank" title={`Ranked #${i + 1} in this guide — our score is on the right`} aria-label={`Ranked #${i + 1}`}>Ranked #{i + 1}</span>
+              <span className="top3-head-score" aria-label={`Our score ${p.rating.toFixed(1)} out of 10`}>{p.rating.toFixed(1)}/10</span>
+            </div>
             {p.image && (
               <Link href={`/reviews/${p.slug}`} aria-label={`${p.name} — read the full review`}>
-                <img src={p.image} alt={p.name} title={p.name} loading={i === 0 ? 'eager' : 'lazy'} className="mt-4 h-44 w-full object-contain" />
+                <img src={p.image} alt={p.name} title={p.name} loading={i === 0 ? 'eager' : 'lazy'} className="top3-image" />
               </Link>
             )}
-            <h3 className="display mt-4 text-xl leading-tight">
-              <Link href={`/reviews/${p.slug}`} className="hover:text-accent">{p.name}</Link>
+            <p className="top3-badge">{p.badge}</p>
+            <h3 className="top3-title">
+              <Link href={`/reviews/${p.slug}`}>{p.name}</Link>
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-600">{p.tagline}</p>
-            <p className="mt-3 text-sm font-bold">{p.rating.toFixed(1)}/10 · {p.capacity} · {p.power}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <span className="display text-2xl">{getPrice(p, 'eu')}</span>
-              <BuyButton href={getBuyUrl(p, 'eu')} label="Check EU Price" />
+            <div className="top3-chips">
+              <span>{p.capacity}</span>
+              <span>{p.power}</span>
+              <span>Checked Dec 2026</span>
+            </div>
+            <p className="top3-why">{p.tagline}</p>
+            <div className="top3-foot">
+              <p className="top3-price">{getPrice(p, 'eu')}</p>
+              <div className="top3-buy">
+                <BuyButton href={getBuyUrl(p, 'eu')} label="Check EU Price" title={`Check the current Amazon price for ${p.name} — opens Amazon in a new tab (affiliate link)`} />
+              </div>
             </div>
           </section>
         ))}
@@ -123,7 +133,7 @@ export default function BestAirFryersEuPage() {
       <p className="mt-4 text-xs text-neutral-500">{EU_PRICE_NOTE}</p>
 
       {/* TABLE */}
-      <h2 className="display mt-12 text-3xl sm:text-5xl">EU air fryers compared</h2>
+      <h2 className="display mt-12 text-3xl sm:text-5xl" title="EU air fryers compared">EU air fryers compared</h2>
       <p className="mt-3 max-w-3xl leading-relaxed text-neutral-600">
         Read basket size first, then power, then price. A 9.5L dual is two 4.75L drawers — great
         for a main plus a side, wrong for a whole large chicken. The 10.4L FlexDrawer is the
@@ -134,7 +144,7 @@ export default function BestAirFryersEuPage() {
       </div>
 
       {/* RANKED CARDS */}
-      <h2 className="display mt-12 text-3xl sm:text-5xl">The 8 best EU air fryers, ranked</h2>
+      <h2 className="display mt-12 text-3xl sm:text-5xl" title="The 8 best EU air fryers, ranked">The 8 best EU air fryers, ranked</h2>
       <ol className="mt-8 space-y-6">
         {ranked.map((p, i) => (
           <li key={p.slug} className="min-w-0">
@@ -145,10 +155,10 @@ export default function BestAirFryersEuPage() {
       <p className="mt-4 text-xs text-neutral-500">{EU_PRICE_NOTE}</p>
 
       {/* BUYING ADVICE */}
-      <h2 className="display mt-12 text-3xl sm:text-5xl">How to choose in Europe</h2>
+      <h2 className="display mt-12 text-3xl sm:text-5xl" title="How to choose in Europe">How to choose in Europe</h2>
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <section className="border-2 border-ink p-5">
-          <h3 className="display text-xl">1 · Buy the EU model code</h3>
+          <h3 className="display text-xl" title="1 · Buy the EU model code">1 · Buy the EU model code</h3>
           <p className="mt-2 text-sm leading-relaxed text-neutral-600">
             AF400EU, AF500EU, SL400EU and AF180EU are the 220–240V European versions. UK codes
             end in UK and carry a Type G plug. US models are 110–120V and must never be used on
@@ -157,7 +167,7 @@ export default function BestAirFryersEuPage() {
           </p>
         </section>
         <section className="border-2 border-ink p-5">
-          <h3 className="display text-xl">2 · Match baskets to your household</h3>
+          <h3 className="display text-xl" title="2 · Match baskets to your household">2 · Match baskets to your household</h3>
           <p className="mt-2 text-sm leading-relaxed text-neutral-600">
             One or two people: a 6L single drawer (TurboBlaze or AF180EU). Three to four: the
             8.5L Cosori dual or 9.5L Ninja dual. Five or more, or whole chicken: the 10.4L
@@ -166,7 +176,7 @@ export default function BestAirFryersEuPage() {
           </p>
         </section>
         <section className="border-2 border-ink p-5">
-          <h3 className="display text-xl">3 · Check watts against your wiring</h3>
+          <h3 className="display text-xl" title="3 · Check watts against your wiring">3 · Check watts against your wiring</h3>
           <p className="mt-2 text-sm leading-relaxed text-neutral-600">
             Big Ninja duals draw 2,470W. In older EU flats, avoid running one on the same
             circuit as a kettle, oven or washing machine. The Cosori dual (1,750W) and Instant
@@ -174,7 +184,7 @@ export default function BestAirFryersEuPage() {
           </p>
         </section>
         <section className="border-2 border-ink p-5">
-          <h3 className="display text-xl">4 · Measure width, depth, height — and sink</h3>
+          <h3 className="display text-xl" title="4 · Measure width, depth, height — and sink">4 · Measure width, depth, height — and sink</h3>
           <p className="mt-2 text-sm leading-relaxed text-neutral-600">
             The AF400EU is about 41.5cm wide; the SL400EU is narrow but tall; the FlexDrawer
             drawer is deep and awkward in a small sink. Measure worktop, cupboard clearance and
@@ -193,7 +203,7 @@ export default function BestAirFryersEuPage() {
       <AffiliateNote />
 
       {/* FAQ */}
-      <h2 className="display mt-12 text-3xl sm:text-5xl">EU air fryer FAQ</h2>
+      <h2 className="display mt-12 text-3xl sm:text-5xl" title="EU air fryer FAQ">EU air fryer FAQ</h2>
       <div className="mt-8">
         <Faq items={FAQS} />
       </div>

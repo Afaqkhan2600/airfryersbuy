@@ -5,7 +5,7 @@ import { airfryers, getBuyUrl, getPrice, PRICE_NOTE, type AirFryer } from '@/dat
 import { productJsonLd, siteMetadata } from '@/lib/seo';
 import { ProsCons, VerdictBox } from '@/components/ComparisonTable';
 import { ProductPhoto } from '@/components/ProductCard';
-import { AffiliateNote, Breadcrumbs, BuyButton, RatingStars, ScoreBar } from '@/components/ui';
+import { AffiliateNote, AwardBuyBox, Breadcrumbs, BuyButton, RatingStars, ScoreBar } from '@/components/ui';
 
 export function generateStaticParams() {
   return airfryers.map((p) => ({ slug: p.slug }));
@@ -79,17 +79,17 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
         )}
       </div>
 
-      <div className="mt-10 grid min-w-0 gap-8 border-2 border-ink bg-[#17130f] p-6 text-white shadow-[8px_8px_0_0_#c2410c] sm:p-8 md:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] md:items-center [&_.score-track]:bg-[#3a322b] [&_.eyebrow]:text-[#d8cfc4] [&_p]:text-[#d8cfc4]">
-        <div className="min-w-0 max-w-xl">
-          <ScoreBar score={product.rating} />
-          <p className="mt-4 text-base leading-relaxed text-[#d8cfc4]">{product.summary}</p>
-        </div>
-        <div className="flex w-full min-w-0 max-w-[420px] flex-col gap-2 md:justify-self-end">
-          <span className="eyebrow text-neutral-500">Price · {product.region === 'uk' ? 'UK' : 'USA'}</span>
-          <span className="display text-4xl text-white">{getPrice(product, product.region)}</span>
-          <BuyButton href={getBuyUrl(product, product.region)} big />
-          <AffiliateNote compact />
-        </div>
+      <div className="mt-4">
+        <AwardBuyBox
+          name={product.name}
+          badge={product.badge ?? product.bestFor}
+          score={product.rating}
+          summary={product.summary}
+          price={getPrice(product, product.region)}
+          priceLabel={`Price · ${product.region === 'uk' ? 'UK' : 'USA'} · checked Dec 2026`}
+          href={getBuyUrl(product, product.region)}
+          note="As an Amazon Associate, AirFryersBuy.com earns from qualifying purchases made through links on this page — at no extra cost to you. Prices checked Dec 2026 — check current price on Amazon."
+        />
       </div>
 
       <div className="mt-10">

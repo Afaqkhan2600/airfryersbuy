@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { siteMetadata, faqJsonLd } from '@/lib/seo';
-import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton } from '@/components/ui';
+import { Breadcrumbs, AffiliateNote, ScoreBar, BuyButton, AwardBuyBox } from '@/components/ui';
 import { Faq } from '@/components/Faq';
 import './article.css';
 
@@ -763,15 +763,17 @@ function ArticleImage({ alt, title, src, priority }: { alt: string; title: strin
 
 function ProsCons({ pros, cons }: { pros: string[]; cons: string[] }) {
   return (
-    <div className="pros-cons" aria-label="Pros and cons">
-      <div className="pros-box">
-        <h4>Pros</h4>
-        <ul>{pros.map((p) => <li key={p}>{p}</li>)}</ul>
-      </div>
-      <div className="cons-box">
-        <h4>Cons</h4>
-        <ul>{cons.map((c) => <li key={c}>{c}</li>)}</ul>
-      </div>
+    <div className="pros-cons pc-d3" aria-label="Pros and cons" title="Pros and cons" style={{ display: 'grid', gap: '1.125rem', alignItems: 'start' }}>
+      <section className="pros-box pc-d3-box" title="Pros — the good stuff" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✓</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#15803d', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Pros</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The good stuff</p></div><span title={`${pros.length} ${pros.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#16a34a', border: '1.5px solid #16a34a', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{pros.length} {pros.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#16a34a', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{pros.map((p) => <li key={p} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#16a34a', border: '2px solid #16a34a', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✓</span><span style={{ minWidth: 0 }}>{p}</span></li>)}</ul>
+      </section>
+      <section className="cons-box pc-d3-box" title="Cons — the trade-offs" style={{ background: '#ffffff', border: '1px solid #e7ded0', borderRadius: '20px', boxShadow: '0 14px 34px rgba(23,19,15,0.10)', padding: '1.375rem', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '2.125rem', height: '2.125rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '1rem', lineHeight: 1, flexShrink: 0, background: '#ffffff' }}>✕</span><div style={{ minWidth: 0 }}><h4 style={{ color: '#b91c1c', background: 'transparent', margin: 0, fontSize: '1.0625rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.125rem', lineHeight: 1.2 }}>Cons</h4><p style={{ margin: '0.1875rem 0 0', color: '#8a7d6b', fontSize: '0.84375rem', lineHeight: 1.35 }}>The trade-offs</p></div><span title={`${cons.length} ${cons.length === 1 ? 'point' : 'points'}`} style={{ marginLeft: 'auto', color: '#dc2626', border: '1.5px solid #dc2626', borderRadius: '999px', padding: '0.1875rem 0.6875rem', fontSize: '0.78125rem', fontWeight: 800, letterSpacing: '0.025rem', whiteSpace: 'nowrap', background: '#ffffff' }}>{cons.length} {cons.length === 1 ? 'point' : 'points'}</span></div>
+        <div aria-hidden="true" style={{ width: '3.5rem', height: '0.25rem', borderRadius: '999px', background: '#dc2626', marginTop: '0.625rem' }} />
+        <ul style={{ listStyle: 'none', margin: '0.875rem 0 0', padding: 0 }}>{cons.map((c) => <li key={c} style={{ listStyle: 'none', display: 'flex', gap: '0.625rem', alignItems: 'flex-start', padding: '0.5625rem 0', margin: 0, lineHeight: 1.55, fontSize: '0.96875rem' }}><span aria-hidden="true" style={{ color: '#dc2626', border: '2px solid #dc2626', borderRadius: '50%', width: '1.625rem', height: '1.625rem', display: 'grid', placeItems: 'center', fontWeight: 900, fontSize: '0.875rem', lineHeight: 1, flexShrink: 0, marginTop: '0.0625rem', background: '#ffffff' }}>✕</span><span style={{ minWidth: 0 }}>{c}</span></li>)}</ul>
+      </section>
     </div>
   );
 }
@@ -802,7 +804,7 @@ function PickSection({ pick }: { pick: Pick }) {
       <p>{pick.counter}</p>
       <p>{pick.clean}</p>
       <div style={{ overflowX: 'auto' }}>
-        <table className="article-table" aria-label={`${pick.name} specifications`}>
+        <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label={`${pick.name} specifications`}>
           <tbody>
             {pick.specs.map((s) => (
               <tr key={s.label}><th scope="row">{s.label}</th><td>{s.value}</td></tr>
@@ -810,14 +812,18 @@ function PickSection({ pick }: { pick: Pick }) {
           </tbody>
         </table>
       </div>
-      <div className="buy-box" aria-label={`Buy ${pick.name}`}>
-        <span className="buy-price">{pick.price}</span>
-        <BuyButton href={pick.href} big label="Check Price on Amazon" />
-      </div>
-      <p className="buy-note">{pick.priceNote} Affiliate link — we may earn a commission at no extra cost to you.</p>
-      {pick.reviewHref ? (
-        <p><Link href={pick.reviewHref} className="font-bold text-ink underline underline-offset-4 hover:text-accent">{pick.reviewLabel} →</Link></p>
-      ) : null}
+      <AwardBuyBox
+        name={pick.name}
+        badge={pick.badge}
+        score={pick.score}
+        summary={`Buy this if ${pick.buyIf}`}
+        price={pick.price}
+        priceLabel="Price · checked Dec 2026"
+        href={pick.href}
+        note={`${pick.priceNote} Affiliate link — we may earn a commission at no extra cost to you.`}
+        reviewHref={pick.reviewHref}
+        reviewLabel={pick.reviewLabel}
+      />
     </section>
   );
 }
@@ -913,7 +919,7 @@ export default function BestDualBasketAirFryerPage() {
       </p>
 
       <div className="verdict-box" aria-label="Verdict">
-        <h2 className="article-h3" style={{ marginTop: 0 }}>The verdict — buy by layout, not quarts</h2>
+        <h2 className="article-h3" style={{ marginTop: 0 }} title="The verdict — buy by layout, not quarts">The verdict — buy by layout, not quarts</h2>
         <p>
           <strong>Equal sealed baskets:</strong> DZ901. <strong>Divider and whole
           chicken:</strong> TwinFry in the USA, AF500UK in the UK. <strong>Narrow
@@ -924,13 +930,15 @@ export default function BestDualBasketAirFryerPage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="top-3-picks">Top 3 Shortlist — then all 10 detailed picks</h2>
+      <h2 className="article-h2" id="top-3-picks" title="Top 3 Shortlist — then all 10 detailed picks">Top 3 Shortlist — then all 10 detailed picks</h2>
       <p className="top3-sub">These are the three main USA layouts. Full reviews of five USA and five UK models follow.</p>
       <div className="top3-grid">
         {usaPicks.slice(0, 3).map((pick, i) => (
           <div key={pick.id} className={`top3-card${i === 0 ? ' winner' : ''}`}>
-            {i === 0 ? <span className="top3-ribbon">Best Overall — No. 1 Pick</span> : null}
-            <span className="top3-rank">{pick.rank}</span>
+            <div className="top3-head">
+              <span className="top3-rank" title="Ranked pick — our score is on the right">Ranked #{i + 1}</span>
+              <span className="top3-head-score" aria-label={`Our score ${pick.score.toFixed(1)} out of 10`}>{pick.score.toFixed(1)}/10</span>
+            </div>
             {pick.image ? (
               <img className="top3-image" src={pick.image} alt={pick.alt} title={pick.title} width={1200} height={800} loading="lazy" />
             ) : (
@@ -940,10 +948,17 @@ export default function BestDualBasketAirFryerPage() {
             )}
             <p className="top3-badge">{pick.badge}</p>
             <h3 className="top3-title">{pick.name}</h3>
-            <div className="top3-score"><ScoreBar score={pick.score} label="Our score" /></div>
-            <p className="top3-price">{pick.price}</p>
+            <div className="top3-chips">
+              <span>Dual basket</span>
+              <span>USA</span>
+              <span>Checked Dec 2026</span>
+            </div>
             <p className="top3-why"><strong>Buy this if</strong> {pick.buyIf}</p>
-            <div className="top3-buy"><BuyButton href={pick.href} big label="Check Price on Amazon" /></div>
+            <p className="top3-skip"><strong>Skip this if</strong> {pick.skipIf}</p>
+            <div className="top3-foot">
+              <p className="top3-price">{pick.price}</p>
+              <div className="top3-buy"><BuyButton href={pick.href} label="Check Price on Amazon" title={`Check the current Amazon price for ${pick.name} — opens Amazon in a new tab (affiliate link)`} /></div>
+            </div>
             <Link className="top3-review-link" href={`#${pick.id}`}>Read the full review →</Link>
           </div>
         ))}
@@ -960,7 +975,7 @@ export default function BestDualBasketAirFryerPage() {
       </p>
 
       <nav className="toc" aria-label="In this article">
-        <h2 className="article-h4" style={{ marginTop: 0 }}>In this article</h2>
+        <h2 className="article-h4" style={{ marginTop: 0 }} title="In this article">In this article</h2>
         <ol>
           <li><Link href="#how-we-ranked">How we ranked them — and what we did not test</Link></li>
           <li><Link href="#comparison-table">Comparison table — per-basket size and footprint</Link></li>
@@ -976,7 +991,7 @@ export default function BestDualBasketAirFryerPage() {
         </ol>
       </nav>
 
-      <h2 className="article-h2" id="how-we-ranked">How we ranked them — and what we did not test</h2>
+      <h2 className="article-h2" id="how-we-ranked" title="How we ranked them — and what we did not test">How we ranked them — and what we did not test</h2>
       <div className="honesty-box">
         <p>
           <strong>Honest method:</strong> we did not lab-test these fryers and we do not
@@ -996,13 +1011,13 @@ export default function BestDualBasketAirFryerPage() {
         wins on quarts and fails your counter or your chicken is a bad buy.
       </p>
 
-      <h2 className="article-h2" id="comparison-table">Comparison table — per-basket size and footprint</h2>
+      <h2 className="article-h2" id="comparison-table" title="Comparison table — per-basket size and footprint">Comparison table — per-basket size and footprint</h2>
       <p>
         Read the per-basket column first. Total quarts only matter after each side fits
         your food. The footprint column flags the main space problem for each model. It does not replace measuring drawer pull-out, cabinet height, and rear vent clearance in your own kitchen.
       </p>
       <div style={{ overflowX: 'auto' }}>
-        <table className="article-table" aria-label="Best dual basket air fryer comparison table">
+        <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Best dual basket air fryer comparison table">
           <thead>
             <tr><th>Model</th><th>Layout</th><th>Per basket</th><th>Total</th><th>Footprint trap</th><th>Price checked 22 Dec 2026</th><th>Best for</th></tr>
           </thead>
@@ -1015,8 +1030,8 @@ export default function BestDualBasketAirFryerPage() {
       </div>
       <p>* DZ950 sale price was volatile on 22 Dec 2026. If it is gone, judge it as a premium model, not a bargain.</p>
 
-      <h2 className="article-h2" id="layouts">Sealed vs divider vs stacked vs unequal</h2>
-      <h3 className="article-h3">Sealed side-by-side — true independence</h3>
+      <h2 className="article-h2" id="layouts" title="Sealed vs divider vs stacked vs unequal">Sealed vs divider vs stacked vs unequal</h2>
+      <h3 className="article-h3" title="Sealed side-by-side — true independence">Sealed side-by-side — true independence</h3>
       <p>
         DZ901, DZ950 and AF400UK give each food its own drawer, heater and grease. Open
         one side and the other keeps cooking. Wash only the drawer you used. This is the
@@ -1024,7 +1039,7 @@ export default function BestDualBasketAirFryerPage() {
         width and narrow baskets: no whole chicken, no wide tray, flat items must fit a
         5-qt or 4.75L floor.
       </p>
-      <h3 className="article-h3">Divider — flexibility with shared-drawer compromises</h3>
+      <h3 className="article-h3" title="Divider — flexibility with shared-drawer compromises">Divider — flexibility with shared-drawer compromises</h3>
       <p>
         TwinFry and AF500UK split one huge drawer. Divider in: two zones. Divider out:
         one big basket for chicken, joint or traybake. That flexibility is real and, for
@@ -1032,14 +1047,14 @@ export default function BestDualBasketAirFryerPage() {
         and grease can creep under the divider, extreme temperature splits are unwise,
         and cleaning means washing the whole drawer and storing the divider.
       </p>
-      <h3 className="article-h3">Stacked — narrow width, deep and tall</h3>
+      <h3 className="article-h3" title="Stacked — narrow width, deep and tall">Stacked — narrow width, deep and tall</h3>
       <p>
         DoubleStack SL401 and SL400UK keep sealed drawers and save width. They spend
         depth and height instead, and rear heat can brown the back faster. Buy stacked
         for a narrow counter with headroom. Do not buy it for a shallow counter or low
         cabinets and hope.
       </p>
-      <h3 className="article-h3">Unequal baskets — main plus small side</h3>
+      <h3 className="article-h3" title="Unequal baskets — main plus small side">Unequal baskets — main plus small side</h3>
       <p>
         Philips dual models split about 6L plus 3L. That is smarter than equal baskets
         if dinner is usually one main and one small side, and the big drawer fits about a
@@ -1051,9 +1066,9 @@ export default function BestDualBasketAirFryerPage() {
         <BuyButton href="https://www.amazon.co.uk/s?k=Philips+5000+Series+Dual+Basket+Air+Fryer+Steam&tag=pcexplorers-20" label="Check Philips Dual Price on Amazon" />
       </div>
 
-      <h2 className="article-h2" id="whole-chicken">Whole-chicken truth table</h2>
+      <h2 className="article-h2" id="whole-chicken" title="Whole-chicken truth table">Whole-chicken truth table</h2>
       <div style={{ overflowX: 'auto' }}>
-        <table className="article-table" aria-label="Whole chicken fit by dual basket model">
+        <table title="Specifications, capacity, power and electricity cost for this air fryer" className="article-table" aria-label="Whole chicken fit by dual basket model">
           <thead><tr><th>Model</th><th>Whole chicken?</th><th>Why</th></tr></thead>
           <tbody>
             <tr><th scope="row">Ninja DZ901 / DZ950</th><td>No</td><td>Two narrow 5-qt baskets; shape fails before quarts help.</td></tr>
@@ -1071,14 +1086,14 @@ export default function BestDualBasketAirFryerPage() {
         idea, buy sealed baskets and cook chicken pieces better the other fifty weeks.
       </p>
 
-      <h2 className="article-h2" id="usa-picks">USA picks in detail — 5 detailed reviews</h2>
+      <h2 className="article-h2" id="usa-picks" title="USA picks in detail — 5 detailed reviews">USA picks in detail — 5 detailed reviews</h2>
       <p>
         USA wording is dual basket. Prices below were checked 22 Dec 2026. Direct Amazon
         links use verified ASINs only; unverified models use tagged search links.
       </p>
       {usaPicks.map((pick) => <PickSection key={pick.id} pick={pick} />)}
 
-      <h2 className="article-h2" id="uk-picks">UK dual-zone picks in detail — 5 detailed reviews</h2>
+      <h2 className="article-h2" id="uk-picks" title="UK dual-zone picks in detail — 5 detailed reviews">UK dual-zone picks in detail — 5 detailed reviews</h2>
       <p>
         UK wording is dual zone or dual drawer. UK 2,470W models are less constrained
         when both zones run than USA 120V models. Prices checked 22 Dec 2026; verify
@@ -1086,7 +1101,7 @@ export default function BestDualBasketAirFryerPage() {
       </p>
       {ukPicks.map((pick) => <PickSection key={pick.id} pick={pick} />)}
 
-      <h2 className="article-h2" id="power-split">USA power split — why both baskets cook slower</h2>
+      <h2 className="article-h2" id="power-split" title="USA power split — why both baskets cook slower">USA power split — why both baskets cook slower</h2>
       <p>
         This is the dual-basket fact most roundups skip. A USA kitchen circuit limits
         total draw, so a dual basket around 1,650–1,750W splits that power across two
@@ -1109,7 +1124,7 @@ export default function BestDualBasketAirFryerPage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="coating-cleaning">Coating, PFAS wording and cleaning</h2>
+      <h2 className="article-h2" id="coating-cleaning" title="Coating, PFAS wording and cleaning">Coating, PFAS wording and cleaning</h2>
       <p>
         Coating claims need exact words. Cosori markets TwinFry as PFAS-free ceramic.
         That is a maker claim we report as a maker claim; we did not chemically test it.
@@ -1134,7 +1149,7 @@ export default function BestDualBasketAirFryerPage() {
         picture the dirtiest Sunday roast clean-up, not the first fries.
       </p>
 
-      <h2 className="article-h2" id="counter-measure">Measure your counter the right way</h2>
+      <h2 className="article-h2" id="counter-measure" title="Measure your counter the right way">Measure your counter the right way</h2>
       <ol>
         <li><strong>Width:</strong> tape the body width where it will live, including handles.</li>
         <li><strong>Depth open:</strong> add full drawer pull-out plus room for your hands and a hot basket.</li>
@@ -1147,7 +1162,7 @@ export default function BestDualBasketAirFryerPage() {
         Check width, open depth, cabinet height, vent clearance, and sink size before ordering. A fryer that blocks a cupboard or cannot be washed easily will be frustrating even if it cooks well.
       </p>
 
-      <h2 className="article-h2" id="retired-models">Retired models and what not to buy</h2>
+      <h2 className="article-h2" id="retired-models" title="Retired models and what not to buy">Retired models and what not to buy</h2>
       <p>
         Do not pay current money for retired answers. Rival guides still lead with Ninja
         DZ201 and DZ401 picks, stale prices and borrowed ratings. The DZ201’s huge
@@ -1174,7 +1189,7 @@ export default function BestDualBasketAirFryerPage() {
         price is the whole product life.
       </p>
 
-      <h2 className="article-h2" id="running-cost">Running cost — batches matter more than watts</h2>
+      <h2 className="article-h2" id="running-cost" title="Running cost — batches matter more than watts">Running cost — batches matter more than watts</h2>
       <p>
         A dual basket does not automatically cost double to run. It costs what the food
         needs: two zones finishing one dinner in one cook can use less total energy and
@@ -1194,7 +1209,7 @@ export default function BestDualBasketAirFryerPage() {
         <Link href="/best-air-fryers-uk" className="font-bold text-ink underline underline-offset-4 hover:text-accent">Best Air Fryer UK 2027</Link>.
       </p>
 
-      <h2 className="article-h2" id="how-to-buy">How to buy — model-number traps</h2>
+      <h2 className="article-h2" id="how-to-buy" title="How to buy — model-number traps">How to buy — model-number traps</h2>
       <ul>
         <li><strong>DZ901 is not DZ401:</strong> current model, 400°F max, thin ratings base.</li>
         <li><strong>DZ950 sale check:</strong> if $129.99 is live, it may be the best buy; if not, compare premium price honestly.</li>
@@ -1208,7 +1223,7 @@ export default function BestDualBasketAirFryerPage() {
       <h2 className="article-h2" id="faq">FAQ</h2>
       <Faq items={faqs} />
 
-      <h2 className="article-h2" id="final-verdict">Final verdict</h2>
+      <h2 className="article-h2" id="final-verdict" title="Final verdict">Final verdict</h2>
       <div className="verdict-box">
         <p>
           Buy the <strong>Ninja DZ901</strong> if you want the best equal sealed baskets
@@ -1225,7 +1240,7 @@ export default function BestDualBasketAirFryerPage() {
         </p>
       </div>
 
-      <h2 className="article-h2" id="sources">Sources and method</h2>
+      <h2 className="article-h2" id="sources" title="Sources and method">Sources and method</h2>
       <p>
         Research checked 22 Dec 2026: manufacturer specifications and manuals for Ninja,
         Cosori, Instant and Philips models; dated Amazon and maker price checks;
