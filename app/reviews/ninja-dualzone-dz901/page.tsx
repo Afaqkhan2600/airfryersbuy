@@ -164,14 +164,14 @@ export default function Dz901ReviewPage() {
         )}
       </div>
 
-      <div className="mt-10 grid min-w-0 gap-8 border-2 border-ink bg-smoke p-6 shadow-hard sm:p-8 md:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] md:items-center">
+      <div className="mt-10 grid min-w-0 gap-8 border-2 border-ink bg-[#17130f] p-6 text-white shadow-[8px_8px_0_0_#c2410c] sm:p-8 md:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] md:items-center [&_.score-track]:bg-[#3a322b] [&_.eyebrow]:text-[#d8cfc4] [&_p]:text-[#d8cfc4]">
         <div className="min-w-0 max-w-xl">
           <ScoreBar score={product.rating} />
-          <p className="mt-4 text-base leading-relaxed text-neutral-600">{product.summary}</p>
+          <p className="mt-4 text-base leading-relaxed text-[#d8cfc4]">{product.summary}</p>
         </div>
         <div className="flex w-full min-w-0 max-w-[420px] flex-col gap-2 md:justify-self-end">
           <span className="eyebrow text-neutral-500">Price · {product.region === 'uk' ? 'UK' : 'USA'}</span>
-          <span className="display text-4xl">{getPrice(product, product.region)}</span>
+          <span className="display text-4xl text-white">{getPrice(product, product.region)}</span>
           <BuyButton href={getBuyUrl(product, product.region)} big />
           <AffiliateNote compact />
         </div>
@@ -206,11 +206,11 @@ export default function Dz901ReviewPage() {
         <div><h3 className="display text-2xl">Pros</h3><ul className="mt-4 space-y-3">{product.pros.map((x) => <li key={x} className="flex gap-3"><span className="font-black text-blue-600">✓</span><span>{x}</span></li>)}</ul></div>
         <div><h3 className="display text-2xl">Cons</h3><ul className="mt-4 space-y-3">{product.cons.map((x) => <li key={x} className="flex gap-3"><span className="font-black text-red-600">✕</span><span>{x}</span></li>)}</ul></div>
       </div>
-      <div className="mt-8 border-2 border-ink bg-white p-6 text-center shadow-hard">
-        <p className="eyebrow text-neutral-500">Actual price checked 23 Dec 2026</p>
-        <p className="display mt-2 text-4xl">$199.99</p>
+      <div className="mt-8 border-2 border-ink bg-[#17130f] p-6 text-center text-white shadow-[8px_8px_0_0_#c2410c]">
+        <p className="eyebrow text-[#d8cfc4]">Actual price checked 23 Dec 2026</p>
+        <p className="display mt-2 text-4xl text-white">$199.99</p>
         <div className="mx-auto mt-4 max-w-md"><BuyButton href={getBuyUrl(product, product.region)} big /></div>
-        <AffiliateNote compact />
+        <div className="mt-3 [&_p]:text-[#d8cfc4]"><AffiliateNote compact /></div>
       </div>
 
       <h2 className="display mt-12 text-3xl">Key Features</h2>

@@ -44,7 +44,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
       />
       <Breadcrumbs
         items={[
-          { label: product.region === 'uk' ? 'Best UK' : product.region === 'eu' ? 'Best EU' : 'Best USA', href: product.region === 'uk' ? '/best-air-fryers-uk' : product.region === 'eu' ? '/best-air-fryers-eu' : '/best-air-fryers-usa' },
+          { label: product.region === 'uk' ? 'Best UK' : 'Best USA', href: product.region === 'uk' ? '/best-air-fryers-uk' : '/best-air-fryers-usa' },
           { label: product.name },
         ]}
       />
@@ -79,14 +79,14 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
         )}
       </div>
 
-      <div className="mt-10 grid min-w-0 gap-6 border-2 border-ink bg-smoke p-6 shadow-hard md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-        <div className="min-w-0 max-w-md">
+      <div className="mt-10 grid min-w-0 gap-8 border-2 border-ink bg-[#17130f] p-6 text-white shadow-[8px_8px_0_0_#c2410c] sm:p-8 md:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] md:items-center [&_.score-track]:bg-[#3a322b] [&_.eyebrow]:text-[#d8cfc4] [&_p]:text-[#d8cfc4]">
+        <div className="min-w-0 max-w-xl">
           <ScoreBar score={product.rating} />
-          <p className="mt-3 text-sm leading-relaxed text-neutral-600">{product.summary}</p>
+          <p className="mt-4 text-base leading-relaxed text-[#d8cfc4]">{product.summary}</p>
         </div>
-        <div className="flex flex-col gap-2">
-          <span className="eyebrow text-neutral-500">Price · {product.region === 'uk' ? 'UK' : product.region === 'eu' ? 'EU' : 'USA'}</span>
-          <span className="display text-4xl">{getPrice(product, product.region)}</span>
+        <div className="flex w-full min-w-0 max-w-[420px] flex-col gap-2 md:justify-self-end">
+          <span className="eyebrow text-neutral-500">Price · {product.region === 'uk' ? 'UK' : 'USA'}</span>
+          <span className="display text-4xl text-white">{getPrice(product, product.region)}</span>
           <BuyButton href={getBuyUrl(product, product.region)} big />
           <AffiliateNote compact />
         </div>
@@ -130,7 +130,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
       </dl>
       <p className="mt-4 text-xs text-neutral-500">{PRICE_NOTE}</p>
 
-      <h2 className="display mt-12 text-3xl">More in {product.region === 'uk' ? 'the UK' : product.region === 'eu' ? 'the EU' : 'the USA'}</h2>
+      <h2 className="display mt-12 text-3xl">More in {product.region === 'uk' ? 'the UK' : 'the USA'}</h2>
       <ul className="mt-5 space-y-3">
         {siblings.map((s) => (
           <li key={s.slug} className="flex min-w-0 flex-wrap items-center gap-3 border-2 border-ink px-4 py-3">
