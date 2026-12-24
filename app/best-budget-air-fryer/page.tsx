@@ -155,6 +155,8 @@ function BuyBox({ slug, price, region }: { slug: string; price: string; region: 
   return (
     <AwardBuyBox
       name={p.name}
+      image={p.image}
+      imageAlt={`${p.name} air fryer`}
       badge={p.badge ?? p.bestFor}
       score={p.rating}
       summary={p.summary}

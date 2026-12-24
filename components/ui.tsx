@@ -70,13 +70,13 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
     <nav aria-label="Breadcrumb" className="eyebrow text-neutral-500">
       <ol className="flex flex-wrap items-center gap-2">
         <li>
-          <Link href="/" title="AirFryersBuy homepage — best air fryers ranked for the UK, USA and EU" className="hover:text-ink">Home</Link>
+          <Link href="/" className="hover:text-ink">Home</Link>
         </li>
         {items.map((item, i) => (
           <li key={i} className="flex items-center gap-2">
             <span aria-hidden>/</span>
             {item.href ? (
-              <Link href={item.href} title={item.label} className="hover:text-ink">{item.label}</Link>
+              <Link href={item.href} className="hover:text-ink">{item.label}</Link>
             ) : (
               <span className="text-ink">{item.label}</span>
             )}
@@ -97,7 +97,6 @@ export function RegionToggle() {
           type="button"
           onClick={() => setRegion(r)}
           aria-pressed={region === r}
-          title={r === 'eu' ? 'EU prices in euros' : r === 'uk' ? 'UK prices in pounds' : 'USA prices in dollars'}
           className={`px-2 py-1.5 text-[11px] font-extrabold uppercase tracking-widest transition sm:px-3 sm:text-xs ${
             region === r ? 'bg-ink text-white' : 'bg-white text-ink hover:bg-smoke'
           }`}
@@ -161,9 +160,11 @@ export function AwardScoreRing({ score, dark = true }: { score: number; dark?: b
 /** Design 8 Award Ribbon buy box + round score ring + stars.
  *  Inline styles throughout so no article.css can restyle it. */
 export function AwardBuyBox({
-  name, badge, score, summary, price, priceLabel, href, buyLabel, note, reviewHref, reviewLabel,
+  name, badge, score, summary, price, priceLabel, href, buyLabel, note, reviewHref, reviewLabel, image, imageAlt,
 }: {
   name: string;
+  image?: string;
+  imageAlt?: string;
   badge?: string;
   score: number;
   summary: string;
@@ -201,8 +202,23 @@ export function AwardBuyBox({
           {badge}
         </span>
       ) : null}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem', alignItems: 'flex-start' }}>
-        <div style={{ flex: '1 1 320px', minWidth: 'min(260px, 100%)' }}>
+      <div className="award-buybox-grid" style={{ display: 'flex', flexWrap: 'wrap', gap: '1.75rem', alignItems: 'stretch' }}>
+        {image ? (
+          <div className="award-buybox-media-wrap">
+            <a
+              className="award-buybox-media"
+              href={href}
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              title={`See the ${name} on Amazon — opens Amazon in a new tab (affiliate link)`}
+              aria-label={`See the ${name} on Amazon`}
+            >
+              <img src={image} alt={imageAlt ?? `${name} air fryer`} title={imageAlt ?? `${name} air fryer`} width={800} height={800} loading="lazy" />
+            </a>
+            <p className="award-buybox-name" title={name}>{name}</p>
+          </div>
+        ) : null}
+        <div style={{ flex: '1 1 300px', minWidth: 'min(260px, 100%)' }}>
           <AwardScoreRing score={score} />
           <p style={{ margin: '1.25rem 0 0', color: '#e8e0d4', lineHeight: 1.65, fontSize: '1rem' }}>{summary}</p>
         </div>

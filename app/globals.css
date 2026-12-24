@@ -494,3 +494,22 @@ a.buy-btn:hover { background-color: #9a3412 !important; color: #ffffff !importan
   .award-buybox, .award-buybox a.buy-btn { transition: none !important; }
   .award-buybox:hover, .award-buybox a.buy-btn:hover { transform: none !important; }
 }
+
+
+/* Buy-box product image (Best articles) — perfect-size white product card.
+   Desktop: 250x250 beside score/summary and price. Phone: full-width
+   240px tall on top, because most AirFryersBuy readers are on phones. */
+.award-buybox .award-buybox-media-wrap{flex:0 1 250px;width:250px;max-width:100%;box-sizing:border-box}
+.award-buybox .award-buybox-name{margin:.7rem 0 0;color:#ffffff;font-size:1.05rem;font-weight:900;line-height:1.3;text-align:center;overflow-wrap:break-word}
+.award-buybox .award-buybox-media{width:100%;max-width:100%;height:250px;background:#ffffff;border-radius:16px;display:grid;place-items:center;padding:14px;box-sizing:border-box;overflow:hidden;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:transform .18s ease,box-shadow .18s ease}
+.award-buybox .award-buybox-media img{width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;display:block!important;margin:0!important;border:0!important;border-radius:10px;background:#ffffff;transition:transform .18s ease}
+.award-buybox .award-buybox-media:hover,.award-buybox .award-buybox-media:focus-visible{transform:translateY(-2px);box-shadow:0 16px 34px rgba(194,65,12,.35)}
+.award-buybox .award-buybox-media:hover img{transform:scale(1.03)}
+@media(max-width:760px){
+  .award-buybox{padding:2.7rem 1.1rem 1.25rem!important}
+  .award-buybox .award-buybox-media-wrap{flex:1 1 100%;width:100%;order:-1}
+  .award-buybox .award-buybox-media{width:100%;height:240px}
+  .award-buybox .award-buybox-name{font-size:1.1rem}
+  .award-buybox .award-buybox-grid{gap:1.25rem!important}
+}
+@media(prefers-reduced-motion:reduce){.award-buybox .award-buybox-media,.award-buybox .award-buybox-media img{transition:none}.award-buybox .award-buybox-media:hover{transform:none}.award-buybox .award-buybox-media:hover img{transform:none}}

@@ -667,7 +667,7 @@ a.buy-btn:hover { background-color: #9a3412 !important; color: #ffffff !importan
 .battle-buy .bb-status{margin:0 0 .6rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
 .battle-buy.winner .bb-status{color:#4ade80}
 .battle-buy.runner .bb-status{color:#fb923c}
-.battle-buy .bb-name{margin:0 0 .4rem;color:#fff;font-size:1.35rem;line-height:1.2}
+.battle-buy .bb-name{margin:0 0 .6rem;text-align:center;color:#fff;font-size:1.35rem;line-height:1.2}
 .battle-buy .bb-vs{margin:0 0 .8rem;color:#e8e0d4;line-height:1.5}
 .battle-buy .bb-score{margin:0 0 .8rem;color:#fb923c;font-weight:800}
 .battle-buy .bb-score strong{color:#fff;font-size:1.3rem}
@@ -689,3 +689,10 @@ a.winner-pill-link:visited,a.winner-pill-link:active{color:#fff!important}
 a.margin-pill.winner-pill-link{display:inline-block}
 a.margin-pill.winner-pill-link:hover,a.margin-pill.winner-pill-link:focus-visible{background:#052e16;color:#bbf7d0!important}
 @media(prefers-reduced-motion:reduce){a.winner-pill-link{transition:none}a.winner-pill-link:hover{transform:none}}
+
+.battle-buy .bb-media{display:grid;place-items:center;height:210px;background:#fff;border-radius:14px;padding:12px;box-sizing:border-box;overflow:hidden;margin:0 0 .9rem;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.battle-buy .bb-media img{width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;display:block!important;margin:0!important;border:0!important;background:#fff;transition:transform .18s ease}
+.battle-buy .bb-media:hover,.battle-buy .bb-media:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px rgba(194,65,12,.35)}
+.battle-buy .bb-media:hover img{transform:scale(1.03)}
+@media(max-width:720px){.battle-buy .bb-media{height:230px}}
+@media(prefers-reduced-motion:reduce){.battle-buy .bb-media,.battle-buy .bb-media img{transition:none}.battle-buy .bb-media:hover{transform:none}.battle-buy .bb-media:hover img{transform:none}}

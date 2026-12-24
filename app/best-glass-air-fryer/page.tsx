@@ -890,6 +890,8 @@ function PickSection({ pick }: { pick: Pick }) {
       <ProsCons pros={pick.pros} cons={pick.cons} />
       <AwardBuyBox
         name={pick.name}
+        image={pick.image}
+        imageAlt={pick.alt}
         badge={pick.badge}
         score={pick.score}
         summary={pick.summary}

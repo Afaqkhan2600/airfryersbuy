@@ -814,6 +814,8 @@ function PickSection({ pick }: { pick: Pick }) {
       </div>
       <AwardBuyBox
         name={pick.name}
+        image={pick.image}
+        imageAlt={pick.alt}
         badge={pick.badge}
         score={pick.score}
         summary={`Buy this if ${pick.buyIf}`}

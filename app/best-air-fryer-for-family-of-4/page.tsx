@@ -141,6 +141,8 @@ function BuyBox({ slug, price, region }: { slug: string; price: string; region: 
   return (
     <AwardBuyBox
       name={p.name}
+      image={p.image}
+      imageAlt={`${p.name} air fryer`}
       badge={p.badge ?? p.bestFor}
       score={p.rating}
       summary={p.summary}
@@ -157,10 +159,12 @@ function BuyBox({ slug, price, region }: { slug: string; price: string; region: 
 // Buy box for the new models, which are not in data/airfryers.ts yet —
 // the href is a tagged Amazon link (direct product page where the ASIN was
 // verified, search link where it was not). Never guess an ASIN.
-function NewBuyBox({ name, badge, score, summary, price, href }: { name: string; badge: string; score: number; summary: string; price: string; href: string }) {
+function NewBuyBox({ name, badge, score, summary, price, href, image }: { name: string; badge: string; score: number; summary: string; price: string; href: string; image: string }) {
   return (
     <AwardBuyBox
       name={name}
+      image={image}
+      imageAlt={`${name} air fryer`}
       badge={badge}
       score={score}
       summary={summary}
@@ -1203,7 +1207,7 @@ export default function BestFamilyOf4ArticlePage() {
             <strong>Who should not:</strong> anyone who wants a model Ninja still sells direct, or a
             fryer with a lab test behind it.
           </p>
-          <NewBuyBox name="Ninja Foodi DualZone XL DZ401" badge="Best Big Dual" score={9.1} summary="Families of 4 to 6 who want the biggest dual-zone and the hottest 450°F finish, and broil a lot. Two 5-qt baskets, Smart Finish and Match Cook." price="$179.99" href="https://www.amazon.com/dp/B096X9LGJ1?tag=pcexplorers-20" />
+          <NewBuyBox image="/images/best-air-fryer-for-family-of-4/Ninja%20Foodi%20DualZone%20XL%20DZ401.jpg" name="Ninja Foodi DualZone XL DZ401" badge="Best Big Dual" score={9.1} summary="Families of 4 to 6 who want the biggest dual-zone and the hottest 450°F finish, and broil a lot. Two 5-qt baskets, Smart Finish and Match Cook." price="$179.99" href="https://www.amazon.com/dp/B096X9LGJ1?tag=pcexplorers-20" />
           <p className="mt-3 text-sm">
             Check the model number DZ401 on the listing before you buy — ASIN B096X9LGJ1 verified 8 Dec 2026.
           </p>
@@ -1497,7 +1501,7 @@ export default function BestFamilyOf4ArticlePage() {
             <strong>Who should not:</strong> anyone who wants a proven multi-year record,
             a narrower fryer — at $159.96 it is now the cheapest dual-zone here, so price is no longer a reason to skip it.
           </p>
-          <NewBuyBox name="Cosori TwinFry 9-Qt CAF-TF901" badge="Hottest Fryer · Removable Divider" score={8.9} summary="Families who want both — two zones most nights and one big 9-qt basket for a whole chicken — and buyers who want the newest, hottest fryer." price="$159.96" href="https://www.amazon.com/dp/B0GLX9TGJV?tag=pcexplorers-20" />
+          <NewBuyBox image="/images/best-air-fryer-for-family-of-4/Cosori%20TwinFry%209-Qt%20CAF-TF901.webp" name="Cosori TwinFry 9-Qt CAF-TF901" badge="Hottest Fryer · Removable Divider" score={8.9} summary="Families who want both — two zones most nights and one big 9-qt basket for a whole chicken — and buyers who want the newest, hottest fryer." price="$159.96" href="https://www.amazon.com/dp/B0GLX9TGJV?tag=pcexplorers-20" />
         </div>
       </section>
 
@@ -1615,7 +1619,7 @@ export default function BestFamilyOf4ArticlePage() {
             buy the DZ901 — or anyone who needs 450°F for frozen food, who should buy the
             TurboBlaze.
           </p>
-          <NewBuyBox name="Cosori Dual Blaze 6.8-Qt CAF-P583S" badge="Best No-Flip Single" score={8.7} summary="Families who cook one dish at a time and want top-and-bottom heat, so food crisps without flipping halfway." price="$129–$143" href="https://www.amazon.com/dp/B0G4RPVRFJ?tag=pcexplorers-20" />
+          <NewBuyBox image="/images/best-air-fryer-for-family-of-4/Cosori%20Dual%20Blaze%206.8-Qt%20CAF-P583S.webp" name="Cosori Dual Blaze 6.8-Qt CAF-P583S" badge="Best No-Flip Single" score={8.7} summary="Families who cook one dish at a time and want top-and-bottom heat, so food crisps without flipping halfway." price="$129–$143" href="https://www.amazon.com/dp/B0G4RPVRFJ?tag=pcexplorers-20" />
         </div>
       </section>
 
@@ -1726,7 +1730,7 @@ export default function BestFamilyOf4ArticlePage() {
             <strong>Who should not:</strong> anyone who needs a verified new-unit price and
             ASIN before buying, or anyone who wants 450°F — buy the DZ401 instead.
           </p>
-          <NewBuyBox name="Ninja FlexBasket 11-Qt MegaZone (AD600)" badge="Biggest Flexible Basket" score={8.6} summary="Families of 5 or more who want the biggest flexible basket — one 11-qt MegaZone or two 5.5-qt zones — and buyers happy with refurbished at about $130." price="List $249.99" href="https://www.amazon.com/s?k=Ninja+FlexBasket+11-Qt+AD600&tag=pcexplorers-20" />
+          <NewBuyBox image="/images/best-air-fryer-for-family-of-4/Ninja%20FlexBasket%2011-Qt%20MegaZone%20%28AD600%29.avif" name="Ninja FlexBasket 11-Qt MegaZone (AD600)" badge="Biggest Flexible Basket" score={8.6} summary="Families of 5 or more who want the biggest flexible basket — one 11-qt MegaZone or two 5.5-qt zones — and buyers happy with refurbished at about $130." price="List $249.99" href="https://www.amazon.com/s?k=Ninja+FlexBasket+11-Qt+AD600&tag=pcexplorers-20" />
           <p className="mt-3 text-sm">
             No verified new-unit ASIN was found, so this link goes to an Amazon search —
             check the model number AD600 and whether the listing is new or renewed.
@@ -1838,7 +1842,7 @@ export default function BestFamilyOf4ArticlePage() {
             <strong>Who should not:</strong> anyone who can stretch $20 — the TurboBlaze at
             $89.98 is the better fryer — or anyone who wants a proven coating record.
           </p>
-          <NewBuyBox name="Chefman TurboFry Touch 8-Qt RJ38-SQSS-8T" badge="Best Budget Big Basket" score={8.2} summary="Families on a tight budget who need an 8-qt basket — the cheapest big basket in this guide at $79.99." price="$79.99" href="https://www.amazon.com/dp/B08DKYBTPH?tag=pcexplorers-20" />
+          <NewBuyBox image="/images/best-air-fryer-for-family-of-4/Chefman%20TurboFry%20Touch%208-Qt%20RJ38-SQSS-8T.avif" name="Chefman TurboFry Touch 8-Qt RJ38-SQSS-8T" badge="Best Budget Big Basket" score={8.2} summary="Families on a tight budget who need an 8-qt basket — the cheapest big basket in this guide at $79.99." price="$79.99" href="https://www.amazon.com/dp/B08DKYBTPH?tag=pcexplorers-20" />
         </div>
       </section>
 

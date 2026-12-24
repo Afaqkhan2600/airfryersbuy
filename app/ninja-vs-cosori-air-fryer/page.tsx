@@ -598,7 +598,7 @@ function CandidateReview({ candidate, winner }: { candidate: Candidate; winner: 
         {winner ? '✓ WINNER buy box' : 'Runner-up buy box'} — this price and Amazon button are for the <strong>{candidate.name}</strong> ({candidate.score.toFixed(1)}/10)
       </p>
       <AwardBuyBox
-        name={candidate.name} badge={`${winner ? '✓ Winner' : 'Runner-Up'} — ${candidate.name}`} score={candidate.score}
+        name={candidate.name} image={candidate.image} imageAlt={candidate.alt} badge={`${winner ? '✓ Winner' : 'Runner-Up'} — ${candidate.name}`} score={candidate.score}
         summary={candidate.summary} price={candidate.price} priceLabel={candidate.priceLabel}
         href={candidate.href} buyLabel={`Check ${candidate.short} price on Amazon`}
         note={`${candidate.priceNote} We may earn a commission if you buy through our links, at no extra cost to you.`}
@@ -644,6 +644,9 @@ function BattleBuyCard({ candidate, opponent, battle, winner }: { candidate: Can
   return (
     <div className={winner ? 'battle-buy winner' : 'battle-buy runner'} title={`${winner ? 'Winner' : 'Runner-up'} buy box: ${candidate.name}`}>
       <p className="bb-status">{winner ? `✓ WINNER — Battle ${battle.n} · ${battle.category}` : `Runner-Up — Battle ${battle.n} · ${battle.category}`}</p>
+      <a className="bb-media" href={candidate.href} target="_blank" rel="nofollow sponsored noopener" title={`See the ${candidate.name} on Amazon — opens Amazon in a new tab (affiliate link)`} aria-label={`See the ${candidate.name} on Amazon`}>
+        <img src={candidate.image} alt={candidate.alt} title={candidate.alt} width={800} height={800} loading="lazy" />
+      </a>
       <h3 className="bb-name">{candidate.name}</h3>
       <p className="bb-vs">{winner ? `Beat the ${opponent.name} (${opponent.score.toFixed(1)}/10)` : `Lost to the ${opponent.name} (${opponent.score.toFixed(1)}/10) — still buy it if it fits you`}</p>
       <p className="bb-score"><strong>{candidate.score.toFixed(1)}/10</strong> our score · {(candidate.score / 2).toFixed(1)}/5 stars</p>
