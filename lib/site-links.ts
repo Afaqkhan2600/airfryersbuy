@@ -48,15 +48,16 @@ export const bestByNeed: SiteLink[] = [
   { label: 'Best Glass Air Fryer', href: '/best-glass-air-fryer', note: 'Non-toxic, no PFAS coating', title: 'Best glass air fryer 2027 — non-toxic picks without PFAS coating' },
   { label: 'Best Ninja Air Fryer', href: '/best-ninja-air-fryer', note: 'Every Ninja ranked', title: 'Best Ninja air fryer — every Ninja model ranked' },
   { label: 'Best for Family of 4', href: '/best-air-fryer-for-family-of-4', note: 'Big enough for dinner', title: 'Best air fryer for a family of 4 — big enough for dinner' },
+  { label: 'Ninja vs Cosori', href: '/ninja-vs-cosori-air-fryer', note: '4 battles, clear winners', title: 'Ninja vs Cosori air fryer 2027 — which one is better?' },
 ];
 
 export const featuredGuide = {
   eyebrow: 'New Guide',
-  title: 'Best Glass Air Fryer 2027',
-  text: '10 models compared — true glass vs window traps, PFAS plate truth, cooking times and electricity cost.',
-  href: '/best-glass-air-fryer',
-  cta: 'Read the ranking',
-  linkTitle: 'Best glass air fryer 2027 — non-toxic picks without PFAS coating',
+  title: 'Ninja vs Cosori Air Fryer 2027',
+  text: '4 battles, 8 models, clear winners — Cosori wins one basket, Ninja wins dual drawers and glass.',
+  href: '/ninja-vs-cosori-air-fryer',
+  cta: 'Read the battle',
+  linkTitle: 'Ninja vs Cosori air fryer 2027 — which one is better?',
 };
 
 export const guidesNav: SiteLink[] = [
@@ -73,6 +74,7 @@ export const footerRankings: SiteLink[] = [
   { label: 'Best Air Fryer for Family of 4', href: '/best-air-fryer-for-family-of-4', title: 'Best air fryer for a family of 4 — big enough for dinner' },
   { label: 'Best Dual Basket Air Fryer', href: '/best-dual-basket-air-fryer', title: 'Best dual basket air fryer — two baskets with sync cooking' },
   { label: 'Best Glass Air Fryer', href: '/best-glass-air-fryer', title: 'Best glass air fryer 2027 — non-toxic picks without PFAS coating' },
+  { label: 'Ninja vs Cosori Air Fryer', href: '/ninja-vs-cosori-air-fryer', title: 'Ninja vs Cosori air fryer 2027 — which one is better?' },
 ];
 
 export const footerGuides: SiteLink[] = [
